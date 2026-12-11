@@ -58,7 +58,15 @@ export const parallaxPreset: Preset = {
   signals: ['target.nx', 'target.ny', 'target.hover', 'parallax', '--arie-px'],
   hint: 'Hover the stage',
   params: [
-    { key: 'layers', label: 'Layers', type: 'range', min: 2, max: 7, step: 1 },
+    {
+      key: 'layers',
+      label: 'Layers',
+      type: 'range',
+      min: 2,
+      max: 7,
+      step: 1,
+      drive: false,
+    },
     {
       key: 'range',
       label: 'Travel',
@@ -84,6 +92,7 @@ export const parallaxPreset: Preset = {
       min: 20,
       max: 400,
       step: 10,
+      drive: false,
     },
   ],
   defaults: { layers: 6, range: 60, tilt: 12, stiffness: 120 },

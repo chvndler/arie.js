@@ -250,9 +250,12 @@ pre {
   gap: clamp(10px, 1.6vw, 22px);
 }
 
-.readout {
+.readout-wrap {
   grid-column: 1 / -1;
   grid-row: 2;
+}
+
+.readout {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   border: 1px solid var(--line);
@@ -277,6 +280,35 @@ pre {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--fg-faint);
+}
+
+.readout dt button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: inherit;
+}
+
+.readout dt button[aria-pressed='true'] {
+  color: var(--signal);
+}
+
+.readout div.is-armed {
+  background: rgb(255 91 46 / 0.08);
+}
+
+.readout__hint {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--fg-faint);
+}
+
+.readout__hint strong {
+  color: var(--signal);
+  font-weight: 700;
 }
 
 .readout dd {
@@ -543,6 +575,59 @@ pre {
   font-family: var(--font-mono);
   font-size: 12px;
   font-variant-numeric: tabular-nums;
+}
+
+.control__drive {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.control__drive select,
+.control__span input {
+  background: var(--bg);
+  color: var(--fg);
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 4px 8px;
+}
+
+.control__span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--fg-faint);
+  font-size: 11px;
+}
+
+.control__span input {
+  width: 4.6rem;
+}
+
+.drive-use {
+  border: 1px solid var(--signal);
+  background: transparent;
+  color: var(--signal);
+  border-radius: 999px;
+  font-size: 11px;
+  padding: 3px 10px;
+}
+
+.drive-use:hover {
+  background: rgb(255 91 46 / 0.12);
+}
+
+.control--driven .control__value {
+  color: var(--signal);
+}
+
+.chips li.chip--patch {
+  background: rgb(255 91 46 / 0.14);
+  color: var(--signal);
 }
 
 .control input[type='range'] {
@@ -974,8 +1059,12 @@ pre {
     grid-row: auto;
   }
 
+  .readout-wrap,
   .readout {
     grid-row: auto;
+  }
+
+  .readout {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
