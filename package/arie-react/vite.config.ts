@@ -7,7 +7,8 @@ export default defineConfig({
   build: {
     sourcemap: true,
     minify: false,
-    emptyOutDir: true,
+    // Watch rebuilds must not wipe the tsc-emitted dist/types.
+    emptyOutDir: !process.argv.includes('--watch'),
     lib: {
       entry: {
         index: resolve(import.meta.dirname, 'src/index.ts'),

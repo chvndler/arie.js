@@ -41,7 +41,9 @@ describe('React adapter', () => {
       pointer('move', 256, 10);
       loop.flush();
     });
-    expect(screen.getByTestId('u').textContent).toBe(String(256 / window.innerWidth));
+    expect(screen.getByTestId('u').textContent).toBe(
+      String(256 / window.innerWidth)
+    );
   });
 
   it('useArieTarget tracks an element by ref', () => {
@@ -60,7 +62,12 @@ describe('React adapter', () => {
         <Target />
       </ArieProvider>
     );
-    stubRect(screen.getByTestId('t'), { left: 0, top: 0, width: 100, height: 100 });
+    stubRect(screen.getByTestId('t'), {
+      left: 0,
+      top: 0,
+      width: 100,
+      height: 100,
+    });
     act(() => {
       pointer('move', 25, 50);
       loop.flush();
@@ -76,9 +83,13 @@ describe('React adapter', () => {
     };
     const Mover = () => {
       const ref = useRef<HTMLDivElement>(null);
-      useArieMotion(ref, ({ frame }) => ({ transform: { x: frame.pointer.x } }), {
-        target: false,
-      });
+      useArieMotion(
+        ref,
+        ({ frame }) => ({ transform: { x: frame.pointer.x } }),
+        {
+          target: false,
+        }
+      );
       const varsRef = useRef<HTMLDivElement>(null);
       useArieVars(varsRef, { pointer: true });
       return (
@@ -117,7 +128,9 @@ function Legacy() {
   return (
     <div>
       <span data-testid="lx">{String(cursor.position.client.x)}</span>
-      <span data-testid="ang">{String(cursor.selectedElement.position.angle)}</span>
+      <span data-testid="ang">
+        {String(cursor.selectedElement.position.angle)}
+      </span>
       <span data-testid="cx">{xValue}</span>
       <span data-testid="scr">{scroll}</span>
       <div id="legacy-target" />

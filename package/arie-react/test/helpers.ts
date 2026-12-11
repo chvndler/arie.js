@@ -33,7 +33,8 @@ export const createTestBus = (): FakeLoop => {
   };
 };
 
-const hasPointerEvent = typeof window !== 'undefined' && 'PointerEvent' in window;
+const hasPointerEvent =
+  typeof window !== 'undefined' && 'PointerEvent' in window;
 
 export const pointer = (
   type: 'move' | 'down' | 'up',
@@ -45,7 +46,7 @@ export const pointer = (
   const event = hasPointerEvent
     ? new PointerEvent(`pointer${type}`, { pointerType: 'mouse', ...base })
     : new MouseEvent(`mouse${type}`, base);
-  (init.target as EventTarget | undefined ?? window).dispatchEvent(event);
+  ((init.target as EventTarget | undefined) ?? window).dispatchEvent(event);
 };
 
 export const stubRect = (

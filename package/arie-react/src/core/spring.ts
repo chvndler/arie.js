@@ -28,7 +28,12 @@ const MAX_SUBSTEP = 1 / 120;
  */
 export const createSpring = (
   initial = 0,
-  { stiffness = 170, damping = 26, mass = 1, precision = 0.001 }: SpringConfig = {}
+  {
+    stiffness = 170,
+    damping = 26,
+    mass = 1,
+    precision = 0.001,
+  }: SpringConfig = {}
 ): Spring => {
   const spring: Spring = {
     value: initial,
@@ -46,7 +51,8 @@ export const createSpring = (
       while (remaining > 0) {
         const h = Math.min(remaining, MAX_SUBSTEP);
         const force =
-          -stiffness * (spring.value - spring.target) - damping * spring.velocity;
+          -stiffness * (spring.value - spring.target) -
+          damping * spring.velocity;
         spring.velocity += (force / mass) * h;
         spring.value += spring.velocity * h;
         remaining -= h;

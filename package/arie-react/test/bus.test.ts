@@ -3,8 +3,14 @@ import { computeTarget, createArieBus } from '../src/core/bus';
 import { createTestBus, pointer, stubRect } from './helpers';
 
 const setViewport = (width: number, height: number) => {
-  Object.defineProperty(window, 'innerWidth', { value: width, configurable: true });
-  Object.defineProperty(window, 'innerHeight', { value: height, configurable: true });
+  Object.defineProperty(window, 'innerWidth', {
+    value: width,
+    configurable: true,
+  });
+  Object.defineProperty(window, 'innerHeight', {
+    value: height,
+    configurable: true,
+  });
 };
 
 beforeEach(() => setViewport(1000, 800));
@@ -115,7 +121,10 @@ describe('createArieBus', () => {
       value: 2800,
       configurable: true,
     });
-    Object.defineProperty(window, 'scrollY', { value: 1000, configurable: true });
+    Object.defineProperty(window, 'scrollY', {
+      value: 1000,
+      configurable: true,
+    });
     const loop = createTestBus();
     loop.bus.subscribe(() => {});
     window.dispatchEvent(new Event('scroll'));

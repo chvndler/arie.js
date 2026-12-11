@@ -133,9 +133,10 @@ const selectDot = (f: ArieFrame): CursorDotPosition => ({
 });
 
 /** @deprecated Use `useArieFrame(f => f.pointer)` or `useArieMotion`. */
-export const useArieDot = ({
-  dotSize = 10,
-}: CursorDot = {}): [CursorDotPosition, number] => {
+export const useArieDot = ({ dotSize = 10 }: CursorDot = {}): [
+  CursorDotPosition,
+  number,
+] => {
   const position = useArieFrame(selectDot, shallowEqual);
   return [position, dotSize];
 };

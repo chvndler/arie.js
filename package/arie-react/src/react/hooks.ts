@@ -35,10 +35,7 @@ import { useArieBus, useIsomorphicLayoutEffect } from './context';
 
 /** A ref, an element, or `null`. */
 export type ArieTargetRef<T extends Element = Element> =
-  | RefObject<T | null>
-  | T
-  | null
-  | undefined;
+  RefObject<T | null> | T | null | undefined;
 
 const SERVER_FRAME = createInitialFrame();
 const INITIAL_TARGET = createInitialTarget();
@@ -47,7 +44,8 @@ export const resolveElement = <T extends Element>(
   target: ArieTargetRef<T>
 ): T | null => {
   if (!target) return null;
-  if (typeof Element !== 'undefined' && target instanceof Element) return target;
+  if (typeof Element !== 'undefined' && target instanceof Element)
+    return target;
   return (target as RefObject<T | null>).current ?? null;
 };
 
@@ -60,7 +58,10 @@ export const shallowEqual = <T>(a: T, b: T): boolean => {
   const ka = Object.keys(a);
   if (ka.length !== Object.keys(b).length) return false;
   return ka.every(k =>
-    Object.is((a as Record<string, unknown>)[k], (b as Record<string, unknown>)[k])
+    Object.is(
+      (a as Record<string, unknown>)[k],
+      (b as Record<string, unknown>)[k]
+    )
   );
 };
 
@@ -171,7 +172,9 @@ export const useArieTargetById = (id: string | null): TargetState => {
   const subscribe = useCallback(
     (notify: () => void) => {
       const element =
-        id && typeof document !== 'undefined' ? document.getElementById(id) : null;
+        id && typeof document !== 'undefined'
+          ? document.getElementById(id)
+          : null;
       if (id && !element && process.env.NODE_ENV !== 'production') {
         console.warn(
           `[arie-js] No element with id="${id}". Prefer useArieTarget(ref).`
@@ -248,7 +251,8 @@ export const useArieMotion = <T extends HTMLElement>(
             ? out.transform
             : toTransform(out.transform);
       }
-      if (out.opacity !== undefined) element.style.opacity = String(out.opacity);
+      if (out.opacity !== undefined)
+        element.style.opacity = String(out.opacity);
       if (out.vars) setCssVars(element, out.vars, prefix);
       return out.active === true;
     });

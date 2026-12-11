@@ -1,72 +1,78 @@
-# `ARIE®`
+# arie-js
 
-<a href="https://arie.chvndler.ch">
-  <img width="1080" alt="connectkit" src="https://s3.amazonaws.com/truth.cloud/assets/ARIE%C2%A9.png">
-</a>
+Spatial input for motion design. A single `requestAnimationFrame` signal bus for pointer, scroll and element targets, with creative primitives and React hooks.
 
-A small component for displaying different data based on user scroll and pointer position.
-
-`v0.0.4-beta.1`
-
-## Start
-
-```yarn
-yarn add arie-js
+```sh
+pnpm add arie-js   # npm i arie-js / yarn add arie-js
 ```
 
-```pnpm
-pnpm install --save arie-js
-```
+Peer dependency: `react ^18.2 || ^19`. The `arie-js/core` entry has no dependencies.
 
-```npm
-npm install --save arie-js
-```
+## Why
 
-## Usage
+- **One loop, one listener set.** Every hook, motion callback and tracked element reads the same frame. Listeners attach on first use and detach when the last consumer leaves.
+- **Signals made for motion.** The bus provides normalized `u/v` (0–1), centered `nx/ny` (−1…1), polar `angle/distance`, velocity, pressure, scroll progress and per-element view progress.
+- **Outputs that skip React.** Transforms and `--arie-*` CSS variables are written straight to elements; use React state only when you want it.
+- **SSR-safe and React-Compiler clean.** The React entry is marked `'use client'`.
 
-`default arie`
+## Quick look
 
 ```tsx
-import React from 'react'
-import {useArie} from 'arie-js'
+import { useRef } from 'react';
+import {
+  useArieFrame,
+  useArieTarget,
+  useArieMotion,
+  useArieVars,
+  magnetic,
+  createSpring2D,
+} from 'arie-js';
 
-export const DefaultExample = () => {
-  const {
-    position: {client},
-  } = useArie()
-  return (
-    <>
-      <div>
-        <div>X.{client.x && client.x.toExponential(2)}</div>
-        <div>Y.{client.y && client.y.toPrecision(6)}</div>
-      </div>
-    </>
-  )
+// React state, re-rendering only when the selection changes
+const progress = useArieFrame(f => f.scroll.progress);
+
+// element-relative signals by ref
+const ref = useRef<HTMLDivElement>(null);
+const { u, v, angle, distance, hover, pressure } = useArieTarget(ref);
+
+// per-frame transforms, zero renders
+useArieMotion(
+  ref,
+  ({ target }) => target && { transform: { rotate: target.angle } }
+);
+
+// or keep everything in CSS: --arie-u, --arie-nx, --arie-progress, …
+useArieVars(ref, { smooth: 12 });
+```
+
+```css
+.card {
+  transform: rotateY(calc(var(--arie-nx) * 12deg))
+    rotateX(calc(var(--arie-ny) * -12deg));
 }
 ```
 
-`arie angle`
+## API at a glance
 
-```tsx
-import React from 'react'
-import {useArie} from 'arie-js'
+| React                                                           | Core (`arie-js/core`)                                             |
+| --------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `useArieFrame(selector?, isEqual?)`                             | `createArieBus(options?)`, `getArieBus()`                         |
+| `useArieEffect(callback)`                                       | `createStore(initial)`                                            |
+| `useArieTarget(ref)`                                            | `mapRange`, `clamp`, `lerp`, `invLerp`, `normalize`               |
+| `useArieMotion(ref, render, { target })`                        | `polar`, `wrapAngle`, `rectCenter`, `pointInRect`                 |
+| `useArieVars(ref, { target, pointer, scroll, smooth })`         | `damp`, `createSpring`, `createSpring2D`                          |
+| `useArieSpring`, `useArieSpring2D`                              | `parallax`, `magnetic`, `scrub`, `viewProgress`, `stickyProgress` |
+| `ArieProvider`, `useArieBus`                                    | `toTransform`, `toCssVars`, `setCssVars`                          |
+| `<ArieDot>`, `<Arie>`, `<AriePosition>`, `<ArieCursorPosition>` | `pointerVars`, `scrollVars`, `targetVars`                         |
 
-export const AngleExample = () => {
-  const {
-    selectedElement: {
-      position: {angle},
-    },
-  } = useArie(true, 'trackElement')
-  return (
-    <>
-      <div className="row">{angle ? <div>{angle.toFixed(0)}°</div> : <div>0°</div>}</div>
+Deprecated 1.x wrappers: `useArie`, `useArieCursor`, `useArieDot`, `useAriePosition`, `useArieScroll`.
 
-      <div id="trackElement" />
-    </>
-  )
-}
-```
+## Docs
 
-A `type-check` script is also added to `package.json`, which runs TypeScript's `tsc` CLI in `noEmit` mode to run type-checking separately. You can then include this, for example, in your `test` scripts.
+- [Getting started](https://github.com/chvndler/arie.js/blob/main/docs/getting-started.md)
+- [Signal model](https://github.com/chvndler/arie.js/blob/main/docs/concepts/signal-model.md)
+- API: [React](https://github.com/chvndler/arie.js/blob/main/docs/api/react.md) · [core](https://github.com/chvndler/arie.js/blob/main/docs/api/core.md) · [primitives](https://github.com/chvndler/arie.js/blob/main/docs/api/primitives.md)
+- [Recipes](https://github.com/chvndler/arie.js/blob/main/docs/recipes/README.md)
+- [Migrating from 1.x](https://github.com/chvndler/arie.js/blob/main/docs/migration.md)
 
-`© MIT CHANDLER CHAPPELL`
+MIT © Chandler Chappell

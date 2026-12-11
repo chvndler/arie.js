@@ -178,7 +178,9 @@ export const createArieBus = (options: ArieBusOptions = {}): ArieBus => {
     options.window ?? (typeof window !== 'undefined' ? window : undefined);
   const requestFrame =
     options.requestFrame ??
-    (win ? (cb: (t: number) => void) => win.requestAnimationFrame(cb) : undefined);
+    (win
+      ? (cb: (t: number) => void) => win.requestAnimationFrame(cb)
+      : undefined);
   const cancelFrame =
     options.cancelFrame ??
     (win ? (id: number) => win.cancelAnimationFrame(id) : undefined);
@@ -412,7 +414,7 @@ export const createArieBus = (options: ArieBusOptions = {}): ArieBus => {
       raw.downTarget = null;
       raw.inside = false;
     }
-    const force = (touch as Touch & { force?: number } | undefined)?.force;
+    const force = (touch as (Touch & { force?: number }) | undefined)?.force;
     raw.pressure = raw.down ? (force && force > 0 ? force : 0.5) : 0;
     schedule();
   };

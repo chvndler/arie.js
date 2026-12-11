@@ -1,4 +1,9 @@
-import React, { createContext, useContext, useEffect, useLayoutEffect } from 'react';
+import React, {
+  createContext,
+  useContext,
+  useEffect,
+  useLayoutEffect,
+} from 'react';
 import { getArieBus, type ArieBus } from '../core/bus';
 
 export const useIsomorphicLayoutEffect =
@@ -17,8 +22,11 @@ export interface ArieProviderProps {
  * or a test bus). Without a provider, hooks share one process-wide bus.
  */
 export const ArieProvider = ({ bus, children }: ArieProviderProps) => (
-  <ArieContext.Provider value={bus ?? getArieBus()}>{children}</ArieContext.Provider>
+  <ArieContext.Provider value={bus ?? getArieBus()}>
+    {children}
+  </ArieContext.Provider>
 );
 
 /** The bus the current component reads from. */
-export const useArieBus = (): ArieBus => useContext(ArieContext) ?? getArieBus();
+export const useArieBus = (): ArieBus =>
+  useContext(ArieContext) ?? getArieBus();
