@@ -1,56 +1,11 @@
 # Changesets
 
-Welcome to atlrdsgn/kit.
+This folder holds pending release notes for `arie-js`.
 
-Below are instructions and recommendations for interacting with this project.
-
----
-
-### Contributors
-
-```
-yarn changeset
+```sh
+pnpm changeset            # describe a change (pick arie-js + bump type)
+pnpm version-packages     # apply changesets: bump versions + CHANGELOG
+pnpm release              # build arie-js and publish
 ```
 
-or
-
-```
-npx changeset
-```
-
-## Development Team
-
-```
-yarn changeset version
-```
-
-## Publishing
-
-```
-yarn changeset publish
-```
-
-## add
-
-```
-changeset [] []
-```
-
-```
----
-"@changesets/cli": major
----
-
-A description of the major changes.
-```
-
-
-## Links
-
-- [changeset docs](https://github.com/changesets/changesets)
-
-- [atlrdsgn docs](https://github.com/changesets/changesets/blob/main/docs/common-questions.md)
-
----
-
-`© 2023 atlrdsgn®`
+See [docs/contributing.md](../docs/contributing.md#releasing) and the [Changesets docs](https://github.com/changesets/changesets).

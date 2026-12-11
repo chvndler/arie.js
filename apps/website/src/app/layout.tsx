@@ -1,73 +1,54 @@
-import '@/scss/global.scss';
-import '@atlrdsgn/kit/css';
-import React from 'react';
-import { siteURL } from '@/lib/const';
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
+import type { ReactNode } from 'react';
+import { lateral, lateralExtended, rounded } from './fonts';
+import './globals.css';
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  return (
-    <html
-      lang='en'
-      suppressHydrationWarning>
-      <body style={{ opacity: 1 }}>
-        <main>{children}</main>
-      </body>
-    </html>
-  );
-}
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://arie.chvndler.ch';
+const title = 'ARIE® — spatial input for motion design';
+const description =
+  'A single requestAnimationFrame signal bus for pointer, scroll and element targets, with springs, parallax, magnetics and scroll scrubbing for React.';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.chvndler.ch/'),
-  title: 'Chandler Chappell',
-  description: 'Personal site.',
-  manifest: `${siteURL}/manifest.webmanifest`,
-  viewport: {
-    width: 'device-width',
-    initialScale: 1,
-    maximumScale: 1,
+  metadataBase: new URL(siteUrl),
+  title,
+  description,
+  manifest: '/manifest.webmanifest',
+  icons: {
+    icon: '/favicon.svg',
+    apple: '/static/favicon/apple-touch-icon.png',
   },
   openGraph: {
-    title: 'Chandler Chappell',
-    description: 'Personal site.',
-    url: siteURL,
-    siteName: 'Chandler Chappell',
-    images: [
-      {
-        url: `${siteURL}/static/img/og.jpg`,
-        width: 1800,
-        height: 945,
-      },
-    ],
+    title,
+    description,
+    url: siteUrl,
+    siteName: 'ARIE®',
+    images: [{ url: '/static/img/og.jpg', width: 1800, height: 945 }],
     locale: 'en-US',
     type: 'website',
   },
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#F9F0F0' },
-    { media: '(prefers-color-scheme: dark)', color: '#111111' },
-  ],
-  icons: {
-    icon: '/favicon.svg',
-    shortcut: '/shortcut-icon.png',
-    apple: '/static/favicon/apple-touch-icon.png',
-    other: {
-      rel: 'apple-touch-icon-precomposed',
-      url: '/apple-touch-icon-precomposed.png',
-    },
-  },
   twitter: {
     card: 'summary_large_image',
-    title: 'Chandler Chappell',
-    description: 'Personal site.',
+    title,
+    description,
     creator: '@chvndler',
     images: ['/static/img/og.jpg'],
   },
-  category: 'technology',
-  verification: {},
-  other: {
-    custom: 'none',
-  },
 };
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  themeColor: '#0b0b0c',
+  colorScheme: 'dark',
+};
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return (
+    <html
+      lang="en"
+      className={`${lateral.variable} ${lateralExtended.variable} ${rounded.variable}`}
+    >
+      <body>{children}</body>
+    </html>
+  );
+}

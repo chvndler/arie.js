@@ -1,6 +1,5 @@
 packages:
   - 'apps/*'
   - 'package/*'
-
-root: .
-ignore-workspace-root-check: true
+minimumReleaseAgeExclude:
+  - jsdom@31.2.0

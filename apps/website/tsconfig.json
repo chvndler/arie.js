@@ -1,101 +1,37 @@
 {
-  "include": [
-    "next-env.d.ts",
-    "**/*.ts",
-    "**/*.tsx",
-    ".next/types/**/*.ts"
-  ],
-  "exclude": [
-    "node_modules"
-  ],
   "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "types": ["node"],
     "module": "ESNext",
-    "lib": [
-      "ESNext",
-      "DOM"
-    ],
-    "types": [
-      "vite/client",
-      "node"
-    ],
-    "importHelpers": true,
-    /**
-     * output .d.ts declaration files for consumers.
-     */
-    "declaration": true,
-    "sourceMap": true,
-    /**
-     * our root directory is `src`.
-     
-    "rootDir": "src",
-    */
-    /**
-     * our output directory is `dist`.
-     */
-    "outDir": "dist",
-    /**
-     * declaration files should be emitted in the same directory as the output JS files.
-     */
-    "declarationDir": "dist",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
     "strict": true,
-    "noImplicitReturns": true,
-    "noFallthroughCasesInSwitch": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
-    /**
-     * use Node's module resolution algorithm, instead of the legacy TS one
-     */
-    "moduleResolution": "node",
-    /**
-     * transpile to React.createElement
-     */
-    "jsx": "preserve",
+    "allowJs": false,
+    "skipLibCheck": true,
     "esModuleInterop": true,
-    "forceConsistentCasingInFileNames": true,
     "resolveJsonModule": true,
-    /**
-     * don't emit any output files.
-     * `tsdx build` ignores this option, but it is commonly used when type-checking separately with `tsc`
-     */
+    "isolatedModules": true,
+    "incremental": true,
     "noEmit": true,
-    "baseUrl": ".",
     "paths": {
-      "@/public/*": [
-        "/public/*"
-      ],
-      "@/lib/*": [
-        "./lib/*"
-      ],
-      "@/entries/*": [
-        "./entries/*"
-      ],
-      "@/*": [
-        "./src/*"
-      ],
-      "@/components/*": [
-        "./src/components/*"
-      ],
-      "@/ts/*": [
-        "./src/ts/*"
-      ],
-      "@/theme/*": [
-        "./src/theme/*"
-      ],
-      "@/scss/*": [
-        "./src/scss/*"
-      ],
-      "@/module-css/*": [
-        "./src/scss/module-css/*"
-      ]
+      "@/*": ["./src/*"]
     },
     "plugins": [
       {
         "name": "next"
       }
-    ],
-    "allowJs": true,
-    "skipLibCheck": true,
-    "incremental": true,
-    "isolatedModules": true
-  }
+    ]
+  },
+  "include": [
+    "next-env.d.ts",
+    "next.config.ts",
+    "src/**/*.ts",
+    "src/**/*.tsx",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts"
+  ],
+  "exclude": ["node_modules"]
 }
