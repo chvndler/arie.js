@@ -5,3 +5,4 @@ dist
 coverage
 pnpm-lock.yaml
 apps/website/public
+next-env.d.ts
