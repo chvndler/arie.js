@@ -1,30 +1,33 @@
 {
   "name": "arie-js-root",
   "private": true,
+  "packageManager": "pnpm@12.29.0",
+  "engines": {
+    "node": ">=20.9.0"
+  },
   "scripts": {
     "build": "turbo run build",
-    "build:kit": "turbo run build --filter=kit",
-    "build:kit:deps": "turbo run build --filter=kit^... --no-cache",
-    "build:app:dir": "turbo run build --filter='./apps/*'",
-    "build:pkg:dir": "turbo run build --filter='./package/*'",
-    "dev": "turbo run dev --no-cache --continue",
+    "dev": "turbo run dev",
     "lint": "turbo run lint",
-    "clean": "turbo run clean && rm -rf node_modules",
-    "pretty": "prettier --write \"**/*.{ts,tsx,md}\"",
+    "type-check": "turbo run type-check",
+    "test": "turbo run test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "clean": "turbo run clean && rm -rf node_modules .turbo",
     "changeset": "changeset",
     "version-packages": "changeset version",
-    "release": "turbo run build --filter=kit^... && changeset publish"
+    "release": "turbo run build --filter=arie-js && changeset publish"
   },
   "devDependencies": {
-    "@changesets/cli": "^2.26.1",
-    "eslint": "^8.42.0",
-    "eslint-config-atlrdsgn": "*",
-    "prettier": "^2.8.8",
-    "turbo": "^1.8.8"
-  },
-  "prettierIgnore": [
-    "node_modules",
-    "dist",
-    "build"
-  ]
+    "@changesets/cli": "^3.1.0",
+    "@eslint/js": "^10.0.1",
+    "@next/eslint-plugin-next": "^16.5.1",
+    "eslint": "^10.16.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2",
+    "turbo": "^2.11.14",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.75.0"
+  }
 }

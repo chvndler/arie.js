@@ -1,7 +1,7 @@
-.history
-.husky
-.vscode
-coverage
-dist
 node_modules
-npm-debug.log
+dist
+.next
+.turbo
+coverage
+pnpm-lock.yaml
+apps/website/public

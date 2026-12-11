@@ -1,45 +1,27 @@
-/// <reference types="vitest" />
-
-import path from 'path';
+import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
-import packageJson from './package.json';
-import react from '@vitejs/plugin-react';
 
-const getPackageName = () => {
-  return packageJson.name;
-};
-
-const getPackageNameCamelCase = () => {
-  try {
-    return getPackageName().replace(/-./g, char => char[1].toUpperCase());
-  } catch (err) {
-    throw new Error('Name property in package.json is missing.');
-  }
-};
-
-const fileName = {
-  es: `${getPackageName()}.mjs`,
-  cjs: `${getPackageName()}.cjs`,
-  // iife: `${getPackageName()}.iife.js`,
-  umd: `${getPackageName()}.umd.js`,
-};
-
-const formats = Object.keys(fileName) as Array<keyof typeof fileName>;
+const external = [/^react($|\/)/, /^react-dom($|\/)/];
 
 export default defineConfig({
-  // module.exports = defineConfig({
-  base: './',
   build: {
     sourcemap: true,
+    minify: false,
+    emptyOutDir: true,
     lib: {
-      entry: path.resolve(__dirname, 'src/index.ts'),
-      name: getPackageNameCamelCase(),
-      formats,
-      fileName: 'arie',
-
-      // name: 'arie',
-      // fileName: format => fileName[format],
+      entry: {
+        index: resolve(import.meta.dirname, 'src/index.ts'),
+        core: resolve(import.meta.dirname, 'src/core/index.ts'),
+      },
+      formats: ['es', 'cjs'],
+      fileName: (format, name) => `${name}.${format === 'es' ? 'js' : 'cjs'}`,
+    },
+    rolldownOptions: {
+      external,
+      output: {
+        // React Server Components: hooks must be imported from a client module.
+        banner: chunk => (chunk.name === 'index' ? "'use client';" : ''),
+      },
     },
   },
-  plugins: [react()],
 });
