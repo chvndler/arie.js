@@ -127,7 +127,15 @@ export const gazePreset: Preset = {
   ],
   hint: 'Move anywhere · press to blink',
   params: [
-    { key: 'count', label: 'Eyes', type: 'range', min: 1, max: 12, step: 1 },
+    {
+      key: 'count',
+      label: 'Eyes',
+      type: 'range',
+      min: 1,
+      max: 12,
+      step: 1,
+      drive: false,
+    },
     {
       key: 'size',
       label: 'Size',
@@ -152,6 +160,7 @@ export const gazePreset: Preset = {
       min: 40,
       max: 600,
       step: 10,
+      drive: false,
     },
     {
       key: 'damping',
@@ -160,6 +169,7 @@ export const gazePreset: Preset = {
       min: 4,
       max: 60,
       step: 1,
+      drive: false,
     },
     {
       key: 'needle',

@@ -13,4 +13,4 @@ export const presets: Preset[] = [
   magneticPreset,
 ];
 
-export type { Preset, Params, ParamDef } from './types';
+export type { Preset, Params, ParamDef, RangeParam } from './types';

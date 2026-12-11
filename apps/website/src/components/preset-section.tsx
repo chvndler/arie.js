@@ -1,9 +1,26 @@
 'use client';
 
-import type { Params, Preset } from '@/presets';
-import { useState } from 'react';
+import {
+  EMPTY_PARAMS,
+  driveValue,
+  patchExport,
+  readSignal,
+  signalById,
+  type Patch,
+} from '@/lib/signals';
+import type { ParamDef, Params, Preset, RangeParam } from '@/presets';
+import { shallowEqual, useArieFrame, type ArieFrame } from 'arie-js';
+import { useCallback, useMemo, useState } from 'react';
 import { Controls } from './controls';
 import { ExportPanel } from './export-panel';
+
+const rangesOf = (defs: ParamDef[]) => {
+  const ranges: Record<string, RangeParam> = {};
+  for (const def of defs) {
+    if (def.type === 'range') ranges[def.key] = def;
+  }
+  return ranges;
+};
 
 export function PresetSection({
   preset,
@@ -12,11 +29,46 @@ export function PresetSection({
   preset: Preset;
   index: number;
 }) {
-  const [params, setParams] = useState<Params>(preset.defaults);
+  const [manual, setManual] = useState<Params>(preset.defaults);
+  const [patches, setPatches] = useState<Record<string, Patch>>({});
+  const ranges = useMemo(() => rangesOf(preset.params), [preset.params]);
   const { Stage } = preset;
-  const dirty = Object.keys(preset.defaults).some(
-    k => preset.defaults[k] !== params[k]
+
+  const live = useArieFrame(
+    useCallback(
+      (frame: ArieFrame) => {
+        const keys = Object.keys(patches);
+        if (keys.length === 0) return EMPTY_PARAMS;
+        const next: Params = {};
+        for (const key of keys) {
+          const param = ranges[key];
+          const patch = patches[key];
+          if (!param || !patch) continue;
+          next[key] = driveValue(readSignal(frame, patch.signal), patch, param);
+        }
+        return next;
+      },
+      [patches, ranges]
+    ),
+    shallowEqual
   );
+
+  const params = useMemo(() => ({ ...manual, ...live }), [manual, live]);
+  const driven = Object.keys(patches).length > 0;
+  const dirty =
+    driven ||
+    Object.keys(preset.defaults).some(
+      key => preset.defaults[key] !== manual[key]
+    );
+  const exported = patchExport(patches, ranges);
+
+  const release = (key: string) =>
+    setPatches(current => {
+      if (!current[key]) return current;
+      const next = { ...current };
+      delete next[key];
+      return next;
+    });
 
   return (
     <section
@@ -50,7 +102,10 @@ export function PresetSection({
               type="button"
               className="reset"
               disabled={!dirty}
-              onClick={() => setParams(preset.defaults)}
+              onClick={() => {
+                setManual(preset.defaults);
+                setPatches({});
+              }}
             >
               Reset
             </button>
@@ -59,16 +114,36 @@ export function PresetSection({
             id={preset.id}
             defs={preset.params}
             values={params}
-            onChange={(key, value) => setParams(p => ({ ...p, [key]: value }))}
+            patches={patches}
+            onChange={(key, value) => {
+              release(key);
+              setManual(current => ({ ...current, [key]: value }));
+            }}
+            onPatch={(key, patch) =>
+              setPatches(current => {
+                if (!patch) {
+                  if (!current[key]) return current;
+                  const next = { ...current };
+                  delete next[key];
+                  return next;
+                }
+                return { ...current, [key]: patch };
+              })
+            }
           />
           <ul className="chips" aria-label="Signals used">
-            {preset.signals.map(s => (
-              <li key={s}>{s}</li>
+            {preset.signals.map(signal => (
+              <li key={signal}>{signal}</li>
+            ))}
+            {Object.entries(patches).map(([key, patch]) => (
+              <li key={key} className="chip--patch">
+                {signalById(patch.signal).label} → {ranges[key]?.label ?? key}
+              </li>
             ))}
           </ul>
           <ExportPanel
-            jsx={preset.exportJsx(params)}
-            css={preset.exportCss(params)}
+            jsx={exported.jsx + preset.exportJsx(params)}
+            css={preset.exportCss(params) + exported.css}
           />
         </aside>
       </div>

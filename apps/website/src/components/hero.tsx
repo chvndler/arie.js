@@ -1,41 +1,67 @@
 'use client';
 
-import { ArieDot, useArieEffect, type ArieFrame as Frame } from 'arie-js';
+import { ArieDot, useArieEffect } from 'arie-js';
 import { useRef } from 'react';
+import { SIGNALS, signalById, type SignalId } from '@/lib/signals';
 import { Eye } from '@/presets/gaze';
+import { useSignalArm } from './signal-arm';
 
-const READOUT = [
-  ['u', (f: Frame) => f.pointer.u.toFixed(3)],
-  ['v', (f: Frame) => f.pointer.v.toFixed(3)],
-  ['angle', (f: Frame) => `${f.pointer.angle.toFixed(1)}°`],
-  ['speed', (f: Frame) => `${Math.round(f.pointer.speed)} px/s`],
-  ['pressure', (f: Frame) => f.pointer.pressure.toFixed(2)],
-  ['scroll', (f: Frame) => f.scroll.progress.toFixed(3)],
-] as const;
+const FORMAT: Record<SignalId, (value: number) => string> = {
+  u: value => value.toFixed(3),
+  v: value => value.toFixed(3),
+  angle: value => `${value.toFixed(1)}°`,
+  speed: value => `${Math.round(value)} px/s`,
+  pressure: value => value.toFixed(2),
+  scroll: value => value.toFixed(3),
+};
 
 function Readout() {
   const cells = useRef<(HTMLElement | null)[]>([]);
+  const { armed, arm } = useSignalArm();
   useArieEffect(frame => {
-    READOUT.forEach(([, read], i) => {
-      const el = cells.current[i];
-      if (el) el.textContent = read(frame);
+    SIGNALS.forEach((signal, index) => {
+      const cell = cells.current[index];
+      if (cell) cell.textContent = FORMAT[signal.id](signal.read(frame));
     });
   });
   return (
-    <dl className="readout" aria-label="Live ARIE signals">
-      {READOUT.map(([label], i) => (
-        <div key={label}>
-          <dt>{label}</dt>
-          <dd
-            ref={el => {
-              cells.current[i] = el;
-            }}
+    <div className="readout-wrap">
+      <dl className="readout" aria-label="Live ARIE signals">
+        {SIGNALS.map((signal, index) => (
+          <div
+            key={signal.id}
+            className={armed === signal.id ? 'is-armed' : undefined}
           >
-            —
-          </dd>
-        </div>
-      ))}
-    </dl>
+            <dt>
+              <button
+                type="button"
+                aria-pressed={armed === signal.id}
+                onClick={() => arm(signal.id)}
+              >
+                {signal.label}
+              </button>
+            </dt>
+            <dd
+              ref={element => {
+                cells.current[index] = element;
+              }}
+            >
+              —
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <p className="readout__hint" aria-live="polite">
+        {armed ? (
+          <>
+            <strong>{signalById(armed).label}</strong> armed. Press “Use {armed}
+            ” on a control, or pick it from the control’s menu.
+          </>
+        ) : (
+          'Click a value to drive a control in the lab.'
+        )}
+      </p>
+    </div>
   );
 }
 
