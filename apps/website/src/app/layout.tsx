@@ -1,10 +1,13 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
-import { lateral, lateralExtended, rounded } from './fonts';
+import '@fontsource-variable/inter/index.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import '@fontsource/archivo-black/latin-400.css';
+import '@ui-sdk/core/layer.css';
 import './globals.css';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://arie.chvndler.ch';
-const title = 'ARIE® — spatial input for motion design';
+const title = 'arie.js — Pointer and scroll motion for React';
 const description =
   'A single requestAnimationFrame signal bus for pointer, scroll and element targets, with springs, parallax, magnetics and scroll scrubbing for React.';
 
@@ -21,8 +24,8 @@ export const metadata: Metadata = {
     title,
     description,
     url: siteUrl,
-    siteName: 'ARIE®',
-    images: [{ url: '/static/img/og.jpg', width: 1800, height: 945 }],
+    siteName: 'arie.js',
+    images: [{ url: '/static/img/og.jpg', width: 1200, height: 630 }],
     locale: 'en-US',
     type: 'website',
   },
@@ -38,16 +41,13 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#0b0b0c',
-  colorScheme: 'dark',
+  themeColor: '#f6f0e6',
+  colorScheme: 'light',
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html
-      lang="en"
-      className={`${lateral.variable} ${lateralExtended.variable} ${rounded.variable}`}
-    >
+    <html lang="en">
       <body>{children}</body>
     </html>
   );

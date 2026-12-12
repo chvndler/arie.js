@@ -25,6 +25,10 @@ export function CursorTrail() {
     let lead = { x: target.x, y: target.y }; // pointer relative to the stage
     let active = false;
     springs.forEach((spring, i) => {
+      if (frame.reducedMotion) {
+        spring.x.set(lead.x);
+        spring.y.set(lead.y);
+      }
       const p = spring.step(frame.dt, lead);
       const el = dots.current[i];
       if (el)
@@ -58,6 +62,7 @@ export function CursorTrail() {
 ```css
 .trail {
   position: relative;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
   touch-action: none;
 }
@@ -68,6 +73,7 @@ export function CursorTrail() {
   width: 28px;
   height: 28px;
   border-radius: 50%;
+  background: #242526;
   opacity: var(--arie-hover, 0);
   transition: opacity 240ms ease;
   will-change: transform;

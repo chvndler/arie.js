@@ -1,4 +1,5 @@
 'use client';
+import { Button } from '@ui-sdk/react/button';
 
 import {
   createSpring,
@@ -32,11 +33,18 @@ export function MagneticStage({ params }: { params: Params }) {
     ({ frame, target }) => {
       if (!target) return;
       const m = magnetic(frame.pointer, target.rect, { radius, strength });
-      const p = pull.step(frame.dt, frame.pointer.inside ? m : { x: 0, y: 0 });
-      const scale = press.step(
-        frame.dt,
-        target.down ? 0.9 : m.active ? 1.06 : 1
-      );
+      const goal = frame.pointer.inside ? m : { x: 0, y: 0 };
+      if (frame.reducedMotion) {
+        pull.x.set(0);
+        pull.y.set(0);
+        press.set(1);
+      }
+      const p = frame.reducedMotion
+        ? { x: 0, y: 0 }
+        : pull.step(frame.dt, goal);
+      const scale = frame.reducedMotion
+        ? 1
+        : press.step(frame.dt, target.down ? 0.9 : m.active ? 1.06 : 1);
       if (labelRef.current) {
         labelRef.current.style.transform = toTransform({
           x: p.x * 0.45,
@@ -64,15 +72,19 @@ export function MagneticStage({ params }: { params: Params }) {
           } as CSSProperties
         }
       >
-        {ring ? <span className="magnet__ring" aria-hidden /> : null}
-        <button
+        <span
+          className="magnet__ring"
+          data-visible={Boolean(ring)}
+          aria-hidden
+        />
+        <Button
           ref={buttonRef}
           type="button"
           className="magnet__button"
           onClick={() => setPresses(n => n + 1)}
         >
           <span ref={labelRef}>{presses ? `×${presses}` : 'Pull'}</span>
-        </button>
+        </Button>
       </div>
     </div>
   );
@@ -130,7 +142,8 @@ export const magneticPreset: Preset = {
     ring: 1,
   },
   Stage: MagneticStage,
-  exportJsx: p => `import { useMemo, useRef } from 'react';
+  exportJsx: p => `'use client';
+import { useMemo, useRef } from 'react';
 import { createSpring2D, magnetic, useArieMotion } from 'arie-js';
 
 export function MagneticButton({ children }: { children: React.ReactNode }) {
@@ -141,34 +154,47 @@ export function MagneticButton({ children }: { children: React.ReactNode }) {
   useArieMotion(button, ({ frame, target }) => {
     if (!target) return;
     const m = magnetic(frame.pointer, target.rect, { radius: ${p.radius}, strength: ${p.strength} });
-    const { x, y } = pull.step(frame.dt, frame.pointer.inside ? m : { x: 0, y: 0 });
+    const { x, y } = frame.reducedMotion ? { x: 0, y: 0 } : pull.step(frame.dt, frame.pointer.inside ? m : { x: 0, y: 0 });
     return {
-      transform: { x, y, scale: target.down ? 0.9 : 1 },
+      transform: { x, y, scale: target.down && !frame.reducedMotion ? 0.9 : 1 },
       vars: { pull: m.active },
-      active: !pull.resting,
+      active: !frame.reducedMotion && !pull.resting,
     };
   }, { target: zone });
 
   return (
     <div ref={zone} className="magnet__zone">
-      <button ref={button} className="magnet__button">{children}</button>
+      <button type="button" ref={button} className="magnet__button">{children}</button>
     </div>
   );
 }`,
   exportCss: p => `.magnet__zone {
+  position: relative;
   display: inline-grid;
   place-items: center;
   width: ${BUTTON}px;
   height: ${BUTTON}px;
+}${
+    p.ring
+      ? `
+.magnet__zone::before {
+  content: "";
+  position: absolute;
+  inset: -${p.radius}px;
+  border: 1px dashed #c3c2a9;
+  border-radius: 50%;
+  pointer-events: none;
 }
-
+`
+      : ''
+  }
 .magnet__button {
   width: 100%;
   height: 100%;
   border-radius: 50%;
   will-change: transform;
   /* --arie-pull: 1 while the pointer is within ${p.radius}px */
-  background: color-mix(in oklab, #b7b4fe calc(var(--arie-pull, 0) * 100%), #f3f1ec);
+  background: color-mix(in oklab, #aff005 calc(var(--arie-pull, 0) * 100%), #1cdb88);
   transition: background 200ms ease;
 }`,
 };

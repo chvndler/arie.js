@@ -1,77 +1,160 @@
 'use client';
-
-import type { Params, Preset } from '@/presets';
-import { useState } from 'react';
+import { Button } from '@ui-sdk/react/button';
+import {
+  Collapsible,
+  CollapsiblePanel,
+  CollapsibleTrigger,
+} from '@ui-sdk/react/collapsible';
+import { presets, type Params, type Preset } from '@/presets';
+import { useArieBus } from 'arie-js';
+import { useEffect } from 'react';
 import { Controls } from './controls';
 import { ExportPanel } from './export-panel';
 
 export function PresetSection({
   preset,
-  index,
+  params,
+  setParams,
 }: {
   preset: Preset;
-  index: number;
+  params: Params;
+  setParams: (params: Params) => void;
 }) {
-  const [params, setParams] = useState<Params>(preset.defaults);
   const { Stage } = preset;
-  const dirty = Object.keys(preset.defaults).some(
-    k => preset.defaults[k] !== params[k]
-  );
-
+  const index = presets.indexOf(preset);
+  const bus = useArieBus();
+  useEffect(() => {
+    bus.invalidate();
+  }, [bus, params, preset]);
   return (
-    <section
-      className="preset"
-      id={preset.id}
-      aria-labelledby={`${preset.id}-title`}
+    <div
+      className="playground"
+      onPointerDownCapture={event => {
+        event.currentTarget.dataset.pointerMotion = 'true';
+      }}
+      onKeyDownCapture={event => {
+        delete event.currentTarget.dataset.pointerMotion;
+      }}
     >
-      <header className="preset__head">
-        <span className="preset__index">
-          {String(index + 1).padStart(2, '0')}
-        </span>
-        <div>
-          <p className="kicker">{preset.kicker}</p>
-          <h2 id={`${preset.id}-title`} className="preset__title">
-            {preset.title}
-          </h2>
-        </div>
-        <p className="preset__desc">{preset.description}</p>
-      </header>
-
-      <div className="preset__body">
-        <div className="stage">
+      <section
+        className="demo"
+        aria-label="Interactive examples"
+        data-preset={preset.id}
+      >
+        <svg width="0" height="0" aria-hidden className="filter-defs">
+          <defs>
+            <filter id="liquid" colorInterpolationFilters="sRGB">
+              <feGaussianBlur stdDeviation="5" />
+              <feColorMatrix
+                type="matrix"
+                values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -9"
+              />
+            </filter>
+          </defs>
+        </svg>
+        <div
+          className="stage"
+          key={preset.id}
+          onTransitionEnd={event => {
+            if (
+              event.target === event.currentTarget &&
+              event.propertyName === 'scale'
+            )
+              bus.invalidate();
+          }}
+        >
           <Stage params={params} />
-          <p className="stage__hint">{preset.hint}</p>
         </div>
-
-        <aside className="panel" aria-label={`${preset.title} controls`}>
-          <div className="panel__head">
-            <span className="kicker">Controls</span>
-            <button
-              type="button"
-              className="reset"
-              disabled={!dirty}
-              onClick={() => setParams(preset.defaults)}
-            >
-              Reset
-            </button>
+        <Collapsible>
+          <div className="toolbar">
+            <nav aria-label="Examples">
+              {[-1, 1].map(delta => {
+                const next =
+                  presets[(index + delta + presets.length) % presets.length];
+                return (
+                  <a
+                    key={delta}
+                    href={'#' + next.id}
+                    aria-label={
+                      (delta < 0 ? 'Previous' : 'Next') +
+                      ' example, ' +
+                      next.title
+                    }
+                    title={next.title}
+                  >
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden
+                    >
+                      <path d={delta < 0 ? 'M10 4 6 8l4 4' : 'M6 4l4 4-4 4'} />
+                    </svg>
+                  </a>
+                );
+              })}
+            </nav>
+            <div className="caption" aria-live="polite">
+              <h2>{preset.title}</h2>
+              <p>{preset.hint}</p>
+            </div>
+            <CollapsibleTrigger className="adjust">
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 16 16"
+                stroke="currentColor"
+                strokeWidth="1.3"
+                strokeLinecap="round"
+                fill="none"
+                aria-hidden
+              >
+                <path d="M2 5h2m4 0h6M2 11h6m4 0h2" />
+                <circle cx="6" cy="5" r="2" />
+                <circle cx="10" cy="11" r="2" />
+              </svg>
+              Adjust
+            </CollapsibleTrigger>
           </div>
-          <Controls
-            id={preset.id}
-            defs={preset.params}
-            values={params}
-            onChange={(key, value) => setParams(p => ({ ...p, [key]: value }))}
-          />
-          <ul className="chips" aria-label="Signals used">
-            {preset.signals.map(s => (
-              <li key={s}>{s}</li>
-            ))}
-          </ul>
-          <ExportPanel
-            jsx={preset.exportJsx(params)}
-            css={preset.exportCss(params)}
-          />
-        </aside>
-      </div>
-    </section>
+          <CollapsiblePanel className="parameter-panel">
+            <div className="parameters">
+              <div className="reset-row">
+                <h2>Parameters</h2>
+                <Button
+                  disabled={Object.keys(preset.defaults).every(
+                    k => params[k] === preset.defaults[k]
+                  )}
+                  onClick={() => setParams(preset.defaults)}
+                >
+                  Reset
+                </Button>
+              </div>
+              <Controls
+                id={preset.id}
+                defs={preset.params}
+                values={params}
+                onChange={(key, value) =>
+                  setParams({ ...params, [key]: value })
+                }
+              />
+            </div>
+          </CollapsiblePanel>
+        </Collapsible>
+      </section>
+      <ExportPanel
+        asset={
+          typeof preset.asset === 'function'
+            ? preset.asset(params)
+            : preset.asset
+        }
+        jsx={preset.exportJsx(params)}
+        css={preset.exportCss(params)}
+      />
+    </div>
   );
 }

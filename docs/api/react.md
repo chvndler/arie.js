@@ -114,12 +114,84 @@ Optional. Scopes every hook below it to a specific bus (an iframe, a test bus wi
 
 ## Components
 
-| Component                | Props                                    | Notes                                                  |
-| ------------------------ | ---------------------------------------- | ------------------------------------------------------ |
-| `<ArieDot />`            | `size`, `color`, `className`, `style`    | Fixed dot that follows the pointer via `useArieMotion` |
-| `<Arie />`               | `space?: 'client' \| 'page' \| 'screen'` | Renders `x, y`                                         |
-| `<ArieCursorPosition />` | —                                        | Padded `X:`/`Y:` readout                               |
-| `<AriePosition />`       | —                                        | JSON `{ x, y }`                                        |
+| Component                       | Props                                    | Notes                                                  |
+| ------------------------------- | ---------------------------------------- | ------------------------------------------------------ |
+| [ThermalTrail](#thermaltrail)   | `ThermalTrailProps`                      | Spring-driven heat behind dots or an SVG path          |
+| [PixelDissolve](#pixeldissolve) | `PixelDissolveProps`                     | Interactive text, image or SVG canvas                  |
+| `<ArieDot />`                   | `size`, `color`, `className`, `style`    | Fixed dot that follows the pointer via `useArieMotion` |
+| `<Arie />`                      | `space?: 'client' \| 'page' \| 'screen'` | Renders `x, y`                                         |
+| `<ArieCursorPosition />`        | —                                        | Padded `X:`/`Y:` readout                               |
+| `<AriePosition />`              | —                                        | JSON `{ x, y }`                                        |
+
+### ThermalTrail
+
+```tsx
+import { ThermalTrail } from 'arie-js';
+
+export function Examples() {
+  return (
+    <>
+      <ThermalTrail />
+      <ThermalTrail
+        path="M50 5 L95 50 L50 95 L5 50 Z"
+        viewBox={[0, 0, 100, 100]}
+        alt="Diamond with glowing edges"
+        spread={30}
+      />
+    </>
+  );
+}
+```
+
+The default ring has twelve dots. Move or drag across them to paint a trail. Pressing increases its radius by 25%. Leaving the stage returns the trail to its resting arc. The component uses the shared Arie frame loop, skips offscreen and settled idle frames and applies targets directly under reduced motion.
+
+| Prop                 | Default            | Behavior                                                                                   |
+| -------------------- | ------------------ | ------------------------------------------------------------------------------------------ |
+| `path`               | omitted            | A filled SVG path's `d` string switches the effect to edge glow.                           |
+| `viewBox`            | `[0, 0, 100, 100]` | Source coordinates as `[minX, minY, width, height]`. Use positive dimensions.              |
+| `radius`             | 37                 | Trail width and reach.                                                                     |
+| `spread`             | 24                 | Distance that pigment spreads from each dot or edge.                                       |
+| `stiffness`          | 380                | Higher values make the spring chain follow more quickly.                                   |
+| `size`               | 7.2                | Dot radius or relative path scale. The demo uses 4–9.                                      |
+| `alt`                | Interaction hint   | Accessible canvas label. Use an empty string for decoration.                               |
+| `className`, `style` | unset              | Applied to the responsive 4:3 wrapper. Set its width or max-width to control display size. |
+
+The heat field uses a 336 × 252 coordinate system. The black SVG stays sharp above it. Path mode samples up to 1,024 points along the outline and caches them across frames. Use a single path in its original coordinate space, with transforms baked into the geometry. Full SVG documents, file URLs and separate stroke styling are unsupported. Keep the wrapper at 4:3 to align the layers. Touch gestures on the canvas are reserved for brushing.
+
+### PixelDissolve
+
+```tsx
+import { PixelDissolve } from 'arie-js';
+
+export function Gallery() {
+  return (
+    <>
+      <PixelDissolve text="Hello" color="#242526" background="#a2d59b" />
+      <PixelDissolve src="/photo.jpg" alt="Pines in fog" idle={0} />
+      <PixelDissolve
+        svg='<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><circle cx="50" cy="50" r="40" fill="blue"/></svg>'
+        alt="Blue circle"
+      />
+    </>
+  );
+}
+```
+
+Choose exactly one source. `text` draws a single line and supplies its accessible name. `src` accepts a browser image URL, including SVG files. `svg` accepts self-contained SVG markup as a string with an SVG namespace. Images scale to fit without cropping and retain color and transparency. Both image forms require `alt`. Use an empty string for decorative work.
+
+| Prop                             | Default                               | Behavior                                                                                              |
+| -------------------------------- | ------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `width`, `height`                | 568, 426                              | Logical canvas dimensions. The canvas shrinks to fit its container.                                   |
+| `font`, `letterSpacing`, `color` | `bold 112px sans-serif`, 0, `#242526` | Canvas font shorthand, tracking in pixels and text fill. Supply your own font CSS.                    |
+| `background`                     | `transparent`                         | CSS background behind the artwork.                                                                    |
+| `size`, `radius`, `scatter`      | 3, 100, 78                            | Tile size, brush radius and displacement scale in logical pixels. Pressing expands the radius by 50%. |
+| `idle`                           | 1                                     | Edge scatter at rest from 0 to 1.                                                                     |
+| `className`, `style`             | unset                                 | Applied to the canvas. The default touch action reserves gestures within the canvas for brushing.     |
+| `onError`                        | unset                                 | Receives an Error if the image cannot load or the canvas cannot be sampled.                           |
+
+Use same-origin assets or a host that allows anonymous CORS. Inline SVG requires `data:` images to be allowed by your content security policy. The effect samples a still frame. It does not play animated images or render interactive SVG elements. The backing canvas is capped at 2048 pixels on its longest side and the grid at 568 tiles per axis.
+
+Rendering starts after mount. The shared motion loop skips offscreen targets and reduced motion applies input without spring easing. Keep essential copy available as HTML if it must be selectable or visible before hydration.
 
 ## Utilities
 

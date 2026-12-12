@@ -39,6 +39,8 @@ export interface Preset {
   Stage: ComponentType<{ params: Params }>;
   /** Stage interaction hint. */
   hint: string;
+  /** Local asset used by the example code. */
+  asset?: string | ((params: Params) => string | undefined);
   exportJsx(params: Params): string;
   exportCss(params: Params): string;
 }

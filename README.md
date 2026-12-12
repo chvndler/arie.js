@@ -1,8 +1,10 @@
-# ARIE®
+# arie.js
 
-**Spatial input for motion design.** ARIE (`arie-js`) runs a single `requestAnimationFrame` signal bus for pointer, scroll and element targets. Its creative primitives (springs, parallax, magnetics, scroll scrubbing) output transforms and `--arie-*` CSS variables. A framework-agnostic core ships with a React adapter.
+**Spatial input for motion design.** arie.js (`arie-js`) runs a single `requestAnimationFrame` signal bus for pointer, scroll and element targets. Its creative primitives (springs, parallax, magnetics, scroll scrubbing) output transforms and `--arie-*` CSS variables. A framework-agnostic core ships with a React adapter.
 
-![ARIE](https://s3.amazonaws.com/truth.cloud/assets/ARIE%C2%A9.png)
+The React [ThermalTrail component](./docs/api/react.md#thermaltrail) paints heat behind a ring of dots or a custom SVG path. The [PixelDissolve component](./docs/api/react.md#pixeldissolve) scatters text, images and SVG artwork under the pointer.
+
+![arie.js — Spring response](./apps/website/public/static/img/og.jpg)
 
 ```sh
 pnpm add arie-js
@@ -12,17 +14,17 @@ pnpm add arie-js
 import { useRef } from 'react';
 import { useArieMotion } from 'arie-js';
 
-export function Eye() {
-  const eye = useRef<HTMLDivElement>(null);
+export function Needle() {
+  const dial = useRef<HTMLDivElement>(null);
   const needle = useRef<HTMLDivElement>(null);
-  // measure the eye, rotate the needle toward the pointer, zero React renders
+  // measure the dial, rotate the needle toward the pointer, zero React renders
   useArieMotion(
     needle,
     ({ target }) => target && { transform: { rotate: target.angle } },
-    { target: eye }
+    { target: dial }
   );
   return (
-    <div ref={eye} className="eye">
+    <div ref={dial} className="dial">
       <div ref={needle} className="needle" />
     </div>
   );
@@ -31,11 +33,11 @@ export function Eye() {
 
 ## What's here
 
-| Path                                         | What                                                                                                |
-| -------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| [`package/arie-react`](./package/arie-react) | The `arie-js` library ([README](./package/arie-react/README.md))                                    |
-| [`apps/website`](./apps/website)             | The playground: eye-tracking hero plus a lab of presets with live controls and JSX / CSS-var export |
-| [`docs`](./docs)                             | Getting started, signal model, API reference, recipes, migration, contributing                      |
+| Path                                         | What                                                                                 |
+| -------------------------------------------- | ------------------------------------------------------------------------------------ |
+| [`package/arie-react`](./package/arie-react) | The `arie-js` library ([README](./package/arie-react/README.md))                     |
+| [`apps/website`](./apps/website)             | The playground: eight motion experiments with live controls and JSX / CSS-var export |
+| [`docs`](./docs)                             | Getting started, signal model, API reference, recipes, migration, contributing       |
 
 ## Develop
 

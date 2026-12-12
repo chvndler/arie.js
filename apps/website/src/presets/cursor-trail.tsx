@@ -21,6 +21,10 @@ export function TrailStage({ params }: { params: Params }) {
     let lead = { x: target.x, y: target.y };
     let active = false;
     springs.forEach((spring, i) => {
+      if (frame.reducedMotion) {
+        spring.x.set(lead.x);
+        spring.y.set(lead.y);
+      }
       const p = spring.step(frame.dt, lead);
       const el = dots.current[i];
       if (el) {
@@ -51,16 +55,18 @@ export function TrailStage({ params }: { params: Params }) {
       className="trail"
       style={{ '--dot': `${size}px` } as CSSProperties}
     >
-      {springs.map((_, i) => (
-        <span
-          key={i}
-          ref={el => {
-            dots.current[i] = el;
-          }}
-          className="trail__dot"
-          style={{ '--k': i / Math.max(1, count - 1) } as CSSProperties}
-        />
-      ))}
+      <div className="trail__liquid">
+        {springs.map((_, i) => (
+          <span
+            key={i}
+            ref={el => {
+              dots.current[i] = el;
+            }}
+            className="trail__dot"
+            style={{ '--k': i / Math.max(1, count - 1) } as CSSProperties}
+          />
+        ))}
+      </div>
       <p className="trail__label">trail</p>
     </div>
   );
@@ -133,8 +139,9 @@ export const trailPreset: Preset = {
     stretch: 0.6,
   },
   Stage: TrailStage,
-  exportJsx: p => `import { useMemo, useRef } from 'react';
-import { createSpring2D, toTransform, useArieMotion } from 'arie-js';
+  exportJsx: p => `'use client';
+import { useMemo, useRef } from 'react';
+import { createSpring2D, toDegrees, toTransform, useArieMotion } from 'arie-js';
 
 const COUNT = ${p.count};
 const SIZE = ${p.size};
@@ -153,10 +160,20 @@ export function CursorTrail() {
     let lead = { x: target.x, y: target.y };
     let active = false;
     springs.forEach((spring, i) => {
+      if (frame.reducedMotion) {
+        spring.x.set(lead.x);
+        spring.y.set(lead.y);
+      }
       const p = spring.step(frame.dt, lead);
       const scale = 1 - (i / COUNT) * ${p.falloff};
-      dots.current[i]!.style.transform = toTransform({
-        x: p.x - SIZE / 2, y: p.y - SIZE / 2, scale,
+      const speed = Math.hypot(spring.x.velocity, spring.y.velocity);
+      const head = i === 0 && ${p.stretch} > 0;
+      const dot = dots.current[i];
+      if (dot) dot.style.transform = toTransform({
+        x: p.x - SIZE / 2, y: p.y - SIZE / 2,
+        rotate: head ? toDegrees(Math.atan2(spring.y.velocity, spring.x.velocity)) : undefined,
+        scaleX: head ? scale * (1 + Math.min(speed / 1600, 1.6) * ${p.stretch}) : scale,
+        scaleY: scale,
       });
       lead = p;
       active ||= !spring.resting;
@@ -174,6 +191,8 @@ export function CursorTrail() {
 }`,
   exportCss: p => `.trail {
   position: relative;
+  aspect-ratio: 4 / 3;
+  touch-action: none;
   overflow: hidden;
 }
 
@@ -184,7 +203,7 @@ export function CursorTrail() {
   width: ${p.size}px;
   height: ${p.size}px;
   border-radius: 50%;
-  background: #b7b4fe;
+  background: #242526;
   /* --arie-hover: 1 while the pointer is over the stage */
   opacity: var(--arie-hover, 0);
   transition: opacity 240ms ease;

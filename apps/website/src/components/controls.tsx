@@ -1,5 +1,18 @@
 'use client';
 
+import {
+  SegmentedControl,
+  SegmentedControlIndicator,
+  SegmentedControlItem,
+} from '@ui-sdk/react/segmented-control';
+import {
+  Slider,
+  SliderControl,
+  SliderIndicator,
+  SliderThumb,
+  SliderTrack,
+} from '@ui-sdk/react/slider';
+import { Switch, SwitchThumb } from '@ui-sdk/react/switch';
 import type { ParamDef, Params } from '@/presets';
 
 const format = (value: number, step: number) =>
@@ -21,70 +34,76 @@ export function Controls({
   return (
     <div className="controls">
       {defs.map(def => {
-        const inputId = `${id}-${def.key}`;
+        const labelId = `${id}-${def.key}-label`;
+        const label = (
+          <span id={labelId} className="control__label">
+            {def.label}
+          </span>
+        );
         const value = values[def.key];
-        if (def.type === 'toggle') {
+        if (def.type === 'toggle')
           return (
-            <label
-              key={def.key}
-              className="control control--toggle"
-              htmlFor={inputId}
-            >
-              <span className="control__label">{def.label}</span>
-              <input
-                id={inputId}
-                type="checkbox"
-                role="switch"
+            <label key={def.key} className="control control--toggle">
+              {label}
+              <Switch
+                className="switch"
+                aria-labelledby={labelId}
                 checked={value === 1}
-                onChange={e => onChange(def.key, e.target.checked ? 1 : 0)}
-              />
-              <span className="switch" aria-hidden />
+                onCheckedChange={checked => onChange(def.key, Number(checked))}
+              >
+                <SwitchThumb />
+              </Switch>
             </label>
           );
-        }
-        if (def.type === 'select') {
+        if (def.type === 'select')
           return (
             <div key={def.key} className="control control--select">
-              <span className="control__label">{def.label}</span>
-              <div
+              {label}
+              <SegmentedControl
                 className="segmented"
-                role="radiogroup"
-                aria-label={def.label}
+                aria-labelledby={labelId}
+                value={String(value)}
+                onValueChange={next => {
+                  if (next !== null) onChange(def.key, Number(next));
+                }}
               >
+                <SegmentedControlIndicator className="segment-indicator" />
                 {def.options.map(option => (
-                  <button
+                  <SegmentedControlItem
                     key={option.value}
-                    type="button"
-                    role="radio"
-                    aria-checked={value === option.value}
-                    onClick={() => onChange(def.key, option.value)}
+                    value={String(option.value)}
                   >
                     {option.label}
-                  </button>
+                  </SegmentedControlItem>
                 ))}
-              </div>
+              </SegmentedControl>
             </div>
           );
-        }
-        const pct = ((value - def.min) / (def.max - def.min)) * 100;
+        const display = format(value, def.step) + (def.unit ?? '');
         return (
-          <label key={def.key} className="control" htmlFor={inputId}>
-            <span className="control__label">{def.label}</span>
-            <output className="control__value" htmlFor={inputId}>
-              {format(value, def.step)}
-              {def.unit ?? ''}
-            </output>
-            <input
-              id={inputId}
-              type="range"
-              min={def.min}
-              max={def.max}
-              step={def.step}
-              value={value}
-              style={{ '--pct': `${pct}%` } as React.CSSProperties}
-              onChange={e => onChange(def.key, Number(e.target.value))}
-            />
-          </label>
+          <Slider<number>
+            key={def.key}
+            className="control"
+            aria-labelledby={labelId}
+            min={def.min}
+            max={def.max}
+            step={def.step}
+            value={value}
+            onValueChange={next => onChange(def.key, next)}
+          >
+            {label}
+            <span className="control__value">{display}</span>
+            <SliderControl className="slider">
+              <SliderTrack className="slider-track">
+                <SliderIndicator className="slider-fill" />
+                <SliderThumb
+                  className="slider-thumb"
+                  aria-label={def.label}
+                  aria-valuetext={display}
+                />
+              </SliderTrack>
+            </SliderControl>
+          </Slider>
         );
       })}
     </div>

@@ -1,4 +1,5 @@
 'use client';
+import { Button } from '@ui-sdk/react/button';
 
 import {
   useCallback,
@@ -81,13 +82,13 @@ export function CopyButton({
 }) {
   const [copied, copy] = useCopy();
   return (
-    <button
+    <Button
       type="button"
       className={copied ? 'copy is-copied' : 'copy'}
       onClick={() => copy(text)}
       aria-live="polite"
     >
       {copied ? 'Copied' : label}
-    </button>
+    </Button>
   );
 }

@@ -45,3 +45,5 @@ export {
   type CursorDot,
   type CursorDotPosition,
 } from './react/compat';
+export { PixelDissolve, type PixelDissolveProps } from './react/pixel-dissolve';
+export { ThermalTrail, type ThermalTrailProps } from './react/thermal-trail';

@@ -24,14 +24,17 @@ export function MagneticButton({ children }: { children: ReactNode }) {
         radius: 140,
         strength: 0.4,
       });
-      const { x, y } = pull.step(
-        frame.dt,
-        frame.pointer.inside ? m : { x: 0, y: 0 }
-      );
+      const { x, y } = frame.reducedMotion
+        ? { x: 0, y: 0 }
+        : pull.step(frame.dt, frame.pointer.inside ? m : { x: 0, y: 0 });
       return {
-        transform: { x, y, scale: target.down ? 0.9 : 1 },
+        transform: {
+          x,
+          y,
+          scale: target.down && !frame.reducedMotion ? 0.9 : 1,
+        },
         vars: { pull: m.active },
-        active: !pull.resting,
+        active: !frame.reducedMotion && !pull.resting,
       };
     },
     { target: zone }
@@ -51,8 +54,8 @@ export function MagneticButton({ children }: { children: ReactNode }) {
 .magnet__button {
   background: color-mix(
     in oklab,
-    #b7b4fe calc(var(--arie-pull, 0) * 100%),
-    #f3f1ec
+    #aff005 calc(var(--arie-pull, 0) * 100%),
+    #1cdb88
   );
   transition: background 200ms ease;
   will-change: transform;
