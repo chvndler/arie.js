@@ -1,8 +1,7 @@
-import { ransomNotePreset } from './ransom-note';
 import { badgeTrailPreset } from './badge-trail';
 import { slideStackPreset } from './slide-stack';
 import { orbitPreset } from './orbit';
-import { elasticPreset } from './elastic-ink';
+import { elasticPreset, liquidPreset } from './elastic-ink';
 import { fluidPreset } from './fluid-type';
 import { slitPreset } from './slit-scan';
 import { tileFieldPreset } from './tile-field';
@@ -22,13 +21,13 @@ export const presets: Preset[] = [
   dissolvePreset,
   fluidPreset,
   elasticPreset,
+  liquidPreset,
   slitPreset,
   tileFieldPreset,
   chladniPreset,
   orbitPreset,
   slideStackPreset,
   badgeTrailPreset,
-  ransomNotePreset,
   springPreset,
   fieldPreset,
   scrubPreset,

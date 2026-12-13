@@ -1,8 +1,10 @@
 // Adapted from https://design.how/vault/badge-trail (MIT, Arlan Marat). See LICENSE.
+import type { PointerState } from '../../core/types.js';
 import { emotions, GestureTracker, type Gesture } from './gesture';
 import {
   nextWordBag,
   badgeStyle,
+  badgeColors,
   type BadgeTrailTheme,
   type BadgeTrailVariant,
 } from './badges.js';
@@ -15,7 +17,7 @@ import {
   INTENSITY_FLOOR,
   PAD_X,
   PAD_Y,
-  SPECIAL_EVERY,
+  TELEMETRY_EVERY,
   SPEED_FULL,
 } from './params';
 
@@ -44,6 +46,7 @@ const GHOST = {
   ay2: 0.12,
 };
 
+type Reading = Pick<PointerState, 'x' | 'y' | 'speed'>;
 type Badge = {
   element?: HTMLSpanElement;
   x: number;
@@ -59,7 +62,7 @@ type Badge = {
   exitRot: number;
   seed: number;
   depth: number;
-  special: boolean;
+  reading: boolean;
   scram: string;
   offX: number;
   offY: number;
@@ -121,11 +124,29 @@ export interface TrailSettings {
   minTravel: number;
   maxLive: number;
   ghost: boolean;
+  telemetry: boolean;
 }
+
+// Use viewport CSS pixels, independent of the badge layer's visual scale.
+const readings = [
+  (p: Reading) => `${Math.round(p.speed)} PX/S`,
+  (p: Reading, prev: Reading) => {
+    const angle = Math.round(
+      (Math.atan2(p.y - prev.y, p.x - prev.x) * 180) / Math.PI
+    );
+    return `${angle}°`.replace('-', '−');
+  },
+  (p: Reading) => `X: ${Math.round(p.x)}`,
+  (p: Reading) => `Y: ${Math.round(p.y)}`,
+  (p: Reading, prev: Reading) =>
+    `Δ ${Math.round(Math.hypot(p.x - prev.x, p.y - prev.y))}PX`,
+];
 
 export class BadgeTrailEngine {
   private live: Badge[] = [];
   private seq = 0;
+  private pointerDrops = 0;
+  private previousPointer?: Reading;
   private clock = 0;
   private pointing = false;
   private pending?: { gesture: Gesture; text: string };
@@ -139,24 +160,26 @@ export class BadgeTrailEngine {
   private leftAt = -Infinity;
   private blendFrom = { x: 0, y: 0 };
   private readonly nextWord: (gesture: Gesture) => string;
-  private readonly startPhase = Math.random();
+  private readonly startPhase: number;
   private theme: BadgeTrailTheme = 'spectrum';
   private variant: BadgeTrailVariant = 'rounded';
 
   constructor(
-    private layer: HTMLDivElement,
+    private layer: HTMLDivElement | null,
     words: readonly string[],
-    private charW: number
+    private charW: number,
+    private random = Math.random
   ) {
+    this.startPhase = random();
     if (words.length) {
-      this.nextWord = nextWordBag(words);
+      this.nextWord = nextWordBag(words, random);
     } else {
       this.tracker = new GestureTracker();
       const bags = new Map<Gesture, () => string>();
       this.nextWord = gesture => {
         let next = bags.get(gesture);
         if (!next) {
-          next = nextWordBag(emotions[gesture]);
+          next = nextWordBag(emotions[gesture], random);
           bags.set(gesture, next);
         }
         return next();
@@ -180,12 +203,12 @@ export class BadgeTrailEngine {
       this.variant,
       b.phase,
       b.intensity,
-      b.special
+      b.reading
     );
   }
 
   destroy() {
-    this.layer.replaceChildren();
+    this.layer?.replaceChildren();
     this.live = [];
   }
 
@@ -204,7 +227,12 @@ export class BadgeTrailEngine {
     dt: number,
     w: number,
     h: number,
-    point: { x: number; y: number; down: boolean } | null,
+    point: {
+      x: number;
+      y: number;
+      down: boolean;
+      pointer: Reading;
+    } | null,
     settings: TrailSettings
   ) {
     this.clock += dt * 1000;
@@ -219,6 +247,7 @@ export class BadgeTrailEngine {
       this.pending = undefined;
       this.stopped = false;
     }
+    if (!point || !settings.telemetry) this.previousPointer = undefined;
     this.pointing = !!point;
     if (point) {
       this.px = point.x;
@@ -251,7 +280,15 @@ export class BadgeTrailEngine {
         'slow';
       if (gesture !== 'stop') this.stopped = false;
       if (!this.stopped && live.length < settings.maxLive)
-        this.drop(now, w, h, settings, dtFrames, gesture);
+        this.drop(
+          now,
+          w,
+          h,
+          settings,
+          dtFrames,
+          gesture,
+          settings.telemetry ? point?.pointer : undefined
+        );
     }
     this.prevPx = this.px;
     this.prevPy = this.py;
@@ -267,7 +304,7 @@ export class BadgeTrailEngine {
       b.tgtX *= 1 - decayK;
       b.tgtY *= 1 - decayK;
       const age = now - b.born;
-      if (age < SCRAMBLE_MS && b.text.length > 1) {
+      if (!b.reading && age < SCRAMBLE_MS && b.text.length > 1) {
         const locked = Math.floor((age / SCRAMBLE_MS) * b.text.length);
         let s = '';
         for (let c = 0; c < b.text.length; c++)
@@ -275,7 +312,7 @@ export class BadgeTrailEngine {
             c < locked
               ? b.text[c]
               : SCRAMBLE_CHARS[
-                  Math.floor(Math.random() * SCRAMBLE_CHARS.length)
+                  Math.floor(this.random() * SCRAMBLE_CHARS.length)
                 ];
         b.scram = s;
       } else b.scram = b.text;
@@ -287,7 +324,28 @@ export class BadgeTrailEngine {
     return live.length > 0 || cooling || (!point && settings.ghost);
   }
 
+  snapshot() {
+    return this.live.map(b => {
+      const m = pose(b, this.clock);
+      return {
+        born: b.born,
+        text: b.text,
+        display: b.scram,
+        outlined: b.reading,
+        width: b.w,
+        height: b.h,
+        x: b.x + b.w / 2 + m.dx,
+        y: b.y + b.h / 2 + m.dy,
+        scale: m.scale,
+        rotation: m.rot,
+        opacity: m.opacity,
+        ...badgeColors(this.theme, b.phase, b.intensity),
+      };
+    });
+  }
+
   private paint(b: Badge, now: number) {
+    if (!this.layer) return;
     let span = b.element;
     if (!span) {
       span = document.createElement('span');
@@ -307,9 +365,9 @@ export class BadgeTrailEngine {
       this.layer.appendChild(span);
     }
     if (span.textContent !== b.scram) span.textContent = b.scram;
-    const m = badgeMotion(b, now);
-    span.style.opacity = String(m.opacity * (1 - b.depth * 0.12));
-    span.style.transform = `translate(${m.dx + b.offX}px,${m.dy + b.offY}px) scale(${m.scale * (1 - b.depth * 0.06)}) rotate(${m.rot}deg)`;
+    const m = pose(b, now);
+    span.style.opacity = String(m.opacity);
+    span.style.transform = `translate(${m.dx}px,${m.dy}px) scale(${m.scale}) rotate(${m.rot}deg)`;
   }
 
   private drop(
@@ -318,7 +376,8 @@ export class BadgeTrailEngine {
     h: number,
     settings: TrailSettings,
     dtFrames: number,
-    gesture: Gesture
+    gesture: Gesture,
+    pointer?: Reading
   ) {
     const { px, py } = this;
     const last = this.lastDrop;
@@ -331,9 +390,25 @@ export class BadgeTrailEngine {
         (gesture !== 'stop' && travelled < settings.minTravel))
     )
       return;
-    if (this.pending?.gesture !== gesture)
-      this.pending = { gesture, text: this.nextWord(gesture) };
-    const { text } = this.pending;
+    // Only accepted pointer drops advance the rotation. Keep stops as words.
+    const previous = this.previousPointer;
+    const moving = pointer && gesture !== 'stop';
+    const due = (this.pointerDrops + 1) % TELEMETRY_EVERY === 0;
+    let text: string;
+    const reading =
+      !!moving &&
+      !!previous &&
+      due &&
+      (pointer.x !== previous.x || pointer.y !== previous.y);
+    if (reading) {
+      const index =
+        Math.floor(this.pointerDrops / TELEMETRY_EVERY) % readings.length;
+      text = readings[index](pointer, previous);
+    } else {
+      if (this.pending?.gesture !== gesture)
+        this.pending = { gesture, text: this.nextWord(gesture) };
+      text = this.pending.text;
+    }
     const bw = Math.min(w, Math.ceil(text.length * this.charW) + PAD_X * 2);
     const bh = FONT_PX + PAD_Y * 2;
     const x = Math.max(0, Math.min(w - bw, px - bw / 2));
@@ -354,6 +429,8 @@ export class BadgeTrailEngine {
     const y = center + offset;
 
     this.pending = undefined;
+    if (moving && (!due || reading)) this.pointerDrops++;
+    this.previousPointer = pointer;
     this.stopped = gesture === 'stop';
     const vx = this.prevPx >= 0 ? px - this.prevPx : 0;
     const vy = this.prevPy >= 0 ? py - this.prevPy : 0;
@@ -385,15 +462,15 @@ export class BadgeTrailEngine {
       w: bw,
       h: bh,
       text,
-      phase: (this.startPhase + this.seq / 15) % 1,
+      phase: (this.startPhase + this.seq++ / 15) % 1,
       intensity,
       born: now,
       dirX: dx,
       dirY: dy,
-      exitRot: (Math.random() < 0.5 ? -1 : 1) * (4 + Math.random() * 5),
-      seed: Math.random() * 1000,
+      exitRot: (this.random() < 0.5 ? -1 : 1) * (4 + this.random() * 5),
+      seed: this.random() * 1000,
       depth: 0,
-      special: ++this.seq % SPECIAL_EVERY === 0,
+      reading,
       scram: text,
       offX: 0,
       offY: 0,
@@ -403,4 +480,40 @@ export class BadgeTrailEngine {
 
     this.lastDrop = { t: now, x: px, y: py, have: true };
   }
+}
+
+function pose(b: Badge, now: number) {
+  const m = badgeMotion(b, now);
+  m.dx += b.offX;
+  m.dy += b.offY;
+  m.opacity *= 1 - b.depth * 0.12;
+  m.scale *= 1 - b.depth * 0.06;
+  return m;
+}
+
+/** Fixed-step badge simulation for deterministic playback without a DOM. */
+export function createBadgeSimulation(
+  options: Omit<TrailSettings, 'ghost'> & {
+    width: number;
+    height: number;
+    theme: BadgeTrailTheme;
+    seed: number;
+  }
+) {
+  let seed = options.seed;
+  const random = () =>
+    (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
+  const engine = new BadgeTrailEngine(null, [], FONT_PX * 0.6, random);
+  engine.setAppearance(options.theme, 'rounded');
+  const settings = { ...options, ghost: false };
+  return (point: (Reading & { down: boolean }) | null) => {
+    engine.advance(
+      1 / 60,
+      options.width,
+      options.height,
+      point && { ...point, pointer: point },
+      settings
+    );
+    return engine.snapshot();
+  };
 }

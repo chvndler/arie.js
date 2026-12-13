@@ -2,9 +2,12 @@ import { ButtonLink } from './glaze/ui/button';
 import Image from 'next/image';
 import Link from 'next/link';
 
+export const siteDescription =
+  'Interactive type, image effects, and cursor trails for React. Rigs, scripts, and expressions for After Effects.';
+
 export const REPO = 'https://github.com/chvndler/arie.js';
 
-export const DOCS = REPO + '/tree/main/docs';
+export const DOCS = '/docs';
 
 export function Header() {
   return (
@@ -37,10 +40,21 @@ export function Header() {
 export function Footer() {
   return (
     <footer>
-      <span>By Chandler Chappell</span>
-      <ButtonLink variant="ghost" href="https://www.npmjs.com/package/arie-js">
-        npm
-      </ButtonLink>
+      <span>© {new Date().getFullYear()} arie.js</span>
+      <nav aria-label="Footer">
+        <ButtonLink
+          variant="ghost"
+          href="https://www.npmjs.com/package/arie-js"
+        >
+          npm
+        </ButtonLink>
+        <ButtonLink variant="ghost" href={REPO}>
+          GitHub
+        </ButtonLink>
+        <ButtonLink variant="ghost" href="https://www.chvndler.ch/">
+          chvndler.ch
+        </ButtonLink>
+      </nav>
     </footer>
   );
 }

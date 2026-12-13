@@ -19,8 +19,8 @@
     radial-gradient(ellipse 78% 80% at 94% 38%, var(--brand-lime), transparent),
     var(--paper);
   --mint: #1cdb88;
-  --font-display: 'Inter Variable', sans-serif;
-  --mono: 'IBM Plex Mono', monospace;
+  --font-display: var(--font-sans);
+  --mono: var(--font-mono);
   font: 14px/1.5 var(--font-display);
   color: var(--fg);
   background: var(--brand-wash);
@@ -69,8 +69,8 @@
 .spring__liquid {
   filter: var(--arie-filter, none);
 }
-.trail__liquid {
-  filter: url(#liquid);
+[data-preset='badge-trail'] .stage {
+  background: #fff;
 }
 .spring__wave,
 .spring__drop {
@@ -354,16 +354,9 @@
     transform: none;
   }
 }
-.ransom-note {
-  --visual-wide: 'Archivo Black', sans-serif;
-  --visual-mono: var(--mono);
-  --visual-sans: var(--font-display);
-}
-
 /* Demo roots ship a wide inline aspect ratio for consumers. Fit this stage. */
 :is(
     [data-preset='orbit'],
-    [data-preset='ransom-note'],
     [data-preset='badge-trail'],
     [data-preset='slide-stack']
   )
@@ -371,13 +364,15 @@
   > :first-child {
   aspect-ratio: 4/3 !important;
 }
-[data-preset='badge-trail'] .stage > :first-child {
+[data-preset='badge-trail'] .badge-artwork {
+  background: transparent !important;
+  aspect-ratio: 4 / 3 !important;
   font-family: var(--mono) !important;
 }
 [data-preset='fluid-type'] .stage canvas {
   background: #ffdc32;
 }
-[data-preset='elastic-ink'] .stage canvas {
+:is([data-preset='elastic-ink'], [data-preset='liquid-ink']) .stage canvas {
   background: #fcfcfc;
 }
 [data-preset='tile-field'] .stage-center {
@@ -389,6 +384,7 @@
     [data-preset='tile-field'],
     [data-preset='fluid-type'],
     [data-preset='elastic-ink'],
+    [data-preset='liquid-ink'],
     [data-preset='slide-stack']
   )
   .stage

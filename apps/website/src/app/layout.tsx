@@ -1,18 +1,16 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
-import '@fontsource-variable/inter/index.css';
-import '@fontsource/ibm-plex-mono/latin-400.css';
+import { siteDescription as description } from '@/components/site';
 import '@fontsource/archivo-black/latin-400.css';
 import '@ui-sdk/core/layer.css';
 import '@/components/glaze/styles.css';
 import { GlazePortalProvider } from '@/lib/glaze/portal';
+import './typography.css';
 import './globals.css';
 import './artwork.css';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://arie.chvndler.ch';
-const title = 'arie.js — Pointer and scroll motion for React';
-const description =
-  'A single requestAnimationFrame signal bus for pointer, scroll and element targets, with springs, parallax, magnetics and scroll scrubbing for React.';
+const title = 'arie.js — Interactive motion for React';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

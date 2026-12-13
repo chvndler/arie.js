@@ -26,6 +26,7 @@ export interface BadgeTrailProps {
   theme?: BadgeTrailTheme;
   variant?: BadgeTrailVariant;
   words?: readonly string[];
+  telemetry?: boolean;
   dropMs?: number;
   minTravel?: number;
   maxLive?: number;
@@ -40,6 +41,7 @@ export function BadgeTrail({
   theme = 'spectrum',
   variant = 'rounded',
   words = [],
+  telemetry,
   dropMs = DROP_MS,
   minTravel = MIN_TRAVEL,
   maxLive = MAX_LIVE,
@@ -60,9 +62,11 @@ export function BadgeTrail({
     ? vocabulary
     : [...emotions.slow, emotions.circle[0]];
   const key = JSON.stringify(vocabulary);
+  const showData = telemetry ?? vocabulary.length === 0;
   const options = useRef({
     theme,
     variant,
+    telemetry: showData,
     dropMs,
     minTravel,
     maxLive,
@@ -73,6 +77,7 @@ export function BadgeTrail({
     options.current = {
       theme,
       variant,
+      telemetry: showData,
       dropMs: clamp(dropMs, 16, 1000),
       minTravel: clamp(minTravel, 1, 300),
       maxLive: Math.round(clamp(maxLive, 1, 64)),
@@ -80,7 +85,17 @@ export function BadgeTrail({
       paused,
     };
     bus.invalidate();
-  }, [bus, theme, variant, dropMs, minTravel, maxLive, ghost, paused]);
+  }, [
+    bus,
+    theme,
+    variant,
+    showData,
+    dropMs,
+    minTravel,
+    maxLive,
+    ghost,
+    paused,
+  ]);
 
   useEffect(() => {
     const element = host.current,
@@ -136,7 +151,14 @@ export function BadgeTrail({
         frame.dt,
         w,
         h,
-        active ? { x: target.u * w, y: target.v * h, down: target.down } : null,
+        active
+          ? {
+              x: target.u * w,
+              y: target.v * h,
+              down: target.down,
+              pointer: frame.pointer,
+            }
+          : null,
         settings
       );
     });

@@ -4,10 +4,10 @@ A chain of 2D springs where each dot chases the one ahead. One frame callback st
 
 ```tsx
 import { useMemo, useRef } from 'react';
-import { createSpring2D, toTransform, useArieMotion } from 'arie-js';
+import { Liquid, createSpring2D, toTransform, useArieMotion } from 'arie-js';
 
 const COUNT = 18;
-const SIZE = 28;
+const SIZE = 32;
 
 export function CursorTrail() {
   const stage = useRef<HTMLDivElement>(null);
@@ -45,15 +45,17 @@ export function CursorTrail() {
 
   return (
     <div ref={stage} className="trail">
-      {springs.map((_, i) => (
-        <span
-          key={i}
-          ref={el => {
-            dots.current[i] = el;
-          }}
-          className="trail__dot"
-        />
-      ))}
+      <Liquid style={{ position: 'absolute', inset: 0 }}>
+        {springs.map((_, i) => (
+          <span
+            key={i}
+            ref={el => {
+              dots.current[i] = el;
+            }}
+            className="trail__dot"
+          />
+        ))}
+      </Liquid>
     </div>
   );
 }
@@ -70,8 +72,8 @@ export function CursorTrail() {
   position: absolute;
   top: 0;
   left: 0;
-  width: 28px;
-  height: 28px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
   background: #242526;
   opacity: var(--arie-hover, 0);
@@ -79,6 +81,10 @@ export function CursorTrail() {
   will-change: transform;
 }
 ```
+
+## Liquid
+
+Open **Adjust → Effects** in the playground. Liquid starts in Spot mode with a 120px radius, 80% strength, 16px blur and 55% threshold. Switch to Goo for the entire trail or turn Liquid off to see individual dots. The [Liquid wrapper](../api/react.md#liquid) also works with other transparent artwork. The React snippet includes your settings.
 
 ## Velocity stretch
 
@@ -95,3 +101,5 @@ toTransform({
 ```
 
 For a page-wide trail, use `useArieEffect` with `frame.pointer.x/y` and `position: fixed` dots.
+
+Use [After Effects trail export](./after-effects.md) to record a gesture and generate a keyframed shape layer per dot.

@@ -16,7 +16,7 @@ export const HOLD_MS = 480;
 export const FADE_MS = 240;
 export const MAX_LIVE = 22;
 
-export const SPECIAL_EVERY = 15;
+export const TELEMETRY_EVERY = 7;
 
 export const SPEED_FULL = 40;
 export const INTENSITY_FLOOR = 0.35;

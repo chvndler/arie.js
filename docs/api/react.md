@@ -114,23 +114,24 @@ Optional. Scopes every hook below it to a specific bus (an iframe, a test bus wi
 
 ## Components
 
-| Component                       | Props                                    | Notes                                                  |
-| ------------------------------- | ---------------------------------------- | ------------------------------------------------------ |
-| [ElasticInk](#elasticink)       | `ElasticInkProps`                        | Local bulge over text or an SVG path                   |
-| [ArieFluidType](#ariefluidtype) | `ArieFluidTypeProps`                     | Magnetic lettering                                     |
-| [SlitScan](#slitscan)           | `SlitScanProps`                          | Time-sliced video                                      |
-| [RansomNote](#ransomnote)       | `RansomNoteProps`                        | Seeded cut-paper lettering                             |
-| [BadgeTrail](#badgetrail)       | `BadgeTrailProps`                        | Gesture-driven emotion badges                          |
-| [SlideStack](#slidestack)       | `SlideStackProps`                        | Staggered blocks with a pointer-responsive fill        |
-| [Orbit](#orbit)                 | `OrbitProps`                             | Cursor sphere and frosted word                         |
-| [TileField](#tilefield)         | `TileFieldProps`                         | Tiled lettering with a fading brush                    |
-| [Chladni](#chladni)             | `ChladniProps`                           | Vibrating plate patterns                               |
-| [ThermalTrail](#thermaltrail)   | `ThermalTrailProps`                      | Spring-driven heat behind dots or SVG artwork          |
-| [PixelDissolve](#pixeldissolve) | `PixelDissolveProps`                     | Interactive text, image or SVG canvas                  |
-| `<ArieDot />`                   | `size`, `color`, `className`, `style`    | Fixed dot that follows the pointer via `useArieMotion` |
-| `<Arie />`                      | `space?: 'client' \| 'page' \| 'screen'` | Renders `x, y`                                         |
-| `<ArieCursorPosition />`        | —                                        | Padded `X:`/`Y:` readout                               |
-| `<AriePosition />`              | —                                        | JSON `{ x, y }`                                        |
+| Component                       | Props                                          | Notes                                                  |
+| ------------------------------- | ---------------------------------------------- | ------------------------------------------------------ |
+| [Liquid](#liquid)               | `LiquidOptions`, `LiquidProps`, `LiquidFilter` | Connect nearby transparent shapes                      |
+| [LiquidInk](#liquidink)         | `LiquidInkProps`                               | Merge nearby text or logo strokes under the pointer    |
+| [ElasticInk](#elasticink)       | `ElasticInkProps`                              | Local bulge over text or an SVG path                   |
+| [ArieFluidType](#ariefluidtype) | `ArieFluidTypeProps`                           | Magnetic lettering                                     |
+| [SlitScan](#slitscan)           | `SlitScanProps`                                | Time-sliced video                                      |
+| [BadgeTrail](#badgetrail)       | `BadgeTrailProps`                              | Gesture-driven emotion badges                          |
+| [SlideStack](#slidestack)       | `SlideStackProps`                              | Staggered blocks with a pointer-responsive fill        |
+| [Orbit](#orbit)                 | `OrbitProps`                                   | Cursor sphere and frosted word                         |
+| [TileField](#tilefield)         | `TileFieldProps`                               | Tiled lettering with a fading brush                    |
+| [Chladni](#chladni)             | `ChladniProps`                                 | Vibrating plate patterns                               |
+| [ThermalTrail](#thermaltrail)   | `ThermalTrailProps`                            | Spring-driven heat behind dots or SVG artwork          |
+| [PixelDissolve](#pixeldissolve) | `PixelDissolveProps`                           | Interactive text, image or SVG canvas                  |
+| `<ArieDot />`                   | `size`, `color`, `className`, `style`          | Fixed dot that follows the pointer via `useArieMotion` |
+| `<Arie />`                      | `space?: 'client' \| 'page' \| 'screen'`       | Renders `x, y`                                         |
+| `<ArieCursorPosition />`        | —                                              | Padded `X:`/`Y:` readout                               |
+| `<AriePosition />`              | —                                              | JSON `{ x, y }`                                        |
 
 ### ElasticInk
 
@@ -150,6 +151,53 @@ import { ElasticInk } from 'arie-js';
 - Choose single-line `text` with an optional canvas `font` shorthand (default `900 320px Arial, sans-serif`), or a filled SVG `path` with `viewBox={[minX, minY, width, height]}` and `alt`. Supply positive dimensions. Text defaults to its own accessible label.
 - `radius` sets the affected distance in the 1000 × 750 drawing (1–500, default 175). `strength` controls expansion (0–0.88, default 0.56). Higher `stiffness` follows the pointer faster (80–1000, default 420).
 - The responsive 4:3 canvas fits the artwork automatically. Set a solid `color` (default `#141414`) and use `className` or `style` to set the background. The renderer samples a cached raster, so large displays may soften the edges.
+
+### Liquid
+
+Wrap transparent artwork in a layer with a nonzero size. Keep the background outside the wrapper so the filter can see gaps. The original artwork renders over the connections to keep text and small details sharp.
+
+```tsx
+import { BadgeTrail, Liquid } from 'arie-js';
+
+export function Example() {
+  return (
+    <Liquid mode="spot" radius={120} strength={80} blur={16} threshold={55}>
+      <BadgeTrail style={{ background: 'transparent' }} />
+    </Liquid>
+  );
+}
+```
+
+The example shows the defaults. `spot` follows the pointer with a soft edge. `goo` treats the entire layer and ignores radius. Radius and blur are in pixels. Strength controls how much blurred artwork enters the threshold calculation from 0 to 100%. Lower the threshold (1–100%) to bridge wider gaps. Very high blur can wash out thin shapes. Set `enabled={false}`, strength or blur to zero to bypass processing. The wrapper accepts `className` and `style` and owns its CSS filter when enabled.
+
+For SVG, put `<LiquidFilter id="ink" center={{ x, y }} />` in `<defs>` and set `filter="url(#ink)"` on the artwork group. Supply a unique ID and local SVG coordinates for Spot. The mask uses an embedded SVG image and requires data images to be allowed by the page's content security policy.
+
+### LiquidInk
+
+```tsx
+'use client';
+
+import { LiquidInk } from 'arie-js';
+
+export default function Example() {
+  return (
+    <LiquidInk
+      text="arie"
+      radius={175}
+      gooeyness={0.65}
+      softness={0.12}
+      stiffness={420}
+      damping={28}
+    />
+  );
+}
+```
+
+Use the same text or SVG path inputs, solid color, canvas sizing and radius as [ElasticInk](#elasticink). A spring follows the pointer and changes the local blur of the ink silhouette. Nearby strokes fuse as the gap fills. Press or touch to increase the effect. Leaving restores the original. Reduced motion keeps the source static.
+
+- `gooeyness` (0–1, default 0.65) controls merging. Zero preserves the drawing.
+- `softness` (0–1, default 0.12) feathers the outline. At low values the renderer narrows the antialiasing band as blur increases, keeping merged edges crisp. Thin strokes and small openings can disappear at high settings.
+- `stiffness` (80–1000, default 420) controls response speed. `damping` (4–80, default 28) controls how quickly the spring settles.
 
 ### ArieFluidType
 
@@ -206,29 +254,9 @@ Grains converge on the nodal lines of two superimposed standing waves. Move acro
 - `particles` sets the grain count (0–30000, default 12000). Use fewer on slower devices. `amplitude` controls how far the pointer shifts the modes (0–3, default 1).
 - `color` defaults to `#fff9e7`. Override the dark background with `style={{ background: '...' }}`.
 
-### RansomNote
-
-Adapted from [Ransom Note by Arlan Marat](https://design.how/vault/ransom-note). Each letter gets its own paper, ink, typeface, case and polygon cut. The first line renders in full on the server. Subsequent lines rise in from left to right while the previous phrase lifts away.
-
-```tsx
-import { RansomNote } from 'arie-js';
-
-export function Headline() {
-  return (
-    <RansomNote phrases={['stay weird', 'make stuff']} seed={7} holdMs={2200} />
-  );
-}
-```
-
-- `phrases` takes a readonly array of short strings. One phrase stays in place. Blank entries are ignored, and an empty list uses the six built-in phrases. Changing the list starts at the first phrase.
-- `seed` is an integer (default 0). Identical phrases and seeds produce the same cuts and styling. `jitter` scales tilt, baseline shifts, size variation and spacing (0–2, default 1).
-- `holdMs` sets the interval from reveal start to exit (500–30000 ms, default 1800). Allow 460 ms plus 26 ms per additional letter for the reveal. Keep phrases short to avoid shrinking the lettering.
-- `paused`, hover and touch press hold the current phrase in full. Cycling stops offscreen and in hidden tabs. Reduced motion keeps the first phrase visible.
-- The accessible name defaults to the phrases joined with commas. Override it with `alt`. Use `className` and `style` to customize the stage. Its default aspect ratio is 1344 / 620. Each line scales down to fit 86% of the width. See the [playground recipe](../recipes/ransom-note.md) for font overrides.
-
 ### BadgeTrail
 
-[Badge Trail by Arlan Marat](https://design.how/vault/badge-trail) adapted for Arie’s shared frame loop. Each badge is an HTML span. Characters resolve from left to right, faster motion increases saturation, and every fifteenth badge is outlined.
+[Badge Trail by Arlan Marat](https://design.how/vault/badge-trail) adapted for Arie’s shared frame loop. Each badge is an HTML span. Words resolve from left to right and faster motion increases saturation. Outlined badges show live pointer readings immediately.
 
 ```tsx
 import { BadgeTrail } from 'arie-js';
@@ -240,6 +268,7 @@ export function Terms() {
 
 - `theme` selects a gradient palette. The default `"spectrum"` cycles the full hue wheel. `"sunset"` moves between pink and gold. `"tide"` moves between mint and violet. Faster movement makes the gradients more saturated.
 - `variant` selects `"rounded"` (default, 3 px), `"pill"` or `"square"`. Changing either visual prop restyles existing badges without restarting the trail, including when paused. Both apply to reduced-motion labels. Import `BadgeTrailTheme` and `BadgeTrailVariant` for typed controls.
+- `telemetry` mixes in a reading every seven moving pointer badges. It defaults to true with the built-in vocabulary and false with custom words. Set it explicitly to override either default. Stops, idle animation and reduced-motion labels stay word-only.
 - `words` accepts a readonly list of short labels. Blank entries are ignored. Omitting the list or passing no usable words enables [seven gesture vocabularies](../recipes/badge-trail.md). Each group shuffles independently. Supplying a list replaces gesture selection with a single shuffled pool. Changing the vocabulary resets the trail.
 - `dropMs` sets the minimum interval (16–1000 ms, default 45). `minTravel` sets the minimum distance (1–300 design pixels, default 14). A sudden stop after fast movement can place one final badge without additional travel. Turns, shakes and stops try nearby rows before skipping an overlapping badge. `maxLive` caps the count (1–64, default 22).
 - `ghost` defaults to true. The idle path runs before interaction and resumes 600 ms after the pointer leaves. Set it to false for pointer input only. `paused` freezes playback. Reduced motion shows up to four static labels.
@@ -374,3 +403,26 @@ Rendering starts after mount. The shared motion loop skips offscreen targets and
 ## Deprecated 1.x hooks
 
 `useArie`, `useArieCursor`, `useArieDot`, `useAriePosition` and `useArieScroll` still work as thin wrappers over the bus. See the [migration guide](../migration.md).
+
+## createBadgeSimulation
+
+Import `createBadgeSimulation` from `arie-js` to simulate the built-in gesture vocabulary without React or a DOM. The [After Effects exporter](../recipes/after-effects.md) uses it to replay a recording deterministically.
+
+```ts
+import { createBadgeSimulation } from 'arie-js';
+
+const step = createBadgeSimulation({
+  width: 560,
+  height: 420,
+  seed: 137,
+  theme: 'spectrum',
+  dropMs: 45,
+  minTravel: 14,
+  maxLive: 22,
+  telemetry: true,
+});
+const badges = step({ x: 120, y: 90, speed: 350, down: false });
+step(null);
+```
+
+Each call advances 1/60 second. Supply stage coordinates in pixels and speed in pixels per second. Pass `null` after the pointer leaves to let existing labels fade. Each snapshot gives the birth time in milliseconds, center, dimensions, scale, rotation in degrees, opacity, final and scrambled text, outline flag and HSL palette values. Instantiate again with the same integer seed, settings and input samples to restart. There is no idle path.

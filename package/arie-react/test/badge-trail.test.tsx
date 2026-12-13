@@ -188,3 +188,51 @@ it('renders distinct gradient themes for the static fallback', () => {
   });
   expect(new Set(backgrounds).size).toBe(3);
 });
+
+it('captures actual pointer readings on every seventh accepted drop', () => {
+  const { layer, step, loop } = setup({
+    ghost: false,
+    dropMs: 16,
+    maxLive: 40,
+  });
+  const samples: string[] = [];
+  for (let i = 0; i < 35; i++) {
+    const x = 40 + (i % 5) * 80;
+    const y = 270 - Math.floor(i / 5) * 40;
+    pointer('move', x, i === 13 ? y - 20 : y);
+    step();
+    const badge = layer.lastElementChild as HTMLElement;
+    if (i === 6)
+      expect(badge.textContent).toBe(
+        `${Math.round(loop.bus.getFrame().pointer.speed)} PX/S`
+      );
+    if (badge.style.boxShadow.includes('inset'))
+      samples.push(badge.textContent ?? '');
+  }
+  expect(samples).toEqual([
+    expect.stringMatching(/^\d+ PX\/S$/),
+    '−14°',
+    'X: 40',
+    'Y: 70',
+    'Δ 80PX',
+  ]);
+  expect(layer.children[6].textContent).toBe(samples[0]);
+});
+
+it('keeps idle motion and custom vocabularies free of synthetic readings', () => {
+  const { layer, step, update } = setup({ dropMs: 16 });
+  step(120);
+  expect(layer.textContent).not.toContain('PX/S');
+  expect(
+    Array.from(layer.children).some(b =>
+      (b as HTMLElement).style.boxShadow.includes('inset')
+    )
+  ).toBe(false);
+  update({ words: ['test'], ghost: false, dropMs: 16 });
+  for (let i = 0; i < 10; i++) {
+    pointer('move', 40 + (i % 5) * 80, i < 5 ? 30 : 120);
+    step();
+  }
+  step(10);
+  expect(layer.textContent).toBe('TEST'.repeat(10));
+});

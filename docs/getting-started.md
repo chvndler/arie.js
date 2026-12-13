@@ -7,9 +7,17 @@ pnpm add arie-js
 # or: npm install arie-js / yarn add arie-js
 ```
 
+On the homepage, use the copy button to copy `pnpm add arie-js` without the `$` prompt. If clipboard access is blocked, select the command and copy it manually.
+
 React 18.2+ or 19 is a peer dependency. The framework-agnostic core (`arie-js/core`) has no dependencies.
 
-The playground examples require `arie-js` 2.0.0 or later. The React and core entry points support ESM and CommonJS, with TypeScript declarations for NodeNext and bundler resolution. See [the React component API](./api/react.md#components) for props and source formats.
+The playground runs the workspace build. Liquid, LiquidFilter, LiquidInk, BadgeTrail telemetry and createBadgeSimulation are pending release after 2.0.0. The React and core entry points support ESM and CommonJS, with TypeScript declarations for NodeNext and bundler resolution. See [the React component API](./api/react.md#components) for props and source formats.
+
+## Adjust playground parameters
+
+Open **Adjust** on a playground example. Drag a numeric field horizontally to change its value live. Hold Shift while dragging for finer control. The fill shows the current value and a dot marks the default after a change.
+
+Click the number to type. Enter or leaving the field applies the nearest allowed step within the range. Escape cancels uncommitted text. Use Up and Down to step, Shift with an arrow for ten steps, or Home and End for the limits. Double-click the label to restore one value or use **Reset** for the whole preset.
 
 ## 1. Read a signal
 

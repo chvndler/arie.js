@@ -1,6 +1,7 @@
 /* design.how Glaze registry recipes, expressed as scoped CSS without Tailwind. */
 @import './tokens.css';
 @import './base.css';
+@import './smolder.css';
 @import './ui/controls.css';
 :where(.glaze, [data-system='glaze']) .type-title {
   font: var(--type-title);
@@ -121,7 +122,7 @@
 
 /* glass: the press recipe, from the Glass tokens: a glossy glaze laid over the reference button's overlay stack, all
    inside the pill. From the bottom up:
-   - the body, a translucent key (ink is black at 66%, a grey on white) with a --glass-blur backdrop blur;
+   - the body, a theme-specific key with a --glass-blur backdrop blur;
    - the glaze: the upper half lit white at --glass-glaze with a hard break at the middle;
    - the sheen, white to clear down the body (--glass-sheen, more on hover, gone held);
    - the dark centre, a radial of black under the label (--glass-core, deeper held);
@@ -288,8 +289,8 @@
   }
 }
 /* glaze-sm: small glaze, the press recipe drawn for 12 to 20px rather than the button's glass scaled down. A short
-   gradient from a lifted grey (--glaze-sm-top) through a soft middle (--glaze-sm-mid, at half way, no hard break) to
-   the ink grey (--glaze-sm-bottom), a crisp 1px highlight inside the top edge and a faint 0.5px rim outside it. No
+   gradient from the light stop (--glaze-sm-top) through a soft middle (--glaze-sm-mid, at half way, no hard break) to
+   the deep stop (--glaze-sm-bottom), a crisp 1px highlight inside the top edge and a faint 0.5px rim outside it. No
    catch-light, no sheen, no dark centre, no blur: at 16px each of those is a smudge under the tick. Opaque, so the
    white glyph's contrast does not depend on what is behind it. Held, the highlight goes, as if pressed in. Dark turns
    it light with an ink glyph, as the primary button flips. glaze-sm-x runs the same gradient along a bar, from the
@@ -376,11 +377,11 @@
   transition-timing-function: var(--ease-out);
   @media (hover: hover) {
     &:hover:not(:disabled, [data-disabled], [aria-busy='true']) {
-      background-image: linear-gradient(var(--hover), var(--hover));
+      background-image: linear-gradient(var(--flat-hover), var(--flat-hover));
     }
   }
   &[data-force-hover]:not(:disabled, [data-disabled]) {
-    background-image: linear-gradient(var(--hover), var(--hover));
+    background-image: linear-gradient(var(--flat-hover), var(--flat-hover));
   }
   &:is(:active, [data-force-active]):not(:disabled, [data-disabled]) {
     background-image: linear-gradient(var(--pressed), var(--pressed));

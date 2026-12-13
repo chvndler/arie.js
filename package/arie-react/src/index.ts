@@ -56,7 +56,12 @@ export {
 } from './react/arie-fluid-type.js';
 export { Chladni, type ChladniProps } from './react/chladni.js';
 export { SlitScan, type SlitScanProps } from './react/slit-scan.js';
-export { ElasticInk, type ElasticInkProps } from './react/elastic-ink.js';
+export {
+  ElasticInk,
+  type ElasticInkProps,
+  LiquidInk,
+  type LiquidInkProps,
+} from './react/elastic-ink.js';
 export { Orbit, type OrbitProps } from './react/orbit/index.js';
 export { SlideStack, type SlideStackProps } from './react/slide-stack/index.js';
 export {
@@ -65,5 +70,12 @@ export {
   type BadgeTrailTheme,
   type BadgeTrailVariant,
 } from './react/badge-trail/index.js';
-export { RansomNote, type RansomNoteProps } from './react/ransom-note/index.js';
 export { TileField, type TileFieldProps } from './react/tile-field.js';
+
+export { createBadgeSimulation } from './react/badge-trail/engine.js';
+export {
+  Liquid,
+  LiquidFilter,
+  type LiquidProps,
+  type LiquidOptions,
+} from './react/liquid-effect.js';

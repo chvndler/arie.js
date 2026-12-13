@@ -1,4 +1,5 @@
 'use client';
+import { AutoHeight } from './auto-height';
 import { ButtonLink } from './glaze/ui/button';
 import { ButtonGroup } from './glaze/ui/button-group';
 import { Card } from './glaze/ui/card';
@@ -10,7 +11,10 @@ import {
 } from '@ui-sdk/react/collapsible';
 import { presets, type Params, type Preset } from '@/presets';
 import { useArieBus } from 'arie-js';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import { TrailRecorder } from './trail-recorder';
+import type { Take } from '@/motion/trails';
+import { liquidControls } from '@/presets/liquid';
 import { Controls } from './controls';
 import { ExportPanel } from './export-panel';
 
@@ -24,6 +28,10 @@ export function PresetSection({
   setParams: (params: Params) => void;
 }) {
   const { Stage } = preset;
+  const [take, save] = useState<Take | null>(null);
+  const trail =
+    preset.id === 'trail' || preset.id === 'badge-trail' ? preset.id : null;
+
   const index = presets.indexOf(preset);
   const bus = useArieBus();
   useEffect(() => {
@@ -56,99 +64,142 @@ export function PresetSection({
           </defs>
         </svg>
         <Card>
-          <div
-            className="stage"
-            key={preset.id}
-            onTransitionEnd={event => {
-              if (
-                event.target === event.currentTarget &&
-                event.propertyName === 'scale'
-              )
-                bus.invalidate();
-            }}
-          >
-            <Stage params={params} />
-          </div>
-          <Collapsible>
-            <div className="toolbar">
-              <ButtonGroup label="Examples">
-                {[-1, 1].map(delta => {
-                  const next =
-                    presets[(index + delta + presets.length) % presets.length];
-                  return (
-                    <ButtonLink
-                      icon
-                      key={delta}
-                      href={'#' + next.id}
-                      aria-label={
-                        (delta < 0 ? 'Previous' : 'Next') +
-                        ' example, ' +
-                        next.title
-                      }
-                      title={next.title}
-                    >
-                      <svg
-                        width="16"
-                        height="16"
-                        viewBox="0 0 16 16"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        aria-hidden
-                      >
-                        <path
-                          d={delta < 0 ? 'M10 4 6 8l4 4' : 'M6 4l4 4-4 4'}
-                        />
-                      </svg>
-                    </ButtonLink>
-                  );
-                })}
-              </ButtonGroup>
-              <div className="caption" aria-live="polite">
-                <h2 className="type-label-lg">{preset.title}</h2>
-                <p className="type-caption">{preset.hint}</p>
-              </div>
-              <CollapsibleTrigger
-                className="adjust type-label"
-                aria-label="Adjust parameters"
+          <AutoHeight>
+            {trail ? (
+              <TrailRecorder
+                key={preset.id}
+                kind={trail}
+                params={params}
+                take={take}
+                save={save}
               >
-                Adjust{' '}
-                <svg
-                  viewBox="0 0 16 16"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  fill="none"
-                  aria-hidden
-                >
-                  <path d="m4 6 4 4 4-4" />
-                </svg>
-              </CollapsibleTrigger>
-            </div>
-            <CollapsiblePanel className="parameter-panel">
-              <div className="parameters">
-                <div className="reset-row">
-                  <h2 className="type-label">Parameters</h2>
-                  <Button
-                    className="glaze-button flat small"
-                    disabled={Object.keys(preset.defaults).every(
-                      k => params[k] === preset.defaults[k]
-                    )}
-                    onClick={() => setParams(preset.defaults)}
-                  >
-                    Reset
-                  </Button>
-                </div>
-                <Controls
-                  id={preset.id}
-                  defs={preset.params}
-                  values={params}
-                  onChange={(key, value) =>
-                    setParams({ ...params, [key]: value })
-                  }
-                />
+                <Stage params={params} />
+              </TrailRecorder>
+            ) : (
+              <div
+                className="stage"
+                key={preset.id}
+                onTransitionEnd={event => {
+                  if (
+                    event.target === event.currentTarget &&
+                    event.propertyName === 'scale'
+                  )
+                    bus.invalidate();
+                }}
+              >
+                <Stage params={params} />
               </div>
+            )}
+          </AutoHeight>
+          <Collapsible>
+            <AutoHeight>
+              <div className="toolbar">
+                <ButtonGroup label="Examples">
+                  {[-1, 1].map(delta => {
+                    const next =
+                      presets[
+                        (index + delta + presets.length) % presets.length
+                      ];
+                    return (
+                      <ButtonLink
+                        icon
+                        key={delta}
+                        href={'#' + next.id}
+                        aria-label={
+                          (delta < 0 ? 'Previous' : 'Next') +
+                          ' example, ' +
+                          next.title
+                        }
+                        title={next.title}
+                      >
+                        <svg
+                          width="16"
+                          height="16"
+                          viewBox="0 0 16 16"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.5"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          aria-hidden
+                        >
+                          <path
+                            d={delta < 0 ? 'M10 4 6 8l4 4' : 'M6 4l4 4-4 4'}
+                          />
+                        </svg>
+                      </ButtonLink>
+                    );
+                  })}
+                </ButtonGroup>
+                <div className="caption" aria-live="polite">
+                  <h2 className="type-label-lg">{preset.title}</h2>
+                  <p className="type-caption">
+                    {trail && take ? 'Recorded motion' : preset.hint}
+                  </p>
+                </div>
+                <CollapsibleTrigger
+                  className="adjust type-label"
+                  aria-label="Adjust parameters"
+                >
+                  Adjust{' '}
+                  <svg
+                    viewBox="0 0 16 16"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    fill="none"
+                    aria-hidden
+                  >
+                    <path d="m4 6 4 4 4-4" />
+                  </svg>
+                </CollapsibleTrigger>
+              </div>
+            </AutoHeight>
+            <CollapsiblePanel className="parameter-panel">
+              <AutoHeight>
+                <div className="parameters">
+                  <div className="reset-row">
+                    <h2 className="type-label">Parameters</h2>
+                    <Button
+                      className="glaze-button flat small"
+                      disabled={Object.keys(preset.defaults).every(
+                        k => params[k] === preset.defaults[k]
+                      )}
+                      onClick={() => setParams(preset.defaults)}
+                    >
+                      Reset
+                    </Button>
+                  </div>
+                  <Controls
+                    id={preset.id}
+                    defs={
+                      trail && take
+                        ? preset.params.filter(
+                            p => !['paused', 'ghost'].includes(p.key)
+                          )
+                        : preset.params
+                    }
+                    defaults={preset.defaults}
+                    values={params}
+                    onChange={(key, value) =>
+                      setParams({ ...params, [key]: value })
+                    }
+                  />
+                </div>
+                {trail && (
+                  <div className="parameters effects">
+                    <h2 className="type-label reset-row">Effects</h2>
+                    <Controls
+                      id={preset.id}
+                      defs={liquidControls(params)}
+                      defaults={preset.defaults}
+                      values={params}
+                      onChange={(key, value) =>
+                        setParams({ ...params, [key]: value })
+                      }
+                    />
+                  </div>
+                )}
+              </AutoHeight>
             </CollapsiblePanel>
           </Collapsible>
         </Card>

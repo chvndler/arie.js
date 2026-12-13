@@ -25,7 +25,7 @@
 }
 .glaze-button.ghost:enabled:hover,
 .glaze-button.ghost[href]:hover {
-  background: var(--hover);
+  background: var(--flat-hover);
   color: var(--text-1);
 }
 .glaze-button.ghost:active {
@@ -138,7 +138,7 @@
 }
 .segmented button:hover:not([aria-checked='true']),
 .formats button:hover:not([aria-selected='true']) {
-  background: var(--hover);
+  background: var(--flat-hover);
   color: var(--text-1);
 }
 .segment-indicator {
@@ -170,7 +170,89 @@
   padding-inline: calc(var(--space-2) + var(--space-0-5));
 }
 .formats button[aria-selected='true'] {
-  border-color: var(--line-faint);
-  background: var(--paper);
+  border-color: var(--line-focus);
+  background: var(--flat-hover);
+  color: var(--glaze-sm-bottom);
+}
+
+.scrub-field {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  height: var(--control);
+  overflow: hidden;
+  border: var(--line-width) solid var(--line);
+  border-radius: var(--space-2);
+  background: var(--page);
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+.scrub-field:hover,
+.scrub-field:focus-within {
+  border-color: var(--line-focus);
   color: var(--text-1);
+}
+.scrub-field:focus-within {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: calc(-1 * var(--line-width));
+}
+.scrub-fill,
+.scrub-default {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+.scrub-fill {
+  inset: 0 auto 0 0;
+  background: var(--flat-hover);
+}
+.scrub-fill::after {
+  content: '';
+  position: absolute;
+  top: var(--space-2);
+  bottom: var(--space-2);
+  right: min(var(--space-2), calc(100% - var(--space-0-5)));
+  width: var(--space-0-5);
+  border-radius: var(--radius-pill);
+  background: var(--line-focus);
+}
+.scrub-default {
+  width: var(--space-1);
+  height: var(--space-1);
+  transform: translateX(-50%);
+  background: var(--focus);
+  border-radius: 50%;
+}
+.scrub-fill[data-low='true']::after {
+  top: auto;
+  height: var(--space-1);
+  bottom: var(--line-width);
+}
+.scrub-default[data-low='true'] {
+  bottom: var(--space-0-5);
+}
+.scrub-area {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  height: 100%;
+  min-width: 0;
+  padding-left: var(--space-4);
+  cursor: ew-resize;
+  user-select: none;
+  touch-action: none;
+}
+.scrub-area span {
+  white-space: nowrap;
+}
+.glaze .scrub-field .scrub-value {
+  width: calc(8ch + var(--space-4));
+  height: 100%;
+  text-align: right;
+  padding: 0 var(--space-4) 0 0;
+  border: 0;
+  cursor: text;
+  outline-color: transparent;
 }

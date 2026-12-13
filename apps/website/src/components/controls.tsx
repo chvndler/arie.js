@@ -1,24 +1,21 @@
 'use client';
 
-import { Slider } from './glaze/ui/slider';
+import { ScrubField } from './glaze/ui/scrub-field';
 import { SegmentedControl } from './glaze/ui/segmented-control';
 import { Switch, SwitchThumb } from '@ui-sdk/react/switch';
 import type { ParamDef, Params } from '@/presets';
-
-const format = (value: number, step: number) =>
-  step >= 1
-    ? String(value)
-    : value.toFixed(Math.min(3, String(step).split('.')[1]?.length ?? 2));
 
 export function Controls({
   id,
   defs,
   values,
+  defaults,
   onChange,
 }: {
   id: string;
   defs: ParamDef[];
   values: Params;
+  defaults: Params;
   onChange: (key: string, value: number) => void;
 }) {
   return (
@@ -58,15 +55,12 @@ export function Controls({
             </div>
           );
         return (
-          <Slider
-            key={def.key}
-            label={def.label}
-            min={def.min}
-            max={def.max}
-            step={def.step}
+          <ScrubField
+            key={labelId}
+            def={def}
+            initial={defaults[def.key]}
             value={value}
-            format={n => format(n, def.step) + (def.unit ?? '')}
-            onValueChange={next => onChange(def.key, next)}
+            onChange={next => onChange(def.key, next)}
           />
         );
       })}

@@ -38,6 +38,12 @@ Open `/playground#elastic-ink` and move across the opening in the “a”. Press
 
 The [ElasticInk](../api/react.md#elasticink) text snippet uses `@fontsource/archivo-black`. Install it or omit the font import and prop to use the default. The logo snippet includes the path and viewBox. Replace both with your own SVG values and update the accessible label.
 
+## Liquid ink
+
+Open `/playground#liquid-ink` and glide across the gap between the “r” and “i”. Press to join the strokes, then move away to separate them. Switch **Adjust → Source** to **Logo** to try a filled SVG. Radius controls the affected area, Gooeyness controls how much joins and Softness controls the edge. Lower Damping for a springier return.
+
+Copy the [LiquidInk](../api/react.md#liquidink) React and CSS examples from Usage. The text example uses the same optional Archivo Black font as Elastic ink. The effect runs in the browser and does not require an After Effects extension.
+
 ## Orbit
 
 Open `/playground#orbit`. Move through the labels to push them apart. Drag sideways to spin the sphere and release to throw it. Vertical touch gestures still scroll the page. Under **Adjust**, switch **Scene** from **Sphere** to **Cursors** to scatter three labels around a frosted word. Edit `word` in the exported JSX to change the lettering. In either scene, raise Friction to shorten the throw or toggle Pause to hold a frame. Copy the generated JSX and pass your own [cursor names and colors](../api/react.md#orbit).

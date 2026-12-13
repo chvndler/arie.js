@@ -1,7 +1,8 @@
-import { BadgeTrail } from 'arie-js';
+import { BadgeTrail, Liquid } from 'arie-js';
+import { liquidDefaults, liquidOptions, liquidProps } from './liquid';
 import type { Preset } from './types';
 
-const themes = ['spectrum', 'sunset', 'tide'] as const;
+import { themes } from '../motion/trails';
 const variants = ['pill', 'rounded', 'square'] as const;
 const options = (names: readonly string[]) =>
   names.map((name, value) => ({
@@ -15,7 +16,15 @@ export const badgeTrailPreset: Preset = {
   hint: 'Move, circle or drag to change the mood',
   kicker: 'Pointer × gesture',
   description: 'Your gestures leave a trail of emotion words.',
-  signals: ['target.u', 'target.v', 'target.down', 'time'],
+  signals: [
+    'target.u',
+    'target.v',
+    'target.down',
+    'pointer.speed',
+    'pointer.x',
+    'pointer.y',
+    'time',
+  ],
   params: [
     { key: 'theme', label: 'Theme', type: 'select', options: options(themes) },
     {
@@ -50,49 +59,62 @@ export const badgeTrailPreset: Preset = {
       max: 32,
       step: 1,
     },
+    { key: 'telemetry', label: 'Motion data', type: 'toggle' },
     { key: 'ghost', label: 'Idle trail', type: 'toggle' },
     { key: 'paused', label: 'Pause', type: 'toggle' },
   ],
   defaults: {
+    ...liquidDefaults,
+    liquid: 0,
     theme: 0,
     variant: 1,
     dropMs: 45,
     minTravel: 14,
     maxLive: 22,
+    telemetry: 1,
     ghost: 1,
     paused: 0,
   },
   Stage: ({ params: p }) => (
-    <BadgeTrail
-      theme={themes[p.theme]}
-      variant={variants[p.variant]}
-      dropMs={p.dropMs}
-      minTravel={p.minTravel}
-      maxLive={p.maxLive}
-      ghost={!!p.ghost}
-      paused={!!p.paused}
-    />
+    <Liquid {...liquidOptions(p)}>
+      <BadgeTrail
+        className="badge-artwork"
+        theme={themes[p.theme]}
+        variant={variants[p.variant]}
+        dropMs={p.dropMs}
+        minTravel={p.minTravel}
+        maxLive={p.maxLive}
+        telemetry={!!p.telemetry}
+        ghost={!!p.ghost}
+        paused={!!p.paused}
+      />
+    </Liquid>
   ),
   exportJsx: p => `'use client';
 
-import { BadgeTrail } from 'arie-js';
+import { BadgeTrail, Liquid } from 'arie-js';
 
 export default function Demo() {
   return (
-    <BadgeTrail
-      className="badges"
-      theme="${themes[p.theme]}"
-      variant="${variants[p.variant]}"
-      dropMs={${p.dropMs}}
-      minTravel={${p.minTravel}}
-      maxLive={${p.maxLive}}
-      ghost={${!!p.ghost}}
-      paused={${!!p.paused}}
-      style={{ aspectRatio: '4 / 3', fontFamily: 'var(--badge-font, monospace)' }}
-    />
+    <div style={{ background: 'white' }}>
+      <Liquid ${liquidProps(p)}>
+        <BadgeTrail
+          className="badges"
+          theme="${themes[p.theme]}"
+          variant="${variants[p.variant]}"
+          dropMs={${p.dropMs}}
+          minTravel={${p.minTravel}}
+          maxLive={${p.maxLive}}
+          telemetry={${!!p.telemetry}}
+          ghost={${!!p.ghost}}
+          paused={${!!p.paused}}
+          style={{ background: 'transparent', aspectRatio: '4 / 3', fontFamily: 'var(--badge-font, monospace)' }}
+        />
+      </Liquid>
+    </div>
   );
 }`,
   exportCss: () => `.badges {
-  --badge-font: 'IBM Plex Mono', monospace;
+  --badge-font: 'Paper Mono', monospace;
 }`,
 };

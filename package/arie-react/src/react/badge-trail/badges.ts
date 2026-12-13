@@ -17,15 +17,11 @@ export function badgeStyle(
   intensity: number,
   outlined = false
 ) {
-  const [start, end] = palettes[theme];
-  function hue(t: number) {
-    const progress = theme === 'spectrum' ? t : 1 - Math.abs(2 * (t % 1) - 1);
-    return start + (end - start) * progress;
-  }
-  const saturation = 42 + 48 * intensity;
-  const lightness = 84 - 14 * intensity;
-  const from = hue(phase);
-  const to = hue(phase + 1 / 12);
+  const { from, to, saturation, lightness } = badgeColors(
+    theme,
+    phase,
+    intensity
+  );
   const accent = `hsl(${from} 68% 30%)`;
   return {
     borderRadius: radii[variant],
@@ -39,14 +35,34 @@ export function badgeStyle(
   };
 }
 
-export function nextWordBag(words: readonly string[]): () => string {
+export function badgeColors(
+  theme: BadgeTrailTheme,
+  phase: number,
+  intensity: number
+) {
+  const [start, end] = palettes[theme];
+  function hue(t: number) {
+    const progress = theme === 'spectrum' ? t : 1 - Math.abs(2 * (t % 1) - 1);
+    return start + (end - start) * progress;
+  }
+  const saturation = 42 + 48 * intensity;
+  const lightness = 84 - 14 * intensity;
+  const from = hue(phase);
+  const to = hue(phase + 1 / 12);
+  return { from, to, saturation, lightness };
+}
+
+export function nextWordBag(
+  words: readonly string[],
+  random = Math.random
+): () => string {
   let bag: number[] = [];
   let previous = -1;
   return () => {
     if (!bag.length) {
       bag = Array.from({ length: words.length }, (_, i) => i);
       for (let i = bag.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
+        const j = Math.floor(random() * (i + 1));
         [bag[i], bag[j]] = [bag[j], bag[i]];
       }
       if (bag.length > 1 && bag[bag.length - 1] === previous) {

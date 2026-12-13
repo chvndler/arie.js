@@ -15,6 +15,7 @@ html:has(.lab-page) {
 }
 .masthead,
 .header nav,
+footer nav,
 .toolbar,
 .adjust,
 .reset-row,
@@ -38,11 +39,10 @@ footer,
 .header p {
   margin-top: var(--space-1);
 }
-/* Align the visible labels while keeping the full button hit areas. */
-.header nav .glaze-button:last-child,
+.masthead .glaze-button,
 footer .glaze-button,
-.sample .copy {
-  margin-inline-end: calc(-1 * var(--button-inset));
+.snippet-actions button {
+  --focus-offset: calc(-1 * var(--focus-width));
 }
 .masthead h1 a {
   display: block;
@@ -52,6 +52,14 @@ footer .glaze-button,
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-6);
   margin-block: var(--space-6);
+}
+.auto-height {
+  min-width: 0;
+  overflow: clip;
+  overflow-anchor: none;
+}
+.auto-height > div {
+  display: flow-root;
 }
 .stage {
   position: relative;
@@ -138,26 +146,30 @@ footer .glaze-button,
     [data-preset='dissolve'],
     [data-preset='badge-trail']
   )
+  .parameters:not(.effects)
   .control--select {
   grid-column: 1/-1;
 }
 .snippet {
-  position: relative;
   min-width: 0;
 }
 .snippet h2 {
   margin-bottom: var(--space-2);
 }
+.snippet-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
 .sample {
-  position: relative;
-  border-radius: var(--radius-panel);
   margin-top: var(--space-2);
-  min-width: 0;
 }
 .sample pre {
-  padding: var(--space-3);
+  padding: var(--space-2) var(--space-3);
   overflow: hidden auto;
-  max-height: 50dvh;
+  max-height: min(40dvh, 20rem);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
@@ -167,23 +179,41 @@ footer .glaze-button,
 .sample pre:focus-visible {
   outline-offset: calc(-1 * var(--focus-width));
 }
-.sample .copy {
-  position: absolute;
-  inset-inline-end: calc(-1 * var(--line-width));
-  bottom: calc(100% + var(--space-2));
+.copy {
+  --flat-hover: var(--hover);
 }
-.copy-status {
+.copy-tooltip {
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-tag);
+  background: var(--ink);
+  color: var(--text-inverse);
+  font: var(--type-label-sm);
+  white-space: nowrap;
+}
+.copy-announcement {
   position: absolute;
-  inset-inline-end: calc(-1 * var(--line-width));
-  bottom: calc(100% + var(--space-2) + var(--control-sm) + var(--space-1));
-  color: var(--text-2);
-  font: var(--type-caption);
+  width: var(--line-width);
+  height: var(--line-width);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 .asset-link {
-  justify-self: start;
+  margin-top: var(--space-6);
 }
 footer {
+  flex-wrap: wrap;
+  gap: var(--space-1);
   font: var(--type-caption);
+}
+footer nav {
+  flex-wrap: wrap;
+}
+@media (max-width: 24rem) {
+  footer .glaze-button {
+    padding-inline: var(--space-2);
+    font: var(--type-label-sm);
+  }
 }
 .readout {
   display: grid;
@@ -227,8 +257,13 @@ footer {
   }
 }
 @media (max-width: 23rem) {
+  .take-row .control > .type-label,
   .copy span {
     display: none;
+  }
+  .take-row .control__value {
+    grid-column: 1/-1;
+    text-align: center;
   }
   .formats button {
     padding-inline: var(--space-2);
@@ -244,6 +279,9 @@ footer {
       scale: var(--scale-overlay);
     }
   }
+  [data-pointer-motion] .auto-height:not([data-resizing]) {
+    transition: height var(--dur-overlay) var(--ease-out);
+  }
   [data-pointer-motion] .parameter-panel {
     transition:
       height var(--dur-overlay) var(--ease-out),
@@ -256,4 +294,93 @@ footer {
   .glaze *::before {
     transition: none !important;
   }
+}
+
+.capture-surface {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+  cursor: crosshair;
+}
+.take-preview {
+  background: var(--paper);
+  font-family: var(--mono);
+}
+.take-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  font-variant-numeric: tabular-nums;
+}
+.stage + .take-row,
+.take-editor {
+  border-top: var(--line-width) solid var(--line-faint);
+  padding: var(--space-3);
+}
+.take-actions {
+  display: flex;
+  gap: inherit;
+}
+.stage + .take-row > .take-actions,
+.stage + .take-row > button:first-of-type,
+.take-editor .take-row:not(:first-child) > button:last-child {
+  margin-inline-start: auto;
+}
+.take-editor {
+  display: grid;
+  gap: var(--space-2);
+}
+.take-editor p {
+  color: var(--text-2);
+}
+.take-editor a {
+  color: var(--text-1);
+  text-decoration: underline;
+}
+.take-row .control {
+  flex: 1;
+  min-width: 0;
+}
+.take-row .flat[aria-pressed='true'] {
+  --flat-hover: var(--glaze-sm-bottom);
+  background-color: var(--glaze-sm-mid);
+  color: var(--glaze-sm-text);
+}
+.record-dot {
+  width: var(--space-2);
+  height: var(--space-2);
+  background: var(--fail);
+  border-radius: 50%;
+}
+@media (max-width: 32rem) {
+  .take-editor .take-row:nth-child(2) {
+    gap: var(--space-1);
+  }
+  .take-editor .take-row:nth-child(2) .glaze-button {
+    --button-inset: var(--space-1-5);
+  }
+}
+.ae-export {
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.ae-export .take-row {
+  justify-content: space-between;
+}
+.ae-export > .segmented {
+  justify-self: start;
+}
+.ae-export .sample {
+  margin: 0;
+}
+.ae-export pre {
+  max-height: 14rem;
+}
+.take-editor [role='alert'],
+.glaze-button[data-result='error'] svg {
+  color: var(--fail-text);
+}
+.glaze-button[data-result='success'] svg {
+  color: var(--ok-text);
 }

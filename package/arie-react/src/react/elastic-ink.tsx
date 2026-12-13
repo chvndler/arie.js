@@ -1,9 +1,10 @@
 import { useEffect, useRef } from 'react';
 import { clamp, createSpring, createSpring2D } from '../core';
+import { createLiquid } from './liquid.js';
 import { useArieBus } from './context';
 import { canvasStyle, watchCanvas, type CanvasProps } from './canvas-stage.js';
 
-export type ElasticInkProps = CanvasProps &
+type InkProps = CanvasProps &
   (
     | { text: string; font?: string; path?: never; viewBox?: never }
     | {
@@ -16,9 +17,35 @@ export type ElasticInkProps = CanvasProps &
   ) & {
     color?: string;
     radius?: number;
-    strength?: number;
     stiffness?: number;
   };
+
+export type ElasticInkProps = InkProps & { strength?: number };
+export type LiquidInkProps = InkProps & {
+  gooeyness?: number;
+  softness?: number;
+  damping?: number;
+};
+
+export function ElasticInk({ strength = 0.56, ...props }: ElasticInkProps) {
+  return <InkCanvas {...props} strength={strength} />;
+}
+
+export function LiquidInk({
+  gooeyness = 0.65,
+  softness = 0.12,
+  damping = 28,
+  ...props
+}: LiquidInkProps) {
+  return (
+    <InkCanvas
+      {...props}
+      strength={gooeyness}
+      softness={softness}
+      damping={damping}
+    />
+  );
+}
 
 const width = 1000,
   height = 750;
@@ -75,19 +102,21 @@ function bulge(
   }
 }
 
-export function ElasticInk({
+function InkCanvas({
   text,
   font = '900 320px Arial, sans-serif',
   path,
   viewBox,
   color = '#141414',
   radius = 175,
-  strength = 0.56,
+  strength,
+  softness,
+  damping,
   stiffness = 420,
   alt = text,
   style,
   className,
-}: ElasticInkProps) {
+}: InkProps & { strength: number; softness?: number; damping?: number }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const bus = useArieBus();
   const [minX, minY, w, h] = viewBox ?? [0, 0, width, height];
@@ -96,7 +125,13 @@ export function ElasticInk({
       ctx = canvas?.getContext('2d');
     if (!canvas || !ctx) return;
     const spring = clamp(stiffness, 80, 1000);
-    const config = { stiffness: spring, damping: 1.55 * Math.sqrt(spring) };
+    const config = {
+      stiffness: spring,
+      damping:
+        damping === undefined
+          ? 1.55 * Math.sqrt(spring)
+          : clamp(damping, 4, 80),
+    };
     const point = createSpring2D({ x: 0, y: 0 }, { ...config, precision: 0.1 });
     const force = createSpring(0, config);
     const output = ctx.createImageData(width, height);
@@ -136,11 +171,13 @@ export function ElasticInk({
       return ctx.getImageData(0, 0, width, height);
     }
     let source = paint();
+    let liquid: ReturnType<typeof createLiquid> | undefined;
     if (text && document.fonts && !document.fonts.check(font, text)) {
       void document.fonts.load(font, text).then(
         () => {
           if (!disposed) {
             source = paint();
+            liquid = undefined;
             bus.invalidate();
           }
         },
@@ -150,7 +187,11 @@ export function ElasticInk({
     const stop = watchCanvas(bus, canvas, (frame, target, active) => {
       if (!source) return false;
       const goal = active
-        ? clamp(strength * (target.down ? 1.35 : 1), 0, 0.88)
+        ? clamp(
+            strength * (target.down ? 1.35 : 1),
+            0,
+            softness === undefined ? 0.88 : 1
+          )
         : 0;
       const x = target.u * (width - 1),
         y = target.v * (height - 1);
@@ -168,16 +209,26 @@ export function ElasticInk({
       }
       if (active) point.step(frame.dt, { x, y });
       if (frame.reducedMotion) force.set(0);
-      const power = clamp(force.step(frame.dt, goal), 0, 0.92);
+      const power = clamp(
+        force.step(frame.dt, goal),
+        0,
+        softness === undefined ? 0.92 : 1
+      );
       if (power) {
-        bulge(
-          source,
-          output,
-          point.x.value,
-          point.y.value,
-          clamp(radius, 1, 500),
-          power
-        );
+        const r = clamp(radius, 1, 500);
+        if (softness === undefined) {
+          bulge(source, output, point.x.value, point.y.value, r, power);
+        } else {
+          liquid ??= createLiquid(source);
+          liquid(
+            output,
+            point.x.value,
+            point.y.value,
+            r,
+            power,
+            clamp(softness, 0, 1)
+          );
+        }
         ctx.putImageData(output, 0, 0);
       } else ctx.putImageData(source, 0, 0);
       return !force.resting || (active && !point.resting);
@@ -198,6 +249,8 @@ export function ElasticInk({
     color,
     radius,
     strength,
+    softness,
+    damping,
     stiffness,
   ]);
   return (
