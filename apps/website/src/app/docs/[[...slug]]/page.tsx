@@ -1,3 +1,4 @@
+import { pageMetadata } from '../../metadata';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { SyntaxCode } from '@/components/syntax-code';
@@ -19,7 +20,11 @@ async function readPage({ params }: Props) {
 }
 export async function generateMetadata(props: Props) {
   const page = await readPage(props);
-  return { title: page.title + ' · arie.js docs', description: page.intro };
+  return pageMetadata(
+    url(page.slug),
+    page.title + ' · arie.js docs',
+    page.intro
+  );
 }
 export default async function Documentation(props: Props) {
   const page = await readPage(props);

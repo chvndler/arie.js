@@ -16,7 +16,7 @@ arie.js (`arie-js`) turns pointer, scroll and element geometry into motion-desig
 
 ## Website reference
 
-Run `pnpm dev` from the repository root and open [the local docs](http://localhost:3000/docs). The homepage and playground link to this static reference. Use ⌘K or Ctrl+K to search page names, exports and props. On phones, open Contents. Select a heading or prop name to link directly to it.
+Browse the [live reference](https://arie.chxn.ch/docs). Each page has its own canonical URL and social metadata. Run `pnpm dev` from the repository root and open [the local docs](http://localhost:3000/docs). The homepage and playground link to this static reference. Use ⌘K or Ctrl+K to search page names, exports and props. On phones, open Contents. Select a heading or prop name to link directly to it.
 
 Keep the entries in `apps/website/src/app/docs` aligned with these guides. Edit `components.ts` for JSX examples, prop types, defaults, constraints and optional playground preset IDs. Edit `reference.ts` for hooks, core functions, types and guides. The catalog builds navigation and static paths from those entries.
 

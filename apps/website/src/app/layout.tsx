@@ -1,3 +1,4 @@
+import { pageMetadata } from './metadata';
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { siteDescription as description } from '@/components/site';
@@ -9,33 +10,15 @@ import './typography.css';
 import './globals.css';
 import './artwork.css';
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://arie.chvndler.ch';
-const title = 'arie.js — Interactive motion for React';
-
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title,
-  description,
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ?? 'https://arie.chxn.ch'
+  ),
+  ...pageMetadata('/', 'arie.js — Interactive motion for React', description),
   manifest: '/manifest.webmanifest',
   icons: {
     icon: '/favicon.svg',
     apple: '/static/favicon/apple-touch-icon.png',
-  },
-  openGraph: {
-    title,
-    description,
-    url: siteUrl,
-    siteName: 'arie.js',
-    images: [{ url: '/static/img/og.jpg', width: 1200, height: 630 }],
-    locale: 'en-US',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title,
-    description,
-    creator: '@chvndler',
-    images: ['/static/img/og.jpg'],
   },
 };
 

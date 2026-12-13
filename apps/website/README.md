@@ -8,7 +8,7 @@ pnpm build                        # library first, then Next.js
 pnpm --filter arie-app start
 ```
 
-`NEXT_PUBLIC_SITE_URL` (optional) sets the canonical URL for metadata. It defaults to `https://arie.chvndler.ch`.
+`NEXT_PUBLIC_SITE_URL` (optional) sets the metadata base. It defaults to `https://arie.chxn.ch`. Each page sets its own canonical and sharing URL.
 
 - Presets live in `src/presets/*.tsx`. See [docs/contributing.md](../../docs/contributing.md#adding-a-playground-preset).
 - Follow the [Glaze UI guide](../../docs/contributing.md#website-design-system) for all three routes. Run `pnpm exec eslint -c glaze.eslint.config.mjs .` from the repository root. The website uses the existing UI SDK primitives and plain CSS.
