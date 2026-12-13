@@ -9,7 +9,7 @@ pnpm add arie-js
 
 React 18.2+ or 19 is a peer dependency. The framework-agnostic core (`arie-js/core`) has no dependencies.
 
-The playground uses the workspace build. `ThermalTrail` and `PixelDissolve` are included in the pending release. Until it ships, use [the local setup](./contributing.md#setup) to try those examples. See [the React component API](./api/react.md#components) for props and source formats.
+The playground examples require `arie-js` 2.0.0 or later. The React and core entry points support ESM and CommonJS, with TypeScript declarations for NodeNext and bundler resolution. See [the React component API](./api/react.md#components) for props and source formats.
 
 ## 1. Read a signal
 

@@ -6,3 +6,19 @@ coverage
 pnpm-lock.yaml
 apps/website/public
 next-env.d.ts
+
+# Verbatim design.how registry files and hash-locked skill sources
+.agents/skills/build-design-system/
+.agents/skills/component-docs/
+.agents/skills/design-system-boss/
+.agents/skills/make-font/
+.agents/skills/make-logo/
+.agents/skills/make-motion/
+.agents/skills/migrate-design-system/
+.agents/skills/token-mapping/
+.agents/skills/ui-review/
+.agents/skills/glaze/
+.claude/skills/glaze/
+lib/glaze/lint/
+apps/website/src/components/glaze/base.css
+apps/website/src/components/glaze/tokens.css

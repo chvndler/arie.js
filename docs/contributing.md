@@ -12,6 +12,17 @@ apps/website/            Next.js playground (private, not published)
 docs/                    this documentation
 ```
 
+## Website design system
+
+Use [Glaze](https://design.how/systems/glaze) for the home page and the playground. Read the [project skill](../.agents/skills/glaze/SKILL.md) and the component page before changing UI. Keep `@ui-sdk/react` and `@ui-sdk/core` responsible for behavior. No shadcn, Tailwind, Base UI or additional packages are required. The registry installer would add dependencies, so use its [registry](https://design.how/r/glaze/registry.json) as a reference and adapt the relevant visual recipes to UI SDK.
+
+- The root layout imports the SDK layer before `components/glaze/styles.css`. The `glaze` body and `GlazePortalProvider` keep the page and overlays in the same scope. The site uses the light theme. The registry omits the licensed Glaze fonts. Its font stack falls back to Geist when available, then system sans and monospace.
+- Under `apps/website/src/components/glaze`, `tokens.css` and `base.css` come from the [theme](https://design.how/r/glaze/theme.json). The stylesheet translates the registry utilities into plain scoped CSS. Use the role tokens for color, type, spacing, radius and motion. The home page uses one ink glass action, a flat secondary and a ghost link.
+- Use `ui/button-group.tsx` for joined navigation links and `ui/card.tsx` for one shell around the working surface, following the [Experiment block](https://design.how/r/glaze/experiment.json). Sliders and segmented controls have SDK adapters here. Switch, Tabs, Button and Collapsible use the same Glaze recipes with their SDK parts. Keep layout in `app/globals.css` and the home page module.
+- Keep the [AeKit palette](https://www.figma.com/design/v5WLuif2CDNuUssYSzMi3y/?node-id=421-22) and preset typography in `app/artwork.css`. Artwork and exported snippets remain independent of the website theme so library users can copy them into other projects.
+
+Run `pnpm exec eslint -c glaze.eslint.config.mjs .` from the root alongside ordinary lint. CI runs the [Glaze rules](https://design.how/r/glaze/lint.json) on website JS and TS, including presets. The published library and external skill templates are outside this website check. Review CSS visually at 390 and 1280 px. Check keyboard focus, reduced motion and clipboard success and failure. Keep the registry sources in `lib/glaze/lint` intact when updating the plugin.
+
 ## Setup
 
 Requires Node ≥ 20.9 and pnpm (Corepack picks the version from `packageManager`).
@@ -19,7 +30,7 @@ Requires Node ≥ 20.9 and pnpm (Corepack picks the version from `packageManager
 ```sh
 corepack enable
 pnpm install
-pnpm dev        # library in watch mode + playground at http://localhost:3000
+pnpm dev        # library in watch mode + playground at http://localhost:3000/playground
 ```
 
 ## Checks
@@ -48,7 +59,7 @@ pnpm format:check  # prettier --check .
 
 ## Motion playground
 
-Open `/` and use the previous and next arrows to try each demo. The light page keeps the interactive example, installation and usage in one column up to 568 px wide. The fixed bottom readout shows x, y, angle, speed, pressure and scroll across all presets, including while scrolling through code. **Adjust** toggles the preset controls independently. The hash identifies the preset (`#thermal`, `#dissolve`, `#spring`, `#field`, `#scrub`, `#trail`, `#parallax`, or `#magnetic`). The default and unknown hashes open Thermal trail. The old `#gaze` link still opens Vector field. The page shares one motion loop between the readout and the active demo. Settings survive switches within the page and reset on reload. **Reset** restores the active preset.
+Open `/playground` and use the previous and next arrows to try each demo. The light page keeps the interactive example, installation and usage in one column up to 568 px wide. The fixed bottom readout shows x, y, angle, speed, pressure and scroll across all presets, including while scrolling through code. **Adjust** toggles the preset controls independently. The hash identifies the preset (`#thermal`, `#dissolve`, `#fluid-type`, `#elastic-ink`, `#slit-scan`, `#tile-field`, `#chladni`, `#orbit`, `#slide-stack`, `#badge-trail`, `#ransom-note`, `#spring`, `#field`, `#scrub`, `#trail`, `#parallax`, or `#magnetic`). The default and unknown hashes open Thermal trail. The old `#gaze` link still opens Vector field. The page shares one motion loop between the readout and the active demo. Settings survive switches within the page and reset on reload. **Reset** restores the active preset.
 
 Under **Install**, choose npm, pnpm, Yarn or Bun and copy the command. Under **Usage**, switch between React and CSS. The snippets illustrate each technique. Thermal trail and Pixel dissolve import their React components from the workspace package. Both use the same Press path in `src/presets/press-path.ts`. Keep the mark in the demo so consumers can supply their own artwork. For Spring response, use both snippets and download the linked SVG to your public directory. The website bundles Inter, IBM Plex Mono and Archivo Black through `@fontsource-variable/inter`, `@fontsource/ibm-plex-mono` and `@fontsource/archivo-black` (5.3.1). A normal `pnpm install` supplies all three. Library consumers need no new dependencies.
 
@@ -62,15 +73,13 @@ Adjust uses Collapsible. Install and Usage use Tabs with keyboard-focusable code
 
 ### Demo layout and motion
 
-Every stage uses a 4:3 frame, up to 568 × 426 px. Keep the frame size independent of the preset so the previous and next controls stay under the pointer. Narrow captions reserve room for a second line.
+Every stage uses a 4:3 frame. The surrounding Glaze card is up to 568 px wide. Keep the frame independent of the preset so navigation stays in place.
 
-Pointer and touch interactions use the shared `--ease-out` curve in `apps/website/src/app/globals.css`. Switching examples fades the stage in from 98% scale over 180 ms. Adjust expands the SDK panel over 220 ms and closes it over 160 ms using its measured height. Keep spacing inside the panel so it collapses fully. Copy feedback crossfades over 140 ms with 2 px of vertical travel. The magnetic radius guide fades between 96% and full scale over 160 ms.
-
-The four transitions are skipped for keyboard input and reduced-motion preferences. Verify all eight presets at desktop and mobile widths, including quick repeated toggles, keyboard activation and the reduced-motion setting.
+Pointer and touch interactions use Glaze’s `--ease-out` curve. The stage fades in from `--scale-overlay` over `--dur-state`. Adjust animates the SDK panel’s measured height over `--dur-overlay`. Keep the padding inside the panel so it collapses fully. Copy confirms in place and announces the result. Keyboard navigation and reduced motion skip stage and panel transitions.
 
 ### Press identity
 
-The [Press mark](https://www.figma.com/design/RDBLWHJnoGyyQi9keAp7AH?node-id=13-242) and [wordmark](https://www.figma.com/design/RDBLWHJnoGyyQi9keAp7AH?node-id=14-372) use Archivo Black with −0.06em tracking. Keep the original monochrome `public/press.svg` and ink `public/press-ink.svg` in the website. The header uses the latter at 55 × 44 px. Use warm ivory `#F6F0E6` for the page, ink `#242526` for text and deep taupe `#5C5148` for captions. Pistachio `#C9D5B5` marks navigation, pale lime `#E8FFA7` marks selected formats and electric lime `#AFF005` highlights hover and expanded controls. Edit the shared tokens in `src/app/globals.css`. Keep sky blue and periwinkle in the stage gradients and peach, pink and mint in the parallax layers. Thermal trail and Pixel dissolve own their canvas palettes. Keep the browser icons, manifest, and 1200 × 630 social image in sync with the identity.
+The [Press mark](https://www.figma.com/design/RDBLWHJnoGyyQi9keAp7AH?node-id=13-242) and [wordmark](https://www.figma.com/design/RDBLWHJnoGyyQi9keAp7AH?node-id=14-372) use Archivo Black with −0.06em tracking. Keep the original monochrome `public/press.svg` and ink `public/press-ink.svg` in the website. The playground header links home with only the 55 × 44 px ink mark. Its alt text is `arie.js`. The page uses Glaze’s `--page` and `--text-1` roles. The manifest and browser theme color match the light page. Keep the mark, browser icons and social image consistent.
 
 The saved Figma records are historical snapshots and will differ from the current playground. The earlier [Figma prototype](https://www.figma.com/design/RDBLWHJnoGyyQi9keAp7AH?node-id=5-3) shows the layout before the Press rebrand at 1440 and 390 px. Run the website for pointer physics, scrolling, sliders and clipboard actions. Project skills live in `.agents/skills`. Figma Extract and Sync read the target from `.figma.env`. Run `python3 -B .agents/skills/figma-sync/scripts/check-records.py` before comparing rendered views. Emil Design Engineering covers interaction details.
 
@@ -78,9 +87,11 @@ The saved Figma records are historical snapshots and will differ from the curren
 
 1. Create `apps/website/src/presets/<name>.tsx` exporting a `Preset` (`Stage`, `params`, `defaults`, `exportJsx`, `exportCss`).
 2. Register it in `src/presets/index.ts`. The playground builds navigation and URL fragments from this list.
-3. Add styles to `src/app/globals.css` and a matching recipe in `docs/recipes/`.
+3. Add preset artwork styles to `src/app/artwork.css` and a matching recipe in `docs/recipes/`.
 
 ## Releasing
+
+Use explicit relative `.js` paths for imports and re-exports that appear in declarations, including `/index.js` for directory entry points. Check the packed React and core entry points with both TypeScript NodeNext and bundler resolution before publishing.
 
 Releases use [Changesets](https://github.com/changesets/changesets).
 

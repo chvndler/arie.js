@@ -1,5 +1,26 @@
 {
   "skills": {
+    "build-design-system": {
+      "commit": "1ce5304466db2ba47a7a7524603e86df77c702bd",
+      "computedHash": "a1556da26d35b24d39c41f52785365558ba803fae624b49065b46c2852db0bd6",
+      "skillPath": "skills/build-design-system/SKILL.md",
+      "source": "arla6ka/design.how",
+      "sourceType": "github"
+    },
+    "component-docs": {
+      "commit": "1ce5304466db2ba47a7a7524603e86df77c702bd",
+      "computedHash": "5f13551f5a6f5ebbab66d532cccc22c2cc54360eaf4453f23a5b579f4d732549",
+      "skillPath": "skills/component-docs/SKILL.md",
+      "source": "arla6ka/design.how",
+      "sourceType": "github"
+    },
+    "design-system-boss": {
+      "commit": "1ce5304466db2ba47a7a7524603e86df77c702bd",
+      "computedHash": "7e725e9fc5be53a4ab612cf222020ff6aee8ae084911984d7fc4a5bdea90b7b3",
+      "skillPath": "skills/design-system-boss/SKILL.md",
+      "source": "arla6ka/design.how",
+      "sourceType": "github"
+    },
     "emil-design-eng": {
       "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
       "computedHash": "e66673cbf9a0bb6e215828f31f5e090a1e98ba61ae9bb69adfdaf1e4a3c0b859",
@@ -12,6 +33,48 @@
       "computedHash": "50901d9885675052f436aa187d32d7ec6492531c3d68d6a6a94fb4787ec0abe8",
       "skillPath": "skills/find-animation-opportunities/SKILL.md",
       "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "make-font": {
+      "commit": "1ce5304466db2ba47a7a7524603e86df77c702bd",
+      "computedHash": "e34a7c3344c6e1929cb916a48e0688e6b83f458442b67bc9815b779ff28c23b4",
+      "skillPath": "skills/make-font/SKILL.md",
+      "source": "arla6ka/design.how",
+      "sourceType": "github"
+    },
+    "make-logo": {
+      "commit": "1ce5304466db2ba47a7a7524603e86df77c702bd",
+      "computedHash": "b005fa388e40d5621633533a210c379e19f98b9c09d6f31bf0895dc3178a6d2a",
+      "skillPath": "skills/make-logo/SKILL.md",
+      "source": "arla6ka/design.how",
+      "sourceType": "github"
+    },
+    "make-motion": {
+      "commit": "1ce5304466db2ba47a7a7524603e86df77c702bd",
+      "computedHash": "1153be7b29a6faab6a431a13e800bacf4d1d4a611f61765ed53e121307a8f246",
+      "skillPath": "skills/make-motion/SKILL.md",
+      "source": "arla6ka/design.how",
+      "sourceType": "github"
+    },
+    "migrate-design-system": {
+      "commit": "1ce5304466db2ba47a7a7524603e86df77c702bd",
+      "computedHash": "815ea708f8b62ea41d018eef4900553b08c5e0d6f79bd4bd84641d411df132e8",
+      "skillPath": "skills/migrate-design-system/SKILL.md",
+      "source": "arla6ka/design.how",
+      "sourceType": "github"
+    },
+    "token-mapping": {
+      "commit": "1ce5304466db2ba47a7a7524603e86df77c702bd",
+      "computedHash": "2c999510b20fe188dd9e18f00907d5b392ff6584a11abdbfdf8a2557db63da53",
+      "skillPath": "skills/token-mapping/SKILL.md",
+      "source": "arla6ka/design.how",
+      "sourceType": "github"
+    },
+    "ui-review": {
+      "commit": "1ce5304466db2ba47a7a7524603e86df77c702bd",
+      "computedHash": "3e1f2dbb302131c1df3d3c79a7e05060323a460d9e8eae456bc2b2804331b3c3",
+      "skillPath": "skills/ui-review/SKILL.md",
+      "source": "arla6ka/design.how",
       "sourceType": "github"
     }
   },

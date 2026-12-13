@@ -1,0 +1,403 @@
+/* Preset artwork only. Keep the exported examples independent of Glaze. */
+.stage {
+  --bg: #fafafa;
+  --paper: #fff;
+  --pistachio: #c9d5b5;
+  --fg: #242526;
+  --fg-muted: #56565e;
+  --line: #e5e5e5;
+  --line-strong: #c8c8c8;
+  --lime: #aff005;
+
+  --olive: #485635;
+  --brand-lime: #c3e88d;
+  --brand-blue: #b7cde9;
+  --brand-peach: #ffa88b;
+  --brand-wash:
+    radial-gradient(ellipse 62% 40% at 14% 0%, var(--brand-peach), transparent),
+    radial-gradient(ellipse 40% 58% at 0% 42%, var(--brand-blue), transparent),
+    radial-gradient(ellipse 78% 80% at 94% 38%, var(--brand-lime), transparent),
+    var(--paper);
+  --mint: #1cdb88;
+  --font-display: 'Inter Variable', sans-serif;
+  --mono: 'IBM Plex Mono', monospace;
+  font: 14px/1.5 var(--font-display);
+  color: var(--fg);
+  background: var(--brand-wash);
+}
+.filter-defs {
+  position: absolute;
+  pointer-events: none;
+}
+:is([data-preset='thermal'], [data-preset='dissolve']) .stage {
+  background: #f0f0f0;
+}
+
+.dissolve {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+.dissolve,
+.thermal {
+  cursor: crosshair;
+}
+
+.spring {
+  position: relative;
+  display: block;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.spring:focus-visible {
+  outline-offset: -5px;
+  border-radius: 22px;
+}
+.spring:enabled:active {
+  transform: none;
+  cursor: grabbing;
+}
+.spring__liquid,
+.trail__liquid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.spring__liquid {
+  filter: var(--arie-filter, none);
+}
+.trail__liquid {
+  filter: url(#liquid);
+}
+.spring__wave,
+.spring__drop {
+  position: absolute;
+  background: var(--fg);
+}
+.spring__wave {
+  inset: 0;
+  mask: url('/spring.svg') center / contain no-repeat;
+  transform: translate(
+      calc(25% * var(--arie-x, 0)),
+      calc(34% * var(--arie-y, 0))
+    )
+    skewY(calc(24deg * var(--arie-y, 0))) skewX(calc(-20deg * var(--arie-x, 0)))
+    scale(
+      calc(1 + 0.35 * abs(var(--arie-x, 0))),
+      calc(1 + 0.34 * abs(var(--arie-y, 0)))
+    );
+}
+.spring__drop {
+  left: calc(50% + 90% * var(--arie-dx, 0));
+  top: calc(50% + 90% * var(--arie-dy, 0));
+  width: calc(1% * var(--arie-size, 0));
+  aspect-ratio: 1;
+  border-radius: 50%;
+  translate: -50% -50%;
+}
+
+.stage .field {
+  position: relative;
+  margin: 14px;
+  touch-action: none;
+}
+.stage .field svg {
+  position: absolute;
+  inset: 0;
+  stroke: var(--pistachio);
+  stroke-width: var(--weight);
+  stroke-linecap: round;
+  fill: none;
+}
+.stage .field path:nth-child(2) {
+  stroke: #56565e;
+}
+.stage .field path:last-child {
+  stroke: var(--fg);
+}
+
+/* ---------- scrub type ---------- */
+
+.scrub {
+  --t: calc(var(--arie-progress, 0.5) - 0.5);
+  --dist: max(var(--t), -1 * var(--t));
+  gap: 28px;
+  align-content: center;
+}
+
+.scrub__word {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 800;
+  font-size: 12cqw;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  white-space: nowrap;
+  transform: skewY(
+    calc(
+      clamp(-14, var(--arie-scroll-velocity, 0) * var(--skew) * -1, 14) * 1deg
+    )
+  );
+}
+
+.scrub__word span {
+  --offset: calc(var(--i) - (var(--count) - 1) / 2);
+  display: inline-block;
+  margin-inline: calc(var(--dist) * var(--track) * 1em);
+  opacity: calc(1 - var(--dist) * 1.1);
+  transform: translateY(calc(var(--t) * var(--offset) * var(--rise) * 1px))
+    rotate(calc(var(--t) * var(--offset) * var(--spin) * 1deg));
+}
+
+.scrub__word span:nth-child(3n + 2) {
+  color: var(--olive);
+}
+
+.scrub__meter {
+  width: min(320px, 70%);
+  height: 3px;
+  border-radius: 3px;
+  background: var(--line-strong);
+  overflow: hidden;
+}
+
+.scrub__meter span {
+  display: block;
+  height: 100%;
+  background: var(--olive);
+  transform-origin: left;
+  transform: scaleX(var(--arie-progress, 0));
+}
+
+/* ---------- trail ---------- */
+
+.trail {
+  display: grid;
+  position: relative;
+  overflow: hidden;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.trail__dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--dot);
+  height: var(--dot);
+  border-radius: 50%;
+  background: color-mix(
+    in oklab,
+    var(--fg) calc((1 - var(--k)) * 100%),
+    var(--olive)
+  );
+  opacity: var(--arie-hover, 0);
+  transition: opacity 280ms ease;
+  will-change: transform;
+}
+
+.trail__label {
+  place-self: center;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 800;
+  font-size: clamp(56px, 9vw, 140px);
+  letter-spacing: -0.05em;
+  color: transparent;
+  -webkit-text-stroke: 1px #56565e;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ---------- parallax stack ---------- */
+
+.stack {
+  perspective: 1200px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.stack__inner {
+  position: relative;
+  width: min(320px, 72%);
+  aspect-ratio: 4 / 3;
+  transform-style: preserve-3d;
+  transform: rotateX(calc(var(--arie-py, 0) * var(--tilt) * -1deg))
+    rotateY(calc(var(--arie-px, 0) * var(--tilt) * 1deg));
+}
+
+.stack__layer {
+  --size: calc(100% - var(--i) * 11%);
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: var(--size);
+  height: var(--size);
+  border-radius: calc(38px - var(--i) * 3px);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  transform: translate3d(
+    calc(var(--arie-px, 0) * var(--depth) * var(--range) * 1px),
+    calc(var(--arie-py, 0) * var(--depth) * var(--range) * 1px),
+    calc(var(--depth) * 120px)
+  );
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.06);
+}
+
+.stack__layer:last-child span {
+  font-size: clamp(12px, 5cqw, 30px);
+}
+.stack__layer span {
+  font-size: clamp(20px, calc(16px + var(--depth) * 40px), 64px);
+}
+
+.stack__layer[data-layer='0'] {
+  background: #ffccb6;
+  border: 1px solid var(--line-strong);
+  color: var(--fg-muted);
+}
+
+.stack__layer[data-layer='1'] {
+  background:
+    linear-gradient(var(--line-strong) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, var(--line-strong) 1px, transparent 1px) 0 0 / 24px
+      24px,
+    var(--bg);
+  color: var(--fg-muted);
+}
+
+.stack__layer[data-layer='2'] {
+  background: #ffaacb;
+  color: var(--fg);
+}
+
+.stack__layer[data-layer='3'] {
+  background: var(--mint);
+  color: var(--fg);
+}
+
+.stack__layer:last-child {
+  font-family: 'Archivo Black', sans-serif;
+  letter-spacing: -0.06em;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+/* ---------- magnetic ---------- */
+
+.magnet__zone {
+  position: relative;
+  width: var(--button);
+  height: var(--button);
+  display: grid;
+  place-items: center;
+}
+
+.magnet__ring {
+  position: absolute;
+  width: calc(var(--button) + var(--radius) * 2);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px dashed var(--line-strong);
+  pointer-events: none;
+}
+
+.magnet__ring[data-visible='false'] {
+  opacity: 0;
+  scale: 0.96;
+}
+.magnet__button {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 0;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+  color: var(--fg);
+  background: color-mix(
+    in oklab,
+    var(--lime) calc(var(--arie-pull, 0) * 100%),
+    var(--mint)
+  );
+  box-shadow: 0 6px 18px rgb(36 37 38 / 0.12);
+  transition: background 220ms ease;
+  will-change: transform;
+  touch-action: none;
+}
+
+.magnet__button span {
+  display: inline-block;
+  will-change: transform;
+}
+
+@media (max-width: 500px) {
+  .stage .field {
+    margin: 8px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-pointer-motion] .magnet__ring {
+    transition:
+      opacity 160ms var(--ease-out),
+      scale 160ms var(--ease-out);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scrub__word {
+    transform: none;
+  }
+}
+.ransom-note {
+  --visual-wide: 'Archivo Black', sans-serif;
+  --visual-mono: var(--mono);
+  --visual-sans: var(--font-display);
+}
+
+/* Demo roots ship a wide inline aspect ratio for consumers. Fit this stage. */
+:is(
+    [data-preset='orbit'],
+    [data-preset='ransom-note'],
+    [data-preset='badge-trail'],
+    [data-preset='slide-stack']
+  )
+  .stage
+  > :first-child {
+  aspect-ratio: 4/3 !important;
+}
+[data-preset='badge-trail'] .stage > :first-child {
+  font-family: var(--mono) !important;
+}
+[data-preset='fluid-type'] .stage canvas {
+  background: #ffdc32;
+}
+[data-preset='elastic-ink'] .stage canvas {
+  background: #fcfcfc;
+}
+[data-preset='tile-field'] .stage-center {
+  background: #fafafa;
+}
+:is(
+    [data-preset='chladni'],
+    [data-preset='slit-scan'],
+    [data-preset='tile-field'],
+    [data-preset='fluid-type'],
+    [data-preset='elastic-ink'],
+    [data-preset='slide-stack']
+  )
+  .stage
+  canvas {
+  cursor: crosshair;
+}
+.orbit-active {
+  cursor: grab;
+}
+.orbit-active:active {
+  cursor: grabbing;
+}

@@ -4,7 +4,7 @@ import React, {
   useEffect,
   useLayoutEffect,
 } from 'react';
-import { getArieBus, type ArieBus } from '../core/bus';
+import { getArieBus, type ArieBus } from '../core/bus.js';
 
 export const useIsomorphicLayoutEffect =
   typeof document !== 'undefined' ? useLayoutEffect : useEffect;

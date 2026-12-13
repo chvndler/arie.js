@@ -2,13 +2,17 @@ import { ThermalTrail } from 'arie-js';
 import { pressPath } from './press-path';
 import type { Preset } from './types';
 
+const kit = '/kit-k-black.svg';
+const kitBox = [0, 0, 320, 346.402] as const;
+
 export const thermalPreset: Preset = {
   id: 'thermal',
+  asset: p => (p.logo === 2 ? kit : undefined),
   title: 'Thermal trail',
   hint: 'Move across the shape · press to bloom',
   kicker: 'Pointer × falloff',
   description:
-    'A chain of springs carries color across twelve dots or the Arie.js logo.',
+    'A chain of springs carries color across a ring, the Arie.js logo or the Kit K mark.',
   signals: ['target.u', 'target.v', 'target.down', 'spring2D'],
   params: [
     {
@@ -18,6 +22,7 @@ export const thermalPreset: Preset = {
       options: [
         { value: 0, label: 'Ring' },
         { value: 1, label: 'Logo' },
+        { value: 2, label: 'Kit K' },
       ],
     },
     {
@@ -50,8 +55,9 @@ export const thermalPreset: Preset = {
   Stage: ({ params: p }) => (
     <ThermalTrail
       className="thermal"
-      path={p.logo ? pressPath : undefined}
-      viewBox={[0, 0, 55, 44]}
+      path={p.logo === 1 ? pressPath : undefined}
+      src={p.logo === 2 ? kit : undefined}
+      viewBox={p.logo === 2 ? kitBox : [0, 0, 55, 44]}
       radius={p.radius}
       spread={p.spread}
       stiffness={p.stiffness}
@@ -66,11 +72,15 @@ export default function Demo() {
   return (
     <ThermalTrail
       className="thermal"${
-        p.logo
+        p.logo === 2
           ? `
+      src="${kit}"
+      viewBox={[${kitBox.join(', ')}]}`
+          : p.logo === 1
+            ? `
       path="${pressPath}"
       viewBox={[0, 0, 55, 44]}`
-          : ''
+            : ''
       }
       radius={${p.radius}}
       spread={${p.spread}}

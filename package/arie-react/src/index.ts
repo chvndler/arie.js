@@ -1,5 +1,5 @@
 // Framework-agnostic core (also available from `arie-js/core`).
-export * from './core';
+export * from './core/index.js';
 
 // React adapter.
 export {
@@ -7,7 +7,7 @@ export {
   useArieBus,
   useIsomorphicLayoutEffect,
   type ArieProviderProps,
-} from './react/context';
+} from './react/context.js';
 export {
   useArieFrame,
   useArieEffect,
@@ -23,7 +23,7 @@ export {
   type MotionOutput,
   type MotionOptions,
   type VarsOptions,
-} from './react/hooks';
+} from './react/hooks.js';
 export {
   Arie,
   ArieCursorPosition,
@@ -31,7 +31,7 @@ export {
   ArieDot,
   type ArieDotProps,
   type CoordinateSpace,
-} from './react/components';
+} from './react/components.js';
 
 // 1.x compatibility wrappers (deprecated).
 export {
@@ -44,6 +44,26 @@ export {
   type SelectedElement,
   type CursorDot,
   type CursorDotPosition,
-} from './react/compat';
-export { PixelDissolve, type PixelDissolveProps } from './react/pixel-dissolve';
-export { ThermalTrail, type ThermalTrailProps } from './react/thermal-trail';
+} from './react/compat.js';
+export {
+  PixelDissolve,
+  type PixelDissolveProps,
+} from './react/pixel-dissolve.js';
+export { ThermalTrail, type ThermalTrailProps } from './react/thermal-trail.js';
+export {
+  ArieFluidType,
+  type ArieFluidTypeProps,
+} from './react/arie-fluid-type.js';
+export { Chladni, type ChladniProps } from './react/chladni.js';
+export { SlitScan, type SlitScanProps } from './react/slit-scan.js';
+export { ElasticInk, type ElasticInkProps } from './react/elastic-ink.js';
+export { Orbit, type OrbitProps } from './react/orbit/index.js';
+export { SlideStack, type SlideStackProps } from './react/slide-stack/index.js';
+export {
+  BadgeTrail,
+  type BadgeTrailProps,
+  type BadgeTrailTheme,
+  type BadgeTrailVariant,
+} from './react/badge-trail/index.js';
+export { RansomNote, type RansomNoteProps } from './react/ransom-note/index.js';
+export { TileField, type TileFieldProps } from './react/tile-field.js';

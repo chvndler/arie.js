@@ -1,6 +1,6 @@
 # Vector field
 
-Open `/#field`. Move inside the field to steer it, then hold the pointer down to expand the radius by 50%. When the pointer leaves, the field returns to center. Reduced motion skips spring interpolation.
+Open `/playground#field`. Move inside the field to steer it, then hold the pointer down to expand the radius by 50%. When the pointer leaves, the field returns to center. Reduced motion skips spring interpolation.
 
 [VectorField](../../apps/website/src/presets/vector-field.tsx) tracks one element. A 2D spring follows normalized coordinates. Each grid point uses the same spring position, converted to local pixels.
 

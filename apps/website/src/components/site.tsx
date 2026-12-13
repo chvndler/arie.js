@@ -1,23 +1,33 @@
+import { ButtonLink } from './glaze/ui/button';
 import Image from 'next/image';
-const REPO = 'https://github.com/chvndler/arie.js';
+import Link from 'next/link';
+
+export const REPO = 'https://github.com/chvndler/arie.js';
+
+export const DOCS = REPO + '/tree/main/docs';
 
 export function Header() {
   return (
     <header className="header">
       <div className="masthead">
-        <h1>
-          <Image
-            src="/press-ink.svg"
-            width={55}
-            height={44}
-            alt=""
-            unoptimized
-          />
-          arie.js
+        <h1 className="type-title">
+          <Link href="/">
+            <Image
+              src="/press-ink.svg"
+              width={55}
+              height={44}
+              alt="arie.js"
+              unoptimized
+            />
+          </Link>
         </h1>
         <nav aria-label="Resources">
-          <a href={REPO + '/tree/main/docs'}>Docs</a>
-          <a href={REPO}>GitHub ↗</a>
+          <ButtonLink variant="ghost" href={DOCS}>
+            Docs
+          </ButtonLink>
+          <ButtonLink variant="ghost" href={REPO}>
+            GitHub
+          </ButtonLink>
         </nav>
       </div>
       <p>Pointer and scroll motion for React.</p>
@@ -28,7 +38,9 @@ export function Footer() {
   return (
     <footer>
       <span>By Chandler Chappell</span>
-      <a href="https://www.npmjs.com/package/arie-js">npm ↗</a>
+      <ButtonLink variant="ghost" href="https://www.npmjs.com/package/arie-js">
+        npm
+      </ButtonLink>
     </footer>
   );
 }

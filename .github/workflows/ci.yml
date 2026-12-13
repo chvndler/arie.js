@@ -21,6 +21,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
       - run: pnpm lint
+      - run: pnpm exec eslint -c glaze.eslint.config.mjs .
       - run: pnpm type-check
       - run: pnpm test
       - run: pnpm format:check

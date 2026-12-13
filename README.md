@@ -2,7 +2,9 @@
 
 **Spatial input for motion design.** arie.js (`arie-js`) runs a single `requestAnimationFrame` signal bus for pointer, scroll and element targets. Its creative primitives (springs, parallax, magnetics, scroll scrubbing) output transforms and `--arie-*` CSS variables. A framework-agnostic core ships with a React adapter.
 
-The React [ThermalTrail component](./docs/api/react.md#thermaltrail) paints heat behind a ring of dots or a custom SVG path. The [PixelDissolve component](./docs/api/react.md#pixeldissolve) scatters text, images and SVG artwork under the pointer.
+The React [ThermalTrail component](./docs/api/react.md#thermaltrail) paints heat behind a ring of dots, an SVG path or a transparent SVG file. The [PixelDissolve component](./docs/api/react.md#pixeldissolve) scatters text, images and SVG artwork under the pointer.
+
+Try [TileField](./docs/api/react.md#tilefield) for tiled lettering with a fading brush trail. Try [RansomNote](./docs/api/react.md#ransomnote) for cut-paper lettering, [BadgeTrail](./docs/api/react.md#badgetrail) for a trail of words that change with your gestures or [SlideStack](./docs/api/react.md#slidestack) for staggered blocks that respond to the pointer. Try [Orbit](./docs/api/react.md#orbit) for a draggable sphere of labeled cursors. Try [ElasticInk](./docs/api/react.md#elasticink) for a smooth bulge over text or a logo. Try [ArieFluidType](./docs/api/react.md#ariefluidtype), [SlitScan](./docs/api/react.md#slitscan) and [Chladni](./docs/api/react.md#chladni) for magnetic lettering, time-sliced video and vibrating sand patterns.
 
 ![arie.js — Spring response](./apps/website/public/static/img/og.jpg)
 
@@ -33,18 +35,18 @@ export function Needle() {
 
 ## What's here
 
-| Path                                         | What                                                                                 |
-| -------------------------------------------- | ------------------------------------------------------------------------------------ |
-| [`package/arie-react`](./package/arie-react) | The `arie-js` library ([README](./package/arie-react/README.md))                     |
-| [`apps/website`](./apps/website)             | The playground: eight motion experiments with live controls and JSX / CSS-var export |
-| [`docs`](./docs)                             | Getting started, signal model, API reference, recipes, migration, contributing       |
+| Path                                         | What                                                                                     |
+| -------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| [`package/arie-react`](./package/arie-react) | The `arie-js` library ([README](./package/arie-react/README.md))                         |
+| [`apps/website`](./apps/website)             | The playground: seventeen motion experiments with live controls and JSX / CSS-var export |
+| [`docs`](./docs)                             | Getting started, signal model, API reference, recipes, migration, contributing           |
 
 ## Develop
 
 ```sh
 corepack enable
 pnpm install
-pnpm dev          # library watch + playground on http://localhost:3000
+pnpm dev          # library watch + playground on http://localhost:3000/playground
 pnpm build && pnpm lint && pnpm type-check && pnpm test
 ```
 

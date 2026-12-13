@@ -1,6 +1,6 @@
 {
   "name": "arie-js",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Spatial input for motion design: one rAF signal bus for pointer, scroll and element targets, with creative primitives and React hooks.",
   "author": "Chandler Chappell <chan@atlrdsgn.com>",
   "license": "MIT",

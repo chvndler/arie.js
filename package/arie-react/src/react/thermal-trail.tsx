@@ -1,12 +1,14 @@
-import { useEffect, useMemo, useRef, type CSSProperties } from 'react';
-import { createSpring2D } from '../core';
+import { useEffect, useId, useMemo, useRef, type CSSProperties } from 'react';
+import { createSpring2D, damp } from '../core';
 import { useArieMotion } from './hooks';
 import { useArieBus } from './context';
 
 type Point = { x: number; y: number };
 export interface ThermalTrailProps {
-  /** SVG path data. Omit to draw the twelve-dot ring. */
+  /** SVG path data. Takes precedence over src. */
   path?: string;
+  /** Black silhouette with a transparent background, served from the same origin or with CORS. */
+  src?: string;
   /** Source coordinates for the path, default [0, 0, 100, 100]. */
   viewBox?: readonly [number, number, number, number];
   radius?: number;
@@ -69,6 +71,42 @@ function sampleContour(
   });
 }
 
+// Sample alpha boundaries once, including holes and separate parts of an SVG.
+function imageContour(image: HTMLImageElement, w: number, h: number) {
+  const mask = document.createElement('canvas');
+  mask.width = width;
+  mask.height = height;
+  const ctx = mask.getContext('2d');
+  if (!ctx) return [];
+  ctx.drawImage(image, (width - w) / 2, (height - h) / 2, w, h);
+  const alpha = ctx.getImageData(0, 0, width, height).data;
+  const edges: Point[] = [];
+  // One sample per three-unit cell approximates the path sampling density.
+  const occupied = new Set<number>();
+  for (let y = 1; y < height - 1; y++) {
+    for (let x = 1; x < width - 1; x++) {
+      const i = (y * width + x) * 4 + 3;
+      if (
+        alpha[i] >= 128 &&
+        (alpha[i - 4] < 128 ||
+          alpha[i + 4] < 128 ||
+          alpha[i - width * 4] < 128 ||
+          alpha[i + width * 4] < 128)
+      ) {
+        const cell = Math.floor(y / 3) * width + Math.floor(x / 3);
+        if (occupied.has(cell)) continue;
+        occupied.add(cell);
+        edges.push({ x, y });
+      }
+    }
+  }
+  if (edges.length <= 1024) return edges;
+  return Array.from(
+    { length: 1024 },
+    (_, i) => edges[Math.floor((i * edges.length) / 1024)]
+  );
+}
+
 function palette() {
   const stops = [
     [0, 240, 240, 240],
@@ -80,10 +118,12 @@ function palette() {
     [1, 0, 160, 13],
     [1.25, 0, 35, 9],
     [1.48, 0, 1, 3],
+    [383 / 256, 0, 1, 3],
+    [1.5, 0, 0, 0],
   ];
-  const colors = new Uint8ClampedArray(4 * 384);
+  const colors = new Uint8ClampedArray(4 * 385);
   let j = 0;
-  for (let i = 0; i < 384; i++) {
+  for (let i = 0; i < 385; i++) {
     const t = i / 256;
     while (j < stops.length - 2 && t > stops[j + 1][0]) j++;
     const a = stops[j],
@@ -119,11 +159,15 @@ function createField() {
     radius: number,
     spread: number,
     contour: Point[] | null,
-    shapeScale: number
+    shapeScale: number,
+    contact: number
   ) => {
     heat.fill(0);
+    // Keep pigment under the moving core even when it is clear of the artwork.
+    points.forEach((point, i) =>
+      deposit(point, radius * (1 - i * 0.065), contour ? 0.27 * contact : 0.34)
+    );
     if (contour) {
-      // The wake excites the outline, never the empty space around the mark.
       // Include the depth of the solid interior so central strokes reach the rim.
       const reach = radius + shapeScale * 10;
       for (const edge of contour) {
@@ -138,13 +182,10 @@ function createField() {
         const strength = 1 - Math.exp(-exposure * 0.95);
         const bloom = spread * (0.65 + 0.75 * strength);
         // Compensate for the number of overlapping samples as bloom grows.
-        deposit(edge, bloom, (2.55 * strength) / bloom);
+        deposit(edge, bloom, (2.2 * strength) / bloom);
       }
     } else {
       // Overlapping samples make a continuous wake. Only touched dots bleed.
-      points.forEach((point, i) =>
-        deposit(point, radius * (1 - i * 0.065), 0.34)
-      );
       const exposure = dots.map(
         ({ x, y }) => heat[Math.round(y) * width + Math.round(x)]
       );
@@ -156,10 +197,11 @@ function createField() {
         }
       });
     }
-    // Keep the darkest tone inside the vector, even at tight corners.
-    const maxColor = contour ? 219 : 383;
+
+    // SVG artwork reaches pure black. Preserve the original ring palette.
+    const peak = contour ? Math.round(219 + 165 * contact) : 383;
     for (let i = 0; i < heat.length; i++) {
-      const at = Math.min(maxColor, Math.floor(heat[i] * 256)) * 4;
+      const at = Math.min(peak, Math.floor(heat[i] * 256)) * 4;
       const out = 4 * i;
       pixels.data[out] = colors[at];
       pixels.data[out + 1] = colors[at + 1];
@@ -186,8 +228,9 @@ export function ThermalTrail({
   stiffness = 380,
   size = 7.2,
   path,
+  src,
   viewBox = [0, 0, 100, 100],
-  alt = path
+  alt = path || src
     ? 'Move across the shape to light up its edges'
     : 'Move across the dots to paint a thermal trail',
   className,
@@ -197,22 +240,42 @@ export function ThermalTrail({
   const cx = x + w / 2,
     cy = y + h / 2;
   const shapeSize = positive(size, 7.2);
-  const shapeScale = path ? shapeSize * 0.4 : 0;
+  const filterId = useId();
+  const contact = useRef(0);
+  const core = useRef<SVGGElement>(null);
+  const shapeScale = path || src ? shapeSize * 0.4 : 0;
   const scale = (shapeScale * 55) / positive(Math.max(w, h), 100);
   const tension = positive(stiffness, 380);
   const pathRef = useRef<SVGPathElement>(null);
   const contour = useRef<Point[] | null>(null);
   const idlePainted = useRef(false);
   const bus = useArieBus();
+  const imageWidth = positive(w, 100) * scale,
+    imageHeight = positive(h, 100) * scale;
   useEffect(() => {
+    if (!path && src) {
+      contour.current = [];
+      const image = new Image();
+      image.crossOrigin = 'anonymous';
+      image.onload = () => {
+        contour.current = imageContour(image, imageWidth, imageHeight);
+        idlePainted.current = false;
+        bus.invalidate();
+      };
+      image.src = src;
+      return () => {
+        image.onload = null;
+      };
+    }
     contour.current = pathRef.current
       ? sampleContour(pathRef.current, scale, cx, cy)
       : null;
-  }, [path, scale, cx, cy]);
+    return undefined;
+  }, [bus, path, src, imageWidth, imageHeight, scale, cx, cy]);
   useEffect(() => {
     idlePainted.current = false;
     bus.invalidate();
-  }, [bus, path, scale, cx, cy, radius, spread, tension, shapeSize]);
+  }, [bus, path, src, scale, cx, cy, radius, spread, tension, shapeSize]);
   const rest = useMemo(
     () =>
       shapeScale
@@ -248,16 +311,41 @@ export function ThermalTrail({
       lead = spring.step(frame.dt, goal);
       return lead;
     });
+    const brush = positive(radius, 37) * (target.down ? 1.25 : 1);
+    const goal = tracking && shapeScale ? 1 : 0;
+    contact.current =
+      frame.reducedMotion || !shapeScale
+        ? goal
+        : damp(contact.current, goal, goal ? 28 : 16, frame.dt);
+    if (Math.abs(contact.current - goal) < 0.005) contact.current = goal;
+    if (core.current) {
+      // Bypass filtering at rest so the original silhouette is untouched.
+      const group = core.current.parentElement;
+      if (contact.current && !group?.hasAttribute('filter'))
+        group?.setAttribute('filter', `url(#${filterId})`);
+      else if (!contact.current) group?.removeAttribute('filter');
+      const circles = core.current.children;
+      points.forEach(({ x, y }, i) => {
+        const circle = circles[i];
+        circle.setAttribute('cx', String(x));
+        circle.setAttribute('cy', String(y));
+        circle.setAttribute(
+          'r',
+          String(contact.current * brush * (0.37 - i * 0.03))
+        );
+      });
+    }
     render.current ??= createField();
     render.current(
       ctx,
       points,
-      positive(radius, 37) * (target.down ? 1.25 : 1),
+      brush,
       positive(spread, 24),
       contour.current,
-      shapeScale
+      shapeScale,
+      contact.current
     );
-    const active = springs.some(s => !s.resting);
+    const active = contact.current !== goal || springs.some(s => !s.resting);
     idlePainted.current = !tracking && !active;
     return { active };
   });
@@ -285,12 +373,55 @@ export function ThermalTrail({
         viewBox="0 0 336 252"
         aria-hidden
       >
-        {path ? (
-          <path
-            ref={pathRef}
-            d={path}
-            transform={`translate(168 126) scale(${scale}) translate(${-cx} ${-cy})`}
-          />
+        {path || src ? (
+          <>
+            {/* Threshold the combined alpha so nearby shapes bridge, then restore
+                the source artwork to keep corners and small details sharp. */}
+            <defs>
+              <filter
+                id={filterId}
+                filterUnits="userSpaceOnUse"
+                x="0"
+                y="0"
+                width={width}
+                height={height}
+                colorInterpolationFilters="sRGB"
+              >
+                <feGaussianBlur in="SourceAlpha" stdDeviation="5.5" />
+                <feColorMatrix
+                  type="matrix"
+                  values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 22 -10"
+                />
+                <feMerge>
+                  <feMergeNode />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+            <g>
+              {path ? (
+                <path
+                  ref={pathRef}
+                  d={path}
+                  transform={`translate(168 126) scale(${scale}) translate(${-cx} ${-cy})`}
+                />
+              ) : (
+                <image
+                  href={src}
+                  crossOrigin="anonymous"
+                  x={(width - imageWidth) / 2}
+                  y={(height - imageHeight) / 2}
+                  width={imageWidth}
+                  height={imageHeight}
+                />
+              )}
+              <g ref={core}>
+                {rest.map((_, i) => (
+                  <circle key={i} />
+                ))}
+              </g>
+            </g>
+          </>
         ) : (
           dots.map(({ x, y }, i) => (
             <circle key={i} cx={x} cy={y} r={shapeSize} />

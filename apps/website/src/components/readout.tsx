@@ -29,7 +29,7 @@ export function Readout() {
     });
   });
   return (
-    <dl className="readout" aria-label="Live arie.js signals">
+    <dl className="readout type-caption" aria-label="Live arie.js signals">
       {READOUT.map(([label], i) => (
         <div key={label}>
           <dt>{label}</dt>
@@ -38,7 +38,7 @@ export function Readout() {
               cells.current[i] = el;
             }}
           >
-            —
+            None
           </dd>
         </div>
       ))}

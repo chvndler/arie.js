@@ -23,7 +23,7 @@ export function highlight(source: string): ReactNode[] {
     if (index > last) out.push(source.slice(last, index));
     const kind = KINDS[match.slice(1).findIndex(Boolean)];
     out.push(
-      <span key={index} className={`tok-${kind}`}>
+      <span key={index} data-token={kind}>
         {match[0]}
       </span>
     );

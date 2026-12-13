@@ -25,7 +25,7 @@ export function Trail() {
 }
 ```
 
-Move over the twelve-dot ring and press to widen the trail. To light up the edges of your own mark, pass its SVG path data as `path` and its coordinates as `viewBox={[minX, minY, width, height]}`. The component includes its own canvas and SVG layers.
+Move over the twelve-dot ring and press to widen the trail. To light up the edges of your own mark, pass its SVG path data as `path` and its coordinates as `viewBox={[minX, minY, width, height]}`. You can also supply a transparent black SVG file via `src` with its matching `viewBox`. The black trail merges with the artwork on approach and recedes on exit.
 
 ## Pixel dissolve
 
@@ -78,17 +78,18 @@ useArieVars(ref, { smooth: 12 });
 
 ## API at a glance
 
-| React                                                           | Core (`arie-js/core`)                                             |
-| --------------------------------------------------------------- | ----------------------------------------------------------------- |
-| `useArieFrame(selector?, isEqual?)`                             | `createArieBus(options?)`, `getArieBus()`                         |
-| `useArieEffect(callback)`                                       | `createStore(initial)`                                            |
-| `useArieTarget(ref)`                                            | `mapRange`, `clamp`, `lerp`, `invLerp`, `normalize`               |
-| `useArieMotion(ref, render, { target })`                        | `polar`, `wrapAngle`, `rectCenter`, `pointInRect`                 |
-| `useArieVars(ref, { target, pointer, scroll, smooth })`         | `damp`, `createSpring`, `createSpring2D`                          |
-| `useArieSpring`, `useArieSpring2D`                              | `parallax`, `magnetic`, `scrub`, `viewProgress`, `stickyProgress` |
-| `ArieProvider`, `useArieBus`                                    | `toTransform`, `toCssVars`, `setCssVars`                          |
-| `<ArieDot>`, `<Arie>`, `<AriePosition>`, `<ArieCursorPosition>` | `pointerVars`, `scrollVars`, `targetVars`                         |
-| `<ThermalTrail>`, `<PixelDissolve>`                             | —                                                                 |
+| React                                                                                                                                  | Core (`arie-js/core`)                                             |
+| -------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `useArieFrame(selector?, isEqual?)`                                                                                                    | `createArieBus(options?)`, `getArieBus()`                         |
+| `useArieEffect(callback)`                                                                                                              | `createStore(initial)`                                            |
+| `useArieTarget(ref)`                                                                                                                   | `mapRange`, `clamp`, `lerp`, `invLerp`, `normalize`               |
+| `useArieMotion(ref, render, { target })`                                                                                               | `polar`, `wrapAngle`, `rectCenter`, `pointInRect`                 |
+| `useArieVars(ref, { target, pointer, scroll, smooth })`                                                                                | `damp`, `createSpring`, `createSpring2D`                          |
+| `useArieSpring`, `useArieSpring2D`                                                                                                     | `parallax`, `magnetic`, `scrub`, `viewProgress`, `stickyProgress` |
+| `ArieProvider`, `useArieBus`                                                                                                           | `toTransform`, `toCssVars`, `setCssVars`                          |
+| `<ArieDot>`, `<Arie>`, `<AriePosition>`, `<ArieCursorPosition>`                                                                        | `pointerVars`, `scrollVars`, `targetVars`                         |
+| `<ElasticInk>`, `<ArieFluidType>`, `<SlitScan>`, `<TileField>`, `<Chladni>`, `<Orbit>`, `<SlideStack>`, `<BadgeTrail>`, `<RansomNote>` | —                                                                 |
+| `<ThermalTrail>`, `<PixelDissolve>`                                                                                                    | —                                                                 |
 
 Deprecated 1.x wrappers: `useArie`, `useArieCursor`, `useArieDot`, `useAriePosition`, `useArieScroll`.
 

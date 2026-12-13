@@ -1,0 +1,176 @@
+.glaze-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  min-height: var(--control);
+  --button-inset: var(--space-3);
+  padding-inline: var(--button-inset);
+  gap: var(--space-1-5);
+  font: var(--type-label);
+  letter-spacing: var(--tracking-label);
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+.glaze-button[data-icon] {
+  width: var(--control);
+  padding: 0;
+}
+.glaze-button svg {
+  width: var(--icon);
+  height: var(--icon);
+}
+.glaze-button.ghost {
+  color: var(--text-2);
+}
+.glaze-button.ghost:enabled:hover,
+.glaze-button.ghost[href]:hover {
+  background: var(--hover);
+  color: var(--text-1);
+}
+.glaze-button.ghost:active {
+  background: var(--pressed);
+}
+.glaze-button:disabled,
+.glaze-button[data-disabled] {
+  color: var(--text-disabled);
+}
+.button-group {
+  display: flex;
+  flex-shrink: 0;
+}
+.button-group > * {
+  --scale-press-flat: 1;
+}
+.button-group > :not(:first-child) {
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+.button-group > :not(:last-child) {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+.button-group > :is(:hover, :focus-visible) {
+  z-index: var(--z-raised);
+}
+.glaze-button.small {
+  min-height: var(--control-sm);
+  font: var(--type-label-sm);
+  --button-inset: calc(var(--space-2) + var(--space-0-5));
+}
+.slider {
+  grid-column: 1/-1;
+  display: flex;
+  align-items: center;
+  height: var(--space-6);
+  touch-action: none;
+  cursor: pointer;
+  padding-inline: var(--space-2);
+}
+.slider-track {
+  position: relative;
+  width: 100%;
+  height: var(--space-1);
+  border-radius: var(--radius-pill);
+  background: var(--line);
+}
+.slider-fill {
+  height: 100%;
+  border-radius: inherit;
+}
+.slider-thumb {
+  width: var(--space-4);
+  height: var(--space-4);
+  border-radius: var(--radius-pill);
+  outline: var(--space-0-5) solid var(--paper);
+}
+.slider-thumb:has(:focus-visible) {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: var(--focus-offset);
+}
+.switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  width: var(--control-lg);
+  height: var(--space-5);
+  border: var(--line-width) solid transparent;
+  padding: var(--line-width);
+  border-radius: var(--radius-pill);
+  background: var(--switch-off);
+}
+.switch [data-slot='switch-thumb'] {
+  width: var(--space-4);
+  height: var(--space-4);
+  border-radius: inherit;
+  background: var(--switch-knob);
+  transition: translate var(--dur-slide) var(--ease-out);
+}
+.switch[aria-checked='true'] [data-slot='switch-thumb'] {
+  translate: 100%;
+}
+.segmented {
+  position: relative;
+  display: inline-flex;
+  isolation: isolate;
+  min-width: 0;
+  max-width: 100%;
+  gap: var(--space-0-5);
+  padding: var(--space-0-5);
+  border: var(--line-width) solid var(--line-faint);
+  border-radius: var(--radius-pill);
+  background: var(--paper);
+  height: var(--control);
+}
+.segmented button,
+.formats button {
+  position: relative;
+  white-space: nowrap;
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-pill);
+  font: var(--type-label);
+  letter-spacing: var(--tracking-label);
+  color: var(--text-2);
+}
+.segmented button[aria-checked='true'] {
+  color: var(--glaze-sm-text);
+}
+.segmented button:hover:not([aria-checked='true']),
+.formats button:hover:not([aria-selected='true']) {
+  background: var(--hover);
+  color: var(--text-1);
+}
+.segment-indicator {
+  position: absolute;
+  pointer-events: none;
+  top: var(--segmented-control-indicator-top);
+  left: var(--segmented-control-indicator-left);
+  width: var(--segmented-control-indicator-width);
+  height: var(--segmented-control-indicator-height);
+  border-radius: var(--radius-pill);
+}
+.segment-indicator[data-visible]:not([data-activation-direction='none']) {
+  transition:
+    left var(--dur-slide) var(--ease-out),
+    width var(--dur-slide) var(--ease-out);
+}
+.segmented:not(:has(.segment-indicator[data-visible]))
+  button[aria-checked='true'] {
+  background: var(--glaze-sm-mid);
+}
+.formats {
+  display: flex;
+  gap: var(--space-0-5);
+}
+.formats button {
+  height: var(--control-sm);
+  font: var(--type-label-sm);
+  border: var(--line-width) solid transparent;
+  padding-inline: calc(var(--space-2) + var(--space-0-5));
+}
+.formats button[aria-selected='true'] {
+  border-color: var(--line-faint);
+  background: var(--paper);
+  color: var(--text-1);
+}

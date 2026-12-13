@@ -35,7 +35,7 @@ function Snippet({
       data-multiline={code.includes('\n')}
       aria-label={title}
     >
-      <h2>{title}</h2>
+      <h2 className="type-heading-sm">{title}</h2>
       <Tabs
         value={tab}
         onValueChange={next => {
@@ -52,16 +52,22 @@ function Snippet({
             </TabsTab>
           ))}
         </TabsList>
-        <div className="sample">
+        <div className="sample code-surface">
           {Object.entries(examples).map(([name, sample]) => (
-            <TabsPanel key={name} value={name} render={<pre />}>
+            <TabsPanel
+              key={name}
+              value={name}
+              keepMounted
+              render={<pre className="type-code-block" />}
+            >
+              {title === 'Install' && <span aria-hidden="true">$ </span>}
               <code>{sample}</code>
             </TabsPanel>
           ))}
           <Button
-            className="copy"
-            aria-label={status || 'Copy ' + title.toLowerCase()}
-            aria-live="polite"
+            className="glaze-button ghost small copy"
+            aria-label={'Copy ' + title.toLowerCase()}
+
             onClick={async () => {
               try {
                 await navigator.clipboard.writeText(code);
@@ -71,15 +77,29 @@ function Snippet({
               }
             }}
           >
-            <span
-              className="copy-label"
-              data-feedback={Boolean(status)}
+            <svg
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.4"
               aria-hidden
             >
-              <span>Copy</span>
-              <span>{status || 'Copied'}</span>
-            </span>
+              {status === 'Copied' ? (
+                <path d="m2 8 4 4 8-8" />
+              ) : status ? (
+                <path d="m4 4 8 8m0-8-8 8" />
+              ) : (
+                <>
+                  <rect x="5" y="5" width="9" height="9" rx="2" />
+                  <path d="M10 4V3a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h1" />
+                </>
+              )}
+            </svg>
+            <span>Copy</span>
           </Button>
+          <span role="status" className="copy-status">
+            {status}
+          </span>
         </div>
       </Tabs>
     </section>
@@ -100,8 +120,8 @@ export function ExportPanel({
       <Snippet title="Install" examples={commands} />
       <Snippet title="Usage" examples={{ React: jsx, CSS: css }} />
       {asset && (
-        <a className="asset-link" href={asset} download>
-          Download {asset.split('/').pop()} ↓
+        <a className="glaze-button flat asset-link" href={asset} download>
+          Download {asset.split('/').pop()}
         </a>
       )}
     </>

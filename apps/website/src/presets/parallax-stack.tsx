@@ -36,7 +36,8 @@ export function ParallaxStage({ params }: { params: Params }) {
         {Array.from({ length: layers }, (_, i) => (
           <div
             key={i}
-            className={`stack__layer stack__layer--${i % 4}`}
+            className="stack__layer"
+            data-layer={i % 4}
             style={
               {
                 '--depth': layers === 1 ? 1 : i / (layers - 1),

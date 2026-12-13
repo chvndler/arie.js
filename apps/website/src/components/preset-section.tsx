@@ -1,4 +1,7 @@
 'use client';
+import { ButtonLink } from './glaze/ui/button';
+import { ButtonGroup } from './glaze/ui/button-group';
+import { Card } from './glaze/ui/card';
 import { Button } from '@ui-sdk/react/button';
 import {
   Collapsible,
@@ -52,99 +55,103 @@ export function PresetSection({
             </filter>
           </defs>
         </svg>
-        <div
-          className="stage"
-          key={preset.id}
-          onTransitionEnd={event => {
-            if (
-              event.target === event.currentTarget &&
-              event.propertyName === 'scale'
-            )
-              bus.invalidate();
-          }}
-        >
-          <Stage params={params} />
-        </div>
-        <Collapsible>
-          <div className="toolbar">
-            <nav aria-label="Examples">
-              {[-1, 1].map(delta => {
-                const next =
-                  presets[(index + delta + presets.length) % presets.length];
-                return (
-                  <a
-                    key={delta}
-                    href={'#' + next.id}
-                    aria-label={
-                      (delta < 0 ? 'Previous' : 'Next') +
-                      ' example, ' +
-                      next.title
-                    }
-                    title={next.title}
-                  >
-                    <svg
-                      width="16"
-                      height="16"
-                      viewBox="0 0 16 16"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden
-                    >
-                      <path d={delta < 0 ? 'M10 4 6 8l4 4' : 'M6 4l4 4-4 4'} />
-                    </svg>
-                  </a>
-                );
-              })}
-            </nav>
-            <div className="caption" aria-live="polite">
-              <h2>{preset.title}</h2>
-              <p>{preset.hint}</p>
-            </div>
-            <CollapsibleTrigger className="adjust">
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 16 16"
-                stroke="currentColor"
-                strokeWidth="1.3"
-                strokeLinecap="round"
-                fill="none"
-                aria-hidden
-              >
-                <path d="M2 5h2m4 0h6M2 11h6m4 0h2" />
-                <circle cx="6" cy="5" r="2" />
-                <circle cx="10" cy="11" r="2" />
-              </svg>
-              Adjust
-            </CollapsibleTrigger>
+        <Card>
+          <div
+            className="stage"
+            key={preset.id}
+            onTransitionEnd={event => {
+              if (
+                event.target === event.currentTarget &&
+                event.propertyName === 'scale'
+              )
+                bus.invalidate();
+            }}
+          >
+            <Stage params={params} />
           </div>
-          <CollapsiblePanel className="parameter-panel">
-            <div className="parameters">
-              <div className="reset-row">
-                <h2>Parameters</h2>
-                <Button
-                  disabled={Object.keys(preset.defaults).every(
-                    k => params[k] === preset.defaults[k]
-                  )}
-                  onClick={() => setParams(preset.defaults)}
-                >
-                  Reset
-                </Button>
+          <Collapsible>
+            <div className="toolbar">
+              <ButtonGroup label="Examples">
+                {[-1, 1].map(delta => {
+                  const next =
+                    presets[(index + delta + presets.length) % presets.length];
+                  return (
+                    <ButtonLink
+                      icon
+                      key={delta}
+                      href={'#' + next.id}
+                      aria-label={
+                        (delta < 0 ? 'Previous' : 'Next') +
+                        ' example, ' +
+                        next.title
+                      }
+                      title={next.title}
+                    >
+                      <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 16 16"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden
+                      >
+                        <path
+                          d={delta < 0 ? 'M10 4 6 8l4 4' : 'M6 4l4 4-4 4'}
+                        />
+                      </svg>
+                    </ButtonLink>
+                  );
+                })}
+              </ButtonGroup>
+              <div className="caption" aria-live="polite">
+                <h2 className="type-label-lg">{preset.title}</h2>
+                <p className="type-caption">{preset.hint}</p>
               </div>
-              <Controls
-                id={preset.id}
-                defs={preset.params}
-                values={params}
-                onChange={(key, value) =>
-                  setParams({ ...params, [key]: value })
-                }
-              />
+              <CollapsibleTrigger
+                className="adjust type-label"
+                aria-label="Adjust parameters"
+              >
+                Adjust{' '}
+                <svg
+                  viewBox="0 0 16 16"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  fill="none"
+                  aria-hidden
+                >
+                  <path d="m4 6 4 4 4-4" />
+                </svg>
+              </CollapsibleTrigger>
             </div>
-          </CollapsiblePanel>
-        </Collapsible>
+            <CollapsiblePanel className="parameter-panel">
+              <div className="parameters">
+                <div className="reset-row">
+                  <h2 className="type-label">Parameters</h2>
+                  <Button
+                    className="glaze-button flat small"
+                    disabled={Object.keys(preset.defaults).every(
+                      k => params[k] === preset.defaults[k]
+                    )}
+                    onClick={() => setParams(preset.defaults)}
+                  >
+                    Reset
+                  </Button>
+                </div>
+                <Controls
+                  id={preset.id}
+                  defs={preset.params}
+                  values={params}
+                  onChange={(key, value) =>
+                    setParams({ ...params, [key]: value })
+                  }
+                />
+              </div>
+            </CollapsiblePanel>
+          </Collapsible>
+        </Card>
       </section>
       <ExportPanel
         asset={
