@@ -1,5 +1,12 @@
 import type { Metadata } from 'next';
 
+const socialImage = {
+  url: '/static/img/og-motion-echo.png',
+  width: 1200,
+  height: 630,
+  alt: 'Arie wordmark with lime, blue and peach echoes on black',
+};
+
 export function pageMetadata(
   path: string,
   title: string,
@@ -14,7 +21,7 @@ export function pageMetadata(
       description,
       url: path,
       siteName: 'arie.js',
-      images: [{ url: '/static/img/og.jpg', width: 1200, height: 630 }],
+      images: [socialImage],
       locale: 'en-US',
       type: 'website',
     },
@@ -23,7 +30,7 @@ export function pageMetadata(
       title,
       description,
       creator: '@chvndler',
-      images: ['/static/img/og.jpg'],
+      images: [socialImage],
     },
   };
 }

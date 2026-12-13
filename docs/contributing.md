@@ -27,6 +27,10 @@ Sugar High uses these same roles in `app/typography.css`. Keywords and package m
 
 Run `pnpm exec eslint -c glaze.eslint.config.mjs .` from the root alongside ordinary lint. CI runs the [Glaze rules](https://design.how/r/glaze/lint.json) on website JS and TS, including presets. The published library and external skill templates are outside this website check. Review CSS visually at 390 and 1280 px. Check keyboard focus, reduced motion and clipboard success and failure. Keep the registry sources in `lib/glaze/lint` intact when updating the plugin.
 
+### Social previews
+
+Open Graph and Twitter cards share the 1200 × 630 Motion Echo image at `apps/website/public/static/img/og-motion-echo.png`. To refresh the artwork, export a new PNG under a fresh filename to avoid cached previews and update `socialImage` in `apps/website/src/app/metadata.ts`, including its alt text. Keep `og.jpg` for the README and PixelDissolve demo.
+
 ## Setup
 
 Use Node 22.18+ with native TypeScript stripping for website tests and pnpm 12.29.0. If Corepack is installed, it picks the version from `packageManager`. Otherwise install that pnpm version directly and skip the Corepack step.
