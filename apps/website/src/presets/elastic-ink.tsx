@@ -57,6 +57,7 @@ function inkPreset(liquid: boolean): Preset {
         min: 80,
         max: 900,
         step: 10,
+        drive: false,
       },
       ...(liquid
         ? [
@@ -75,6 +76,7 @@ function inkPreset(liquid: boolean): Preset {
               min: 4,
               max: 80,
               step: 1,
+              drive: false,
             },
           ]
         : []),

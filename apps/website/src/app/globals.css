@@ -4,14 +4,16 @@ body.glaze {
 }
 .lab-page {
   --content-width: 35.5rem;
-  --readout-height: calc(2 * var(--space-10) + env(safe-area-inset-bottom));
+  --readout-height: calc(
+    2 * var(--space-10) + var(--space-8) + env(safe-area-inset-bottom)
+  );
   max-width: calc(var(--content-width) + 2 * var(--space-4));
   margin: auto;
   padding: var(--space-10) var(--space-4)
     calc(var(--space-10) + var(--readout-height));
 }
 html:has(.lab-page) {
-  scroll-padding-bottom: 7rem;
+  scroll-padding-bottom: 9rem;
 }
 .masthead,
 .header nav,
@@ -126,7 +128,26 @@ footer .glaze-button,
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-3) var(--space-6);
+  align-items: start;
+}
+.control-stack {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+.control-drive {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
+  gap: var(--space-1);
+}
+.control-span {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
 }
 .control {
   display: grid;
@@ -215,28 +236,40 @@ footer nav {
     font: var(--type-label-sm);
   }
 }
-.readout {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-2);
+.readout-wrap {
   position: fixed;
   inset: auto 0 0;
   z-index: var(--z-sticky);
   min-height: var(--readout-height);
-  padding: var(--space-3) max(var(--space-4), (100% - var(--content-width))/2)
-    calc(var(--space-3) + env(safe-area-inset-bottom));
-  align-content: center;
+  padding: var(--space-2) max(var(--space-4), (100% - var(--content-width))/2)
+    calc(var(--space-2) + env(safe-area-inset-bottom));
   background: var(--page);
   border-top: var(--line-width) solid var(--line);
 }
-.readout div {
+.readout {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-2);
+  align-content: center;
+}
+.readout div {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.readout .glaze-button[aria-pressed='true'] {
+  background: var(--pressed);
+  color: var(--text-1);
+}
+.readout-hint {
+  margin: var(--space-1) 0 0;
+  color: var(--text-2);
 }
 @media (max-width: 32rem) {
   .lab-page {
     padding-top: var(--space-6);
     --readout-height: calc(
-      2 * var(--space-10) + var(--space-2) + env(safe-area-inset-bottom)
+      3 * var(--space-10) + var(--space-8) + env(safe-area-inset-bottom)
     );
   }
   .readout {

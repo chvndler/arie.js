@@ -1,20 +1,24 @@
 'use client';
 
-import { useArieBus, useArieEffect, type ArieFrame as Frame } from 'arie-js';
+import { Button } from '@ui-sdk/react/button';
+import { useArieBus, useArieEffect } from 'arie-js';
 import { useEffect, useRef } from 'react';
+import { SIGNALS, signalById, type SignalId } from '@/lib/signals';
+import { useSignalArm } from './signal-arm';
 
-const READOUT = [
-  ['x', (f: Frame) => Math.round(f.pointer.x) + ' px'],
-  ['y', (f: Frame) => Math.round(f.pointer.y) + ' px'],
-  ['angle', (f: Frame) => `${f.pointer.angle.toFixed(1)}°`],
-  ['speed', (f: Frame) => `${Math.round(f.pointer.speed)} px/s`],
-  ['pressure', (f: Frame) => f.pointer.pressure.toFixed(2)],
-  ['scroll', (f: Frame) => f.scroll.progress.toFixed(3)],
-] as const;
+const FORMAT: Record<SignalId, (value: number) => string> = {
+  x: value => Math.round(value) + ' px',
+  y: value => Math.round(value) + ' px',
+  angle: value => `${value.toFixed(1)}°`,
+  speed: value => `${Math.round(value)} px/s`,
+  pressure: value => value.toFixed(2),
+  scroll: value => value.toFixed(3),
+};
 
 export function Readout() {
   const cells = useRef<(HTMLElement | null)[]>([]);
   const bus = useArieBus();
+  const { armed, arm } = useSignalArm();
   // Adjust and code tabs change the scroll range without a window resize.
   useEffect(() => {
     const observer = new ResizeObserver(() => bus.invalidate());
@@ -22,26 +26,42 @@ export function Readout() {
     return () => observer.disconnect();
   }, [bus]);
   useArieEffect(frame => {
-    READOUT.forEach(([, read], i) => {
+    SIGNALS.forEach((signal, i) => {
       const el = cells.current[i];
-      const next = read(frame);
+      const next = FORMAT[signal.id](signal.read(frame));
       if (el && el.textContent !== next) el.textContent = next;
     });
   });
   return (
-    <dl className="readout type-caption" aria-label="Live arie.js signals">
-      {READOUT.map(([label], i) => (
-        <div key={label}>
-          <dt>{label}</dt>
-          <dd
-            ref={el => {
-              cells.current[i] = el;
-            }}
-          >
-            None
-          </dd>
-        </div>
-      ))}
-    </dl>
+    <div className="readout-wrap">
+      <dl className="readout type-caption" aria-label="Live arie.js signals">
+        {SIGNALS.map((signal, i) => (
+          <div key={signal.id}>
+            <dt>
+              <Button
+                className="glaze-button ghost small"
+                type="button"
+                aria-pressed={armed === signal.id}
+                onClick={() => arm(signal.id)}
+              >
+                {signal.label}
+              </Button>
+            </dt>
+            <dd
+              ref={el => {
+                cells.current[i] = el;
+              }}
+            >
+              None
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <p className="readout-hint type-caption" aria-live="polite">
+        {armed
+          ? `${signalById(armed).label} is ready. Open Adjust and press Use ${armed}, or pick it from a parameter menu.`
+          : 'Press a value, then assign it to a parameter.'}
+      </p>
+    </div>
   );
 }

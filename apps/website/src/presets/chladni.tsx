@@ -16,6 +16,7 @@ export const chladniPreset: Preset = {
       min: 1000,
       max: 30000,
       step: 500,
+      drive: false,
     },
     { key: 'm', label: 'Mode A', type: 'range', min: 1, max: 5, step: 1 },
     { key: 'n', label: 'Mode B', type: 'range', min: 6, max: 12, step: 1 },

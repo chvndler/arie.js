@@ -2,6 +2,7 @@ import { pageMetadata } from '../metadata';
 import { Readout } from '@/components/readout';
 import { Lab } from '@/components/lab';
 import { Footer, Header } from '@/components/site';
+import { SignalArmProvider } from '@/components/signal-arm';
 
 export const metadata = pageMetadata(
   '/playground',
@@ -11,13 +12,15 @@ export const metadata = pageMetadata(
 
 export default function Playground() {
   return (
-    <div className="lab-page">
-      <Header />
-      <main id="lab">
-        <Lab />
-      </main>
-      <Footer />
-      <Readout />
-    </div>
+    <SignalArmProvider>
+      <div className="lab-page">
+        <Header />
+        <main id="lab">
+          <Lab />
+        </main>
+        <Footer />
+        <Readout />
+      </div>
+    </SignalArmProvider>
   );
 }

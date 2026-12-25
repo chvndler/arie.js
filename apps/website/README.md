@@ -1,6 +1,6 @@
 # arie.js website
 
-The home page (`/`) links to the playground, GitHub and the [documentation](../../docs/README.md#website-reference) at `/docs`. The playground (`/playground`) uses the workspace build of `arie-js`. Legacy links such as `/#spring` redirect to `/playground#spring`. Browse seventeen presets, including [Liquid ink](../../docs/recipes/canvas.md#liquid-ink), fluid type, slit scan and Chladni patterns. Each preset has live controls and **Copy as JSX / CSS vars** export.
+The home page (`/`) links to the playground, GitHub and the [documentation](../../docs/README.md#website-reference) at `/docs`. The playground (`/playground`) uses the workspace build of `arie-js`. Legacy links such as `/#spring` redirect to `/playground#spring`. Browse seventeen presets, including [Liquid ink](../../docs/recipes/canvas.md#liquid-ink), fluid type, slit scan and Chladni patterns. Each preset has live controls and **Copy as JSX / CSS vars** export. The bottom readout is a patchbay: press a value, then assign it to a parameter. See [Driving a control with a readout value](../../docs/recipes/README.md#driving-a-control-with-a-readout-value).
 
 ```sh
 pnpm dev                          # from the repo root: library watch + site

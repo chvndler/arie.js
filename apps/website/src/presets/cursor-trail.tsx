@@ -69,7 +69,15 @@ export const trailPreset: Preset = {
   ],
   hint: 'Draw inside the stage',
   params: [
-    { key: 'count', label: 'Dots', type: 'range', min: 3, max: 40, step: 1 },
+    {
+      key: 'count',
+      label: 'Dots',
+      type: 'range',
+      min: 3,
+      max: 40,
+      step: 1,
+      drive: false,
+    },
     {
       key: 'size',
       label: 'Size',
@@ -86,6 +94,7 @@ export const trailPreset: Preset = {
       min: 40,
       max: 900,
       step: 10,
+      drive: false,
     },
     {
       key: 'damping',
@@ -94,6 +103,7 @@ export const trailPreset: Preset = {
       min: 4,
       max: 60,
       step: 1,
+      drive: false,
     },
     {
       key: 'falloff',

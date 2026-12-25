@@ -122,6 +122,7 @@ export const fieldPreset: Preset = {
       min: 40,
       max: 600,
       step: 10,
+      drive: false,
     },
     {
       key: 'damping',
@@ -130,6 +131,7 @@ export const fieldPreset: Preset = {
       min: 4,
       max: 60,
       step: 1,
+      drive: false,
     },
   ],
   defaults: {

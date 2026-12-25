@@ -95,6 +95,7 @@ export const springPreset: Preset = {
       min: 40,
       max: 500,
       step: 10,
+      drive: false,
     },
     {
       key: 'damping',
@@ -103,6 +104,7 @@ export const springPreset: Preset = {
       min: 6,
       max: 50,
       step: 1,
+      drive: false,
     },
     {
       key: 'stretch',

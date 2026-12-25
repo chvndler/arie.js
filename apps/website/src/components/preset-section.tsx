@@ -9,18 +9,46 @@ import {
   CollapsiblePanel,
   CollapsibleTrigger,
 } from '@ui-sdk/react/collapsible';
-import { presets, type Params, type Preset } from '@/presets';
-import { useArieBus } from 'arie-js';
-import { useEffect, useState } from 'react';
+import {
+  presets,
+  type ParamDef,
+  type Params,
+  type Preset,
+  type RangeParam,
+} from '@/presets';
+import {
+  EMPTY_PARAMS,
+  driveValue,
+  patchExport,
+  readSignal,
+  type Patch,
+} from '@/lib/signals';
+import {
+  shallowEqual,
+  useArieBus,
+  useArieFrame,
+  type ArieFrame,
+} from 'arie-js';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { TrailRecorder } from './trail-recorder';
 import type { Take } from '@/motion/trails';
 import { liquidControls } from '@/presets/liquid';
 import { Controls } from './controls';
 import { ExportPanel } from './export-panel';
 
+const EMPTY_PATCHES: Record<string, Patch> = {};
+
+const rangesOf = (defs: ParamDef[]) => {
+  const ranges: Record<string, RangeParam> = {};
+  for (const def of defs) {
+    if (def.type === 'range' && def.drive !== false) ranges[def.key] = def;
+  }
+  return ranges;
+};
+
 export function PresetSection({
   preset,
-  params,
+  params: manual,
   setParams,
 }: {
   preset: Preset;
@@ -29,8 +57,56 @@ export function PresetSection({
 }) {
   const { Stage } = preset;
   const [take, save] = useState<Take | null>(null);
+  const [patchMap, setPatchMap] = useState<
+    Record<string, Record<string, Patch>>
+  >({});
+  const patches = patchMap[preset.id] ?? EMPTY_PATCHES;
   const trail =
     preset.id === 'trail' || preset.id === 'badge-trail' ? preset.id : null;
+  const defs =
+    trail && take
+      ? preset.params.filter(p => !['paused', 'ghost'].includes(p.key))
+      : preset.params;
+  const effectDefs = trail ? liquidControls(manual) : [];
+  const ranges = useMemo(
+    () => rangesOf([...preset.params, ...liquidControls(manual)]),
+    [preset.params, manual]
+  );
+
+  const live = useArieFrame(
+    useCallback(
+      (frame: ArieFrame) => {
+        const keys = Object.keys(patches);
+        if (keys.length === 0) return EMPTY_PARAMS;
+        const next: Params = {};
+        for (const key of keys) {
+          const param = ranges[key];
+          const patch = patches[key];
+          if (!param || !patch) continue;
+          next[key] = driveValue(readSignal(frame, patch.signal), patch, param);
+        }
+        return next;
+      },
+      [patches, ranges]
+    ),
+    shallowEqual
+  );
+
+  const params = useMemo(() => ({ ...manual, ...live }), [manual, live]);
+  const exported = patchExport(patches, ranges);
+  const dirty =
+    Object.keys(patches).length > 0 ||
+    Object.keys(preset.defaults).some(k => manual[k] !== preset.defaults[k]);
+
+  const setPatches = (next: Record<string, Patch>) =>
+    setPatchMap(current => ({ ...current, [preset.id]: next }));
+
+  const release = (key: string) => {
+    if (!patches[key]) return;
+    const next = { ...patches };
+    delete next[key];
+    setPatches(next);
+  };
 
   const index = presets.indexOf(preset);
   const bus = useArieBus();
@@ -161,28 +237,32 @@ export function PresetSection({
                     <h2 className="type-label">Parameters</h2>
                     <Button
                       className="glaze-button flat small"
-                      disabled={Object.keys(preset.defaults).every(
-                        k => params[k] === preset.defaults[k]
-                      )}
-                      onClick={() => setParams(preset.defaults)}
+                      disabled={!dirty}
+                      onClick={() => {
+                        setPatches({});
+                        setParams(preset.defaults);
+                      }}
                     >
                       Reset
                     </Button>
                   </div>
                   <Controls
                     id={preset.id}
-                    defs={
-                      trail && take
-                        ? preset.params.filter(
-                            p => !['paused', 'ghost'].includes(p.key)
-                          )
-                        : preset.params
-                    }
+                    defs={defs}
                     defaults={preset.defaults}
                     values={params}
-                    onChange={(key, value) =>
-                      setParams({ ...params, [key]: value })
-                    }
+                    patches={patches}
+                    onChange={(key, value) => {
+                      release(key);
+                      setParams({ ...manual, [key]: value });
+                    }}
+                    onPatch={(key, patch) => {
+                      if (!patch) {
+                        release(key);
+                        return;
+                      }
+                      setPatches({ ...patches, [key]: patch });
+                    }}
                   />
                 </div>
                 {trail && (
@@ -190,12 +270,21 @@ export function PresetSection({
                     <h2 className="type-label reset-row">Effects</h2>
                     <Controls
                       id={preset.id}
-                      defs={liquidControls(params)}
+                      defs={effectDefs}
                       defaults={preset.defaults}
                       values={params}
-                      onChange={(key, value) =>
-                        setParams({ ...params, [key]: value })
-                      }
+                      patches={patches}
+                      onChange={(key, value) => {
+                        release(key);
+                        setParams({ ...manual, [key]: value });
+                      }}
+                      onPatch={(key, patch) => {
+                        if (!patch) {
+                          release(key);
+                          return;
+                        }
+                        setPatches({ ...patches, [key]: patch });
+                      }}
                     />
                   </div>
                 )}
@@ -210,8 +299,8 @@ export function PresetSection({
             ? preset.asset(params)
             : preset.asset
         }
-        jsx={preset.exportJsx(params)}
-        css={preset.exportCss(params)}
+        jsx={exported.jsx + preset.exportJsx(params)}
+        css={preset.exportCss(params) + exported.css}
       />
     </div>
   );

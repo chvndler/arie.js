@@ -41,6 +41,7 @@ export const thermalPreset: Preset = {
       min: 120,
       max: 720,
       step: 10,
+      drive: false,
     },
     {
       key: 'size',

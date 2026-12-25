@@ -58,6 +58,7 @@ export const badgeTrailPreset: Preset = {
       min: 1,
       max: 32,
       step: 1,
+      drive: false,
     },
     { key: 'telemetry', label: 'Motion data', type: 'toggle' },
     { key: 'ghost', label: 'Idle trail', type: 'toggle' },

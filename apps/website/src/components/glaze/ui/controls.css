@@ -247,6 +247,35 @@
 .scrub-area span {
   white-space: nowrap;
 }
+.native-select {
+  appearance: none;
+  min-height: var(--control-sm);
+  min-width: 0;
+  flex: 1;
+  padding-inline: var(--space-2);
+  border: var(--line-width) solid var(--line-control);
+  border-radius: var(--radius-pill);
+  background: var(--paper);
+  color: var(--text-1);
+  font: var(--type-label-sm);
+}
+.native-select:hover {
+  background: var(--flat-hover);
+}
+.native-select:focus-visible {
+  border-color: var(--line-focus);
+}
+.control-span input {
+  min-height: var(--control-sm);
+  width: 100%;
+  min-width: 0;
+  padding-inline: var(--space-2);
+  border: var(--line-width) solid var(--line-control);
+  border-radius: var(--radius-pill);
+  background: var(--paper);
+  font: var(--type-label-sm);
+  font-variant-numeric: tabular-nums;
+}
 .glaze .scrub-field .scrub-value {
   width: calc(8ch + var(--space-4));
   height: 100%;

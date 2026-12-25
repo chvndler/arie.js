@@ -10,6 +10,11 @@ export interface RangeParam {
   max: number;
   step: number;
   unit?: string;
+  /**
+   * `false` keeps the control manual. Use it when the value rebuilds the
+   * stage (element count) or a spring's identity (stiffness, damping).
+   */
+  drive?: boolean;
 }
 
 export interface ToggleParam {
