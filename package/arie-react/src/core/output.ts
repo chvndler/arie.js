@@ -1,5 +1,5 @@
 import { round } from './math';
-import type { ArieFrame, TargetState } from './types';
+import type { ArieFrame, TargetState } from './types.js';
 
 export type VarValues = Record<string, number | string | boolean>;
 

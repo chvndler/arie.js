@@ -1,4 +1,10 @@
-# Migrating from 1.x
+# Migration guide
+
+## After 2.0.0
+
+The current workspace removes `RansomNote` and `RansomNoteProps`. Remove their imports, JSX instances and preset links before upgrading. There is no direct replacement. The removal is queued as a major change in Changesets.
+
+## Migrating from 1.x
 
 2.0 rebuilds ARIE around a single signal bus. The 1.x hooks still exist as thin, deprecated wrappers, so most apps keep working. This page lists what changed and what to use instead.
 

@@ -3,22 +3,22 @@ import type { Params, RangeParam } from '@/presets';
 
 export const SIGNALS = [
   {
-    id: 'u',
-    label: 'u',
+    id: 'x',
+    label: 'x',
     min: 0,
     max: 1,
-    read: (frame: ArieFrame) => frame.pointer.u,
-    expr: 'frame.pointer.u',
-    css: '--arie-pointer-u',
+    read: (frame: ArieFrame) => frame.pointer.x,
+    expr: 'frame.pointer.x',
+    css: '--arie-pointer-x',
   },
   {
-    id: 'v',
-    label: 'v',
+    id: 'y',
+    label: 'y',
     min: 0,
     max: 1,
-    read: (frame: ArieFrame) => frame.pointer.v,
-    expr: 'frame.pointer.v',
-    css: '--arie-pointer-v',
+    read: (frame: ArieFrame) => frame.pointer.y,
+    expr: 'frame.pointer.y',
+    css: '--arie-pointer-y',
   },
   {
     id: 'angle',
@@ -74,7 +74,14 @@ export const signalById = (id: SignalId) =>
 export const readSignal = (frame: ArieFrame, id: SignalId) =>
   signalById(id).read(frame);
 
-export const defaultPatch = (signal: SignalId): Patch => {
+export const defaultPatch = (
+  signal: SignalId,
+  viewport?: { width: number; height: number }
+): Patch => {
+  if (signal === 'x')
+    return { signal, inMin: 0, inMax: Math.max(1, viewport?.width ?? 1280) };
+  if (signal === 'y')
+    return { signal, inMin: 0, inMax: Math.max(1, viewport?.height ?? 800) };
   const source = signalById(signal);
   return { signal, inMin: source.min, inMax: source.max };
 };
@@ -124,7 +131,10 @@ export const patchExport = (
     if (span === 0) return `/* ${param.label}: input range is zero */`;
     const scale = (param.max - param.min) / span;
     const offset = param.min - patch.inMin * scale;
-    const unit = param.unit === 'px' || param.unit === '°' ? param.unit : '';
+    const unit =
+      param.unit === 'px' || param.unit === '°' || param.unit === '%'
+        ? param.unit
+        : '';
     return `/* ${param.label} follows ${source.label} */\n--${key}: calc(var(${source.css}) * ${trim(scale)}${unit} + ${trim(offset)}${unit});`;
   });
 

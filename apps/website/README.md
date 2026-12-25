@@ -1,14 +1,14 @@
-# ARIE playground
+# arie.js website
 
-A Next.js 16 app that dogfoods `arie-js`. It has an eye-tracking hero and a lab of presets (gaze field, scroll-scrubbed type, cursor trail, parallax stack, magnetic button). Each preset has live controls and **Copy as JSX / CSS vars** export. The hero readout can drive a control: arm `u`, `speed`, `scroll`, or another value, then press **Use** on a slider. The copied JSX includes the `mapRange` binding.
+The home page (`/`) links to the playground, GitHub and the [documentation](../../docs/README.md#website-reference) at `/docs`. The playground (`/playground`) uses the workspace build of `arie-js`. Legacy links such as `/#spring` redirect to `/playground#spring`. Browse seventeen presets, including [Liquid ink](../../docs/recipes/canvas.md#liquid-ink), fluid type, slit scan and Chladni patterns. Each preset has live controls and **Copy as JSX / CSS vars** export. The bottom readout is a patchbay: press a value, then assign it to a parameter. See [Driving a control with a readout value](../../docs/recipes/README.md#driving-a-control-with-a-readout-value).
 
 ```sh
 pnpm dev                          # from the repo root: library watch + site
-pnpm --filter arie-app build
+pnpm build                        # library first, then Next.js
 pnpm --filter arie-app start
 ```
 
-`NEXT_PUBLIC_SITE_URL` (optional) sets the canonical URL for metadata. It defaults to `https://arie.chvndler.ch`.
+`NEXT_PUBLIC_SITE_URL` (optional) sets the metadata base. It defaults to `https://arie.chxn.ch`. Each page sets its own canonical and sharing URL.
 
 - Presets live in `src/presets/*.tsx`. See [docs/contributing.md](../../docs/contributing.md#adding-a-playground-preset).
-- Fonts (Lateral, Lateral Extended, Helvetica Rounded) load from `public/fonts` via `next/font/local`.
+- Follow the [Glaze UI guide](../../docs/contributing.md#website-design-system) for all three routes. Run `pnpm exec eslint -c glaze.eslint.config.mjs .` from the repository root. The website uses the existing UI SDK primitives and plain CSS.

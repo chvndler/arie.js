@@ -4,7 +4,7 @@ import { clamp, createSpring2D, useArieMotion } from 'arie-js';
 import { useMemo, useRef, type CSSProperties } from 'react';
 import type { Params, Preset } from './types';
 
-const LABELS = ['field', 'grid', 'A', 'R', 'I', 'E', '®'];
+const LABELS = ['a', 'r', 'i', 'e', '.', 'j', 's'];
 
 export function ParallaxStage({ params }: { params: Params }) {
   const { layers, range, tilt, stiffness } = params;
@@ -19,8 +19,11 @@ export function ParallaxStage({ params }: { params: Params }) {
     const goal = target.hover
       ? { x: clamp(target.nx, -1, 1), y: clamp(target.ny, -1, 1) }
       : { x: 0, y: 0 };
-    const p = spring.step(frame.dt, goal);
-    return { vars: { px: p.x, py: p.y }, active: !spring.resting };
+    const p = frame.reducedMotion ? goal : spring.step(frame.dt, goal);
+    return {
+      vars: { px: p.x, py: p.y },
+      active: !frame.reducedMotion && !spring.resting,
+    };
   });
 
   return (
@@ -33,7 +36,8 @@ export function ParallaxStage({ params }: { params: Params }) {
         {Array.from({ length: layers }, (_, i) => (
           <div
             key={i}
-            className={`stack__layer stack__layer--${i % 4}`}
+            className="stack__layer"
+            data-layer={i % 4}
             style={
               {
                 '--depth': layers === 1 ? 1 : i / (layers - 1),
@@ -41,7 +45,7 @@ export function ParallaxStage({ params }: { params: Params }) {
               } as CSSProperties
             }
           >
-            <span>{LABELS[i % LABELS.length]}</span>
+            <span>{i === layers - 1 ? 'arie.js' : LABELS[i]}</span>
           </div>
         ))}
       </div>
@@ -97,7 +101,8 @@ export const parallaxPreset: Preset = {
   ],
   defaults: { layers: 6, range: 60, tilt: 12, stiffness: 120 },
   Stage: ParallaxStage,
-  exportJsx: p => `import { useMemo, useRef, type CSSProperties } from 'react';
+  exportJsx: p => `'use client';
+import { useMemo, useRef, type CSSProperties } from 'react';
 import { clamp, createSpring2D, useArieMotion } from 'arie-js';
 
 export function ParallaxStack({ layers = ${p.layers} }) {
@@ -109,8 +114,8 @@ export function ParallaxStack({ layers = ${p.layers} }) {
     const goal = target.hover
       ? { x: clamp(target.nx, -1, 1), y: clamp(target.ny, -1, 1) }
       : { x: 0, y: 0 };
-    const p = spring.step(frame.dt, goal);
-    return { vars: { px: p.x, py: p.y }, active: !spring.resting };
+    const p = frame.reducedMotion ? goal : spring.step(frame.dt, goal);
+    return { vars: { px: p.x, py: p.y }, active: !frame.reducedMotion && !spring.resting };
   });
 
   return (
@@ -118,7 +123,9 @@ export function ParallaxStack({ layers = ${p.layers} }) {
       <div className="stack__inner">
         {Array.from({ length: layers }, (_, i) => (
           <div key={i} className="stack__layer"
-            style={{ '--depth': i / (layers - 1) } as CSSProperties} />
+            style={{ '--depth': i / Math.max(1, layers - 1) } as CSSProperties}>
+            {i === layers - 1 ? "arie.js" : ""}
+          </div>
         ))}
       </div>
     </div>
@@ -127,10 +134,17 @@ export function ParallaxStack({ layers = ${p.layers} }) {
   exportCss: p => `.stack {
   --range: ${p.range};
   --tilt: ${p.tilt};
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
   perspective: 1200px;
 }
 
 .stack__inner {
+  position: relative;
+  width: min(320px, 72%);
+  aspect-ratio: 4 / 3;
   transform-style: preserve-3d;
   /* --arie-px / --arie-py: spring-smoothed pointer, -1…1 */
   transform:
@@ -142,6 +156,13 @@ export function ParallaxStack({ layers = ${p.layers} }) {
   position: absolute;
   inset: 0;
   margin: auto;
+  display: grid;
+  place-items: center;
+  width: calc(100% - var(--depth) * 55%);
+  height: calc(100% - var(--depth) * 55%);
+  border-radius: 16px;
+  color: #242526;
+  background: color-mix(in oklab, #aff005 calc(var(--depth) * 100%), #a7b6ff);
   transform: translate3d(
     calc(var(--arie-px, 0) * var(--depth) * var(--range) * 1px),
     calc(var(--arie-py, 0) * var(--depth) * var(--range) * 1px),

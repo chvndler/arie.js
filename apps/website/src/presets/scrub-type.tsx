@@ -70,7 +70,7 @@ const css = (p: Params) => `/* const ref = useRef(null);
 
 export const scrubPreset: Preset = {
   id: 'scrub',
-  title: 'Scroll-scrubbed type',
+  title: 'Scroll type',
   kicker: 'Scroll progress → CSS',
   description:
     'The section publishes its own scroll progress and the page’s scroll velocity as CSS variables. Every letter is positioned in pure CSS from --arie-progress; velocity adds a skew while you fling the page.',
@@ -123,7 +123,8 @@ export const scrubPreset: Preset = {
   ],
   defaults: { rise: 120, spin: 24, track: 0.4, skew: 0.008, smooth: 10 },
   Stage: ScrubStage,
-  exportJsx: p => `import { useRef, type CSSProperties } from 'react';
+  exportJsx: p => `'use client';
+import { useRef, type CSSProperties } from 'react';
 import { useArieVars } from 'arie-js';
 
 export function ScrubType({ word = '${WORD}' }) {

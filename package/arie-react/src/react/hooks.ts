@@ -22,15 +22,15 @@ import {
   toTransform,
   type TransformValues,
   type VarValues,
-} from '../core/output';
+} from '../core/output.js';
 import {
   createSpring,
   createSpring2D,
   type Spring,
   type Spring2D,
   type SpringConfig,
-} from '../core/spring';
-import type { ArieFrame, FrameCallback, TargetState } from '../core/types';
+} from '../core/spring.js';
+import type { ArieFrame, FrameCallback, TargetState } from '../core/types.js';
 import { useArieBus, useIsomorphicLayoutEffect } from './context';
 
 /** A ref, an element, or `null`. */

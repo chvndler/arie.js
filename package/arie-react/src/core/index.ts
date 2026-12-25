@@ -1,6 +1,6 @@
-export * from './math';
-export * from './spring';
-export * from './store';
-export * from './bus';
-export * from './output';
-export type * from './types';
+export * from './math.js';
+export * from './spring.js';
+export * from './store.js';
+export * from './bus.js';
+export * from './output.js';
+export type * from './types.js';

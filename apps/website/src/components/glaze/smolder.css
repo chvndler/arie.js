@@ -1,0 +1,44 @@
+/* Glaze / Smolder • Light (Figma 9:293). Keep the registry and dark theme intact. */
+:is(.glaze, [data-system='glaze']):not(
+  [data-theme='dark'],
+  [data-theme='dark'] *
+) {
+  --line-focus: #777eff;
+  --focus: #731fff;
+  --ok: #0ab38d;
+  --ok-text: #006954;
+  --ok-tint: #e1f5f1;
+  --warn: #f99c08;
+  --warn-text: #884900;
+  --warn-tint: #fff2d5;
+  --fail: #ff405b;
+  --fail-text: #bd1437;
+  --fail-tint: #fde8ef;
+  --glass-ink-base: #ff6020;
+  --glass-ink-text: #100f15;
+  --glass-ink-ring: rgb(190 57 0 / 0.56);
+  --glass-coral-base: rgb(213 14 64 / 0.9);
+  --glass-coral-ring: rgb(156 0 38 / 0.56);
+  --glass-green-base: rgb(0 121 95 / 0.9);
+  --glass-green-ring: rgb(0 86 66 / 0.56);
+  --flat-hover: #eeeffd;
+  --glaze-sm-top: #9055ff;
+  --glaze-sm-mid: #731fff;
+  --glaze-sm-bottom: #5410cf;
+  --glaze-sm-rim: rgb(72 25 154 / 0.55);
+}
+
+/* The orange key uses dark lettering, so keep the centre bright even when pressed. */
+:where(.glaze, [data-system='glaze']):not(
+    [data-theme='dark'],
+    [data-theme='dark'] *
+  )
+  .glass-ink {
+  --glass-core: 0;
+  --glass-core-held: 0.08;
+  --glass-gloss: 0.14;
+}
+.glaze ::selection {
+  background: color-mix(in srgb, var(--line-focus) 30%, var(--paper));
+  color: var(--ink);
+}

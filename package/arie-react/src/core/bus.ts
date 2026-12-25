@@ -7,14 +7,14 @@ import {
   stickyProgress,
   viewProgress,
 } from './math';
-import { createStore, type ReadableStore, type Store } from './store';
+import { createStore, type ReadableStore, type Store } from './store.js';
 import type {
   ArieFrame,
   FrameCallback,
   PointerKind,
   PointerState,
   TargetState,
-} from './types';
+} from './types.js';
 
 export interface ArieBusOptions {
   /** Window to listen on. Defaults to the global `window` when present. */

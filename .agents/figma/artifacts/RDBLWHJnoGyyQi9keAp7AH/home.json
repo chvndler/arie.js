@@ -1,0 +1,837 @@
+{
+  "version": 1,
+  "component": "Home",
+  "updatedAt": "2026-12-12T14:21:00.651643+00:00",
+  "source": {
+    "path": "apps/website/src/app/page.tsx",
+    "exportName": "Home",
+    "commit": "e437b3f00d0a26acfc36a0460c362b073e7c21aa",
+    "scope": "local",
+    "dependencyPaths": [
+      "apps/website/src/app/globals.css",
+      "apps/website/src/app/layout.tsx",
+      "apps/website/src/app/page.tsx",
+      "apps/website/src/components/controls.tsx",
+      "apps/website/src/components/export-panel.tsx",
+      "apps/website/src/components/lab.tsx",
+      "apps/website/src/components/preset-section.tsx",
+      "apps/website/src/components/readout.tsx",
+      "apps/website/src/components/site.tsx",
+      "apps/website/src/presets/cursor-trail.tsx",
+      "apps/website/src/presets/index.ts",
+      "apps/website/src/presets/magnetic-button.tsx",
+      "apps/website/src/presets/navigation.ts",
+      "apps/website/src/presets/parallax-stack.tsx",
+      "apps/website/src/presets/scrub-type.tsx",
+      "apps/website/src/presets/types.ts",
+      "apps/website/src/presets/vector-field.tsx",
+      "apps/website/package.json",
+      "pnpm-lock.yaml"
+    ],
+    "dirtyFiles": [
+      "apps/website/package.json",
+      "apps/website/src/app/globals.css",
+      "apps/website/src/app/layout.tsx",
+      "apps/website/src/app/page.tsx",
+      "apps/website/src/components/export-panel.tsx",
+      "apps/website/src/components/hero.tsx",
+      "apps/website/src/components/lab.tsx",
+      "apps/website/src/components/preset-section.tsx",
+      "apps/website/src/components/readout.tsx",
+      "apps/website/src/components/site.tsx",
+      "apps/website/src/presets/gaze.tsx",
+      "apps/website/src/presets/index.ts",
+      "apps/website/src/presets/meta.ts",
+      "apps/website/src/presets/navigation.ts",
+      "apps/website/src/presets/scrub-type.tsx",
+      "apps/website/src/presets/vector-field.tsx",
+      "pnpm-lock.yaml"
+    ],
+    "sha256": {
+      "apps/website/src/app/globals.css": "c7eab78f9142fa328cd98e280384fd3537e603963755f423752ab58eff6615aa",
+      "apps/website/src/app/layout.tsx": "c5c1d325dbeabee9adb2c7e73de442a75206ac24947486cb214f849d2b9a8a5d",
+      "apps/website/src/app/page.tsx": "4d89261d6323372115b0345d2cdc7ab06e17566c967636ab96b633c9c249495f",
+      "apps/website/src/components/controls.tsx": "5e2e3da4757dbc2ad23cce90091047b89ae767108108e33c758761083bbe8217",
+      "apps/website/src/components/export-panel.tsx": "db741af0a82683e37417e52c6330caa3e062ad82f467c7e631f1f9a7ceef0f03",
+      "apps/website/src/components/lab.tsx": "ea33c24b6756fb062ff9672fe6350a44c65603bf135ff8e30bb6b7f005dc66eb",
+      "apps/website/src/components/preset-section.tsx": "d38b595a8228786d01d56526bfbad39b5b1ad32ec1ef83d22a7d1454d6667d9c",
+      "apps/website/src/components/readout.tsx": "bd50f50596aaf81ff08d0c59580e7632b0d2539f6264678bb9a2291e23c26ee2",
+      "apps/website/src/components/site.tsx": "48d9cb25004c71c51139fbd930a94cd71daebe9bdddd496af9068ed0091c3c03",
+      "apps/website/src/presets/cursor-trail.tsx": "1062beec454f4be40e8089c2b626ef06724907c6d1a5786c0cc3954da52105b0",
+      "apps/website/src/presets/index.ts": "7a2a6f86ea45fd6b1be64e230b15ab17f7864b10d8f386ba260f61ade2d573cd",
+      "apps/website/src/presets/magnetic-button.tsx": "8f0b3ee92fd5a45865da7ade605902b4c102e940617e9d4ec6229c7f57f16958",
+      "apps/website/src/presets/navigation.ts": "9c93f9cfa55e0b1f7709b5d9e85ee485e4438f5bcceefdb366562de6ddfc75ef",
+      "apps/website/src/presets/parallax-stack.tsx": "69d5d5ba8ecbf9458329bf5ceb64b6f9d02b79cd6472aca31299cea780bf5212",
+      "apps/website/src/presets/scrub-type.tsx": "0c252a7e908d1e702da505ea0959c3e6b6056b34f9d7ef86efa585a73588165e",
+      "apps/website/src/presets/types.ts": "c20db2fb541eeda4f65a1f27bc574c18f027c67a343b07b417cc18c447491ab6",
+      "apps/website/src/presets/vector-field.tsx": "41f2d40205395f105ee67072480a17984d3d22c8ca25f87253ad3ac2320dd857",
+      "apps/website/package.json": "c608a70b5c5c65cbfe55b465200423355feb065bc62866d9878c37ea9e99fe3a",
+      "pnpm-lock.yaml": "b0a0ccadc890c9f0d965623a72081c95d42809420541684eb2474266e57582e3"
+    }
+  },
+  "destination": {
+    "fileKey": "RDBLWHJnoGyyQi9keAp7AH",
+    "fileUrl": "https://www.figma.com/design/RDBLWHJnoGyyQi9keAp7AH",
+    "pageIds": ["0:1"]
+  },
+  "nodes": [
+    {
+      "id": "2:2",
+      "role": "field",
+      "source": "Home / Lab / PresetSection",
+      "width": 1440
+    },
+    {
+      "id": "2:377",
+      "role": "code",
+      "source": "Home / Lab / PresetSection",
+      "width": 1440
+    },
+    {
+      "id": "2:630",
+      "role": "scrub",
+      "source": "Home / Lab / PresetSection",
+      "width": 1440
+    },
+    {
+      "id": "2:992",
+      "role": "trail",
+      "source": "Home / Lab / PresetSection",
+      "width": 1440
+    },
+    {
+      "id": "2:1346",
+      "role": "parallax",
+      "source": "Home / Lab / PresetSection",
+      "width": 1440
+    },
+    {
+      "id": "2:1700",
+      "role": "magnetic",
+      "source": "Home / Lab / PresetSection",
+      "width": 1440
+    },
+    {
+      "id": "3:2",
+      "role": "fieldCSS",
+      "source": "Home / Lab / PresetSection",
+      "width": 1440
+    },
+    {
+      "id": "3:255",
+      "role": "scrubCode",
+      "source": "Home / Lab / PresetSection",
+      "width": 1440
+    },
+    {
+      "id": "3:535",
+      "role": "scrubCSS",
+      "source": "Home / Lab / PresetSection",
+      "width": 1440
+    },
+    {
+      "id": "3:815",
+      "role": "trailCode",
+      "source": "Home / Lab / PresetSection",
+      "width": 1440
+    },
+    {
+      "id": "3:1073",
+      "role": "trailCSS",
+      "source": "Home / Lab / PresetSection",
+      "width": 1440
+    },
+    {
+      "id": "3:1331",
+      "role": "parallaxCode",
+      "source": "Home / Lab / PresetSection",
+      "width": 1440
+    },
+    {
+      "id": "3:1623",
+      "role": "parallaxCSS",
+      "source": "Home / Lab / PresetSection",
+      "width": 1440
+    },
+    {
+      "id": "3:1915",
+      "role": "magneticCode",
+      "source": "Home / Lab / PresetSection",
+      "width": 1440
+    },
+    {
+      "id": "3:2175",
+      "role": "magneticCSS",
+      "source": "Home / Lab / PresetSection",
+      "width": 1440
+    },
+    {
+      "id": "2:191",
+      "role": "field",
+      "source": "Home / Lab / PresetSection",
+      "width": 390
+    },
+    {
+      "id": "2:505",
+      "role": "code",
+      "source": "Home / Lab / PresetSection",
+      "width": 390
+    },
+    {
+      "id": "2:812",
+      "role": "scrub",
+      "source": "Home / Lab / PresetSection",
+      "width": 390
+    },
+    {
+      "id": "2:1170",
+      "role": "trail",
+      "source": "Home / Lab / PresetSection",
+      "width": 390
+    },
+    {
+      "id": "2:1524",
+      "role": "parallax",
+      "source": "Home / Lab / PresetSection",
+      "width": 390
+    },
+    {
+      "id": "2:1866",
+      "role": "magnetic",
+      "source": "Home / Lab / PresetSection",
+      "width": 390
+    },
+    {
+      "id": "3:130",
+      "role": "fieldCSS",
+      "source": "Home / Lab / PresetSection",
+      "width": 390
+    },
+    {
+      "id": "3:396",
+      "role": "scrubCode",
+      "source": "Home / Lab / PresetSection",
+      "width": 390
+    },
+    {
+      "id": "3:676",
+      "role": "scrubCSS",
+      "source": "Home / Lab / PresetSection",
+      "width": 390
+    },
+    {
+      "id": "3:945",
+      "role": "trailCode",
+      "source": "Home / Lab / PresetSection",
+      "width": 390
+    },
+    {
+      "id": "3:1203",
+      "role": "trailCSS",
+      "source": "Home / Lab / PresetSection",
+      "width": 390
+    },
+    {
+      "id": "3:1478",
+      "role": "parallaxCode",
+      "source": "Home / Lab / PresetSection",
+      "width": 390
+    },
+    {
+      "id": "3:1770",
+      "role": "parallaxCSS",
+      "source": "Home / Lab / PresetSection",
+      "width": 390
+    },
+    {
+      "id": "3:2046",
+      "role": "magneticCode",
+      "source": "Home / Lab / PresetSection",
+      "width": 390
+    },
+    {
+      "id": "3:2306",
+      "role": "magneticCSS",
+      "source": "Home / Lab / PresetSection",
+      "width": 390
+    }
+  ],
+  "content": {
+    "capturedAt": "2026-12-12T14:21:00.651643+00:00",
+    "kind": "Local production build with preset defaults. Resting SVG field. Other stage transforms sampled after navigation. Parameters and code panels are static snapshots."
+  },
+  "views": [
+    {
+      "route": "/#field",
+      "state": "field",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 960
+      },
+      "container": "full page",
+      "frameId": "2:2",
+      "status": "verified",
+      "evidence": "Browser and Figma renders compared. Native text, vector strokes, seven sliders, fonts and layout read back.",
+      "differences": "Motion and telemetry frozen. Browser glyph rendering and wrapping may vary.",
+      "checkedAt": "2026-12-12T14:21:00.651643+00:00"
+    },
+    {
+      "route": "/#field",
+      "state": "code",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 960
+      },
+      "container": "full page",
+      "frameId": "2:377",
+      "status": "not-checked",
+      "evidence": "Native frame and prototype target checks. No complete visual comparison.",
+      "differences": "Motion and telemetry frozen. Browser glyph rendering and wrapping may vary."
+    },
+    {
+      "route": "/#scrub",
+      "state": "scrub",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1266
+      },
+      "container": "full page",
+      "frameId": "2:630",
+      "status": "not-checked",
+      "evidence": "Native frame and prototype target checks. No complete visual comparison.",
+      "differences": "Motion and telemetry frozen. Browser glyph rendering and wrapping may vary."
+    },
+    {
+      "route": "/#trail",
+      "state": "trail",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 960
+      },
+      "container": "full page",
+      "frameId": "2:992",
+      "status": "not-checked",
+      "evidence": "Native frame and prototype target checks. No complete visual comparison.",
+      "differences": "Motion and telemetry frozen. Browser glyph rendering and wrapping may vary."
+    },
+    {
+      "route": "/#parallax",
+      "state": "parallax",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 960
+      },
+      "container": "full page",
+      "frameId": "2:1346",
+      "status": "not-checked",
+      "evidence": "Native frame and prototype target checks. No complete visual comparison.",
+      "differences": "Motion and telemetry frozen. Browser glyph rendering and wrapping may vary."
+    },
+    {
+      "route": "/#magnetic",
+      "state": "magnetic",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 960
+      },
+      "container": "full page",
+      "frameId": "2:1700",
+      "status": "not-checked",
+      "evidence": "Native frame and prototype target checks. No complete visual comparison.",
+      "differences": "Motion and telemetry frozen. Browser glyph rendering and wrapping may vary."
+    },
+    {
+      "route": "/#field",
+      "state": "fieldCSS",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 960
+      },
+      "container": "full page",
+      "frameId": "3:2",
+      "status": "not-checked",
+      "evidence": "Native frame and prototype target checks. No complete visual comparison.",
+      "differences": "Motion and telemetry frozen. Browser glyph rendering and wrapping may vary."
+    },
+    {
+      "route": "/#scrub",
+      "state": "scrubCode",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1266
+      },
+      "container": "full page",
+      "frameId": "3:255",
+      "status": "not-checked",
+      "evidence": "Native frame and prototype target checks. No complete visual comparison.",
+      "differences": "Motion and telemetry frozen. Browser glyph rendering and wrapping may vary."
+    },
+    {
+      "route": "/#scrub",
+      "state": "scrubCSS",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1266
+      },
+      "container": "full page",
+      "frameId": "3:535",
+      "status": "not-checked",
+      "evidence": "Native frame and prototype target checks. No complete visual comparison.",
+      "differences": "Motion and telemetry frozen. Browser glyph rendering and wrapping may vary."
+    },
+    {
+      "route": "/#trail",
+      "state": "trailCode",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 960
+      },
+      "container": "full page",
+      "frameId": "3:815",
+      "status": "not-checked",
+      "evidence": "Native frame and prototype target checks. No complete visual comparison.",
+      "differences": "Motion and telemetry frozen. Browser glyph rendering and wrapping may vary."
+    },
+    {
+      "route": "/#trail",
+      "state": "trailCSS",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 960
+      },
+      "container": "full page",
+      "frameId": "3:1073",
+      "status": "not-checked",
+      "evidence": "Native frame and prototype target checks. No complete visual comparison.",
+      "differences": "Motion and telemetry frozen. Browser glyph rendering and wrapping may vary."
+    },
+    {
+      "route": "/#parallax",
+      "state": "parallaxCode",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 960
+      },
+      "container": "full page",
+      "frameId": "3:1331",
+      "status": "not-checked",
+      "evidence": "Native frame and prototype target checks. No complete visual comparison.",
+      "differences": "Motion and telemetry frozen. Browser glyph rendering and wrapping may vary."
+    },
+    {
+      "route": "/#parallax",
+      "state": "parallaxCSS",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 960
+      },
+      "container": "full page",
+      "frameId": "3:1623",
+      "status": "not-checked",
+      "evidence": "Native frame and prototype target checks. No complete visual comparison.",
+      "differences": "Motion and telemetry frozen. Browser glyph rendering and wrapping may vary."
+    },
+    {
+      "route": "/#magnetic",
+      "state": "magneticCode",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 960
+      },
+      "container": "full page",
+      "frameId": "3:1915",
+      "status": "not-checked",
+      "evidence": "Native frame and prototype target checks. No complete visual comparison.",
+      "differences": "Motion and telemetry frozen. Browser glyph rendering and wrapping may vary."
+    },
+    {
+      "route": "/#magnetic",
+      "state": "magneticCSS",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 960
+      },
+      "container": "full page",
+      "frameId": "3:2175",
+      "status": "not-checked",
+      "evidence": "Native frame and prototype target checks. No complete visual comparison.",
+      "differences": "Motion and telemetry frozen. Browser glyph rendering and wrapping may vary."
+    },
+    {
+      "route": "/#field",
+      "state": "field",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 1507
+      },
+      "container": "full page",
+      "frameId": "2:191",
+      "status": "verified",
+      "evidence": "Browser and Figma renders compared. Native text, vector strokes, seven sliders, fonts and layout read back.",
+      "differences": "Motion and telemetry frozen. Browser glyph rendering and wrapping may vary.",
+      "checkedAt": "2026-12-12T14:21:00.651643+00:00"
+    },
+    {
+      "route": "/#field",
+      "state": "code",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 1375
+      },
+      "container": "full page",
+      "frameId": "2:505",
+      "status": "not-checked",
+      "evidence": "Native frame and prototype target checks. No complete visual comparison.",
+      "differences": "Motion and telemetry frozen. Browser glyph rendering and wrapping may vary."
+    },
+    {
+      "route": "/#scrub",
+      "state": "scrub",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 1779
+      },
+      "container": "full page",
+      "frameId": "2:812",
+      "status": "not-checked",
+      "evidence": "Native frame and prototype target checks. No complete visual comparison.",
+      "differences": "Motion and telemetry frozen. Browser glyph rendering and wrapping may vary."
+    },
+    {
+      "route": "/#trail",
+      "state": "trail",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 1495
+      },
+      "container": "full page",
+      "frameId": "2:1170",
+      "status": "not-checked",
+      "evidence": "Native frame and prototype target checks. No complete visual comparison.",
+      "differences": "Motion and telemetry frozen. Browser glyph rendering and wrapping may vary."
+    },
+    {
+      "route": "/#parallax",
+      "state": "parallax",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 1364
+      },
+      "container": "full page",
+      "frameId": "2:1524",
+      "status": "not-checked",
+      "evidence": "Native frame and prototype target checks. No complete visual comparison.",
+      "differences": "Motion and telemetry frozen. Browser glyph rendering and wrapping may vary."
+    },
+    {
+      "route": "/#magnetic",
+      "state": "magnetic",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 1400
+      },
+      "container": "full page",
+      "frameId": "2:1866",
+      "status": "not-checked",
+      "evidence": "Native frame and prototype target checks. No complete visual comparison.",
+      "differences": "Motion and telemetry frozen. Browser glyph rendering and wrapping may vary."
+    },
+    {
+      "route": "/#field",
+      "state": "fieldCSS",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 1375
+      },
+      "container": "full page",
+      "frameId": "3:130",
+      "status": "not-checked",
+      "evidence": "Native frame and prototype target checks. No complete visual comparison.",
+      "differences": "Motion and telemetry frozen. Browser glyph rendering and wrapping may vary."
+    },
+    {
+      "route": "/#scrub",
+      "state": "scrubCode",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 1777
+      },
+      "container": "full page",
+      "frameId": "3:396",
+      "status": "not-checked",
+      "evidence": "Native frame and prototype target checks. No complete visual comparison.",
+      "differences": "Motion and telemetry frozen. Browser glyph rendering and wrapping may vary."
+    },
+    {
+      "route": "/#scrub",
+      "state": "scrubCSS",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 1777
+      },
+      "container": "full page",
+      "frameId": "3:676",
+      "status": "not-checked",
+      "evidence": "Native frame and prototype target checks. No complete visual comparison.",
+      "differences": "Motion and telemetry frozen. Browser glyph rendering and wrapping may vary."
+    },
+    {
+      "route": "/#trail",
+      "state": "trailCode",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 1428
+      },
+      "container": "full page",
+      "frameId": "3:945",
+      "status": "not-checked",
+      "evidence": "Native frame and prototype target checks. No complete visual comparison.",
+      "differences": "Motion and telemetry frozen. Browser glyph rendering and wrapping may vary."
+    },
+    {
+      "route": "/#trail",
+      "state": "trailCSS",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 1428
+      },
+      "container": "full page",
+      "frameId": "3:1203",
+      "status": "not-checked",
+      "evidence": "Native frame and prototype target checks. No complete visual comparison.",
+      "differences": "Motion and telemetry frozen. Browser glyph rendering and wrapping may vary."
+    },
+    {
+      "route": "/#parallax",
+      "state": "parallaxCode",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 1428
+      },
+      "container": "full page",
+      "frameId": "3:1478",
+      "status": "not-checked",
+      "evidence": "Native frame and prototype target checks. No complete visual comparison.",
+      "differences": "Motion and telemetry frozen. Browser glyph rendering and wrapping may vary."
+    },
+    {
+      "route": "/#parallax",
+      "state": "parallaxCSS",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 1428
+      },
+      "container": "full page",
+      "frameId": "3:1770",
+      "status": "not-checked",
+      "evidence": "Native frame and prototype target checks. No complete visual comparison.",
+      "differences": "Motion and telemetry frozen. Browser glyph rendering and wrapping may vary."
+    },
+    {
+      "route": "/#magnetic",
+      "state": "magneticCode",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 1428
+      },
+      "container": "full page",
+      "frameId": "3:2046",
+      "status": "not-checked",
+      "evidence": "Native frame and prototype target checks. No complete visual comparison.",
+      "differences": "Motion and telemetry frozen. Browser glyph rendering and wrapping may vary."
+    },
+    {
+      "route": "/#magnetic",
+      "state": "magneticCSS",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 1428
+      },
+      "container": "full page",
+      "frameId": "3:2306",
+      "status": "not-checked",
+      "evidence": "Native frame and prototype target checks. No complete visual comparison.",
+      "differences": "Motion and telemetry frozen. Browser glyph rendering and wrapping may vary."
+    }
+  ]
+}

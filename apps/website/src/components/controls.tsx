@@ -1,5 +1,12 @@
 'use client';
 
+import { ScrubField } from './glaze/ui/scrub-field';
+import { SegmentedControl } from './glaze/ui/segmented-control';
+import { NativeSelect } from './glaze/ui/select';
+import { Switch, SwitchThumb } from '@ui-sdk/react/switch';
+import { Button } from '@ui-sdk/react/button';
+import { Input } from '@ui-sdk/react/input';
+import { useArieBus } from 'arie-js';
 import {
   SIGNALS,
   defaultPatch,
@@ -9,15 +16,11 @@ import {
 import type { ParamDef, Params } from '@/presets';
 import { useSignalArm } from './signal-arm';
 
-const format = (value: number, step: number) =>
-  step >= 1
-    ? String(value)
-    : value.toFixed(Math.min(3, String(step).split('.')[1]?.length ?? 2));
-
 export function Controls({
   id,
   defs,
   values,
+  defaults,
   patches,
   onChange,
   onPatch,
@@ -25,83 +28,78 @@ export function Controls({
   id: string;
   defs: ParamDef[];
   values: Params;
+  defaults: Params;
   patches: Record<string, Patch>;
   onChange: (key: string, value: number) => void;
   onPatch: (key: string, patch: Patch | null) => void;
 }) {
   const { armed, arm } = useSignalArm();
+  const bus = useArieBus();
+
+  const patchFor = (signal: SignalId) =>
+    defaultPatch(signal, bus.getFrame().viewport);
 
   return (
     <div className="controls">
       {defs.map(def => {
-        const inputId = `${id}-${def.key}`;
+        const labelId = `${id}-${def.key}-label`;
+        const label = (
+          <span id={labelId} className="type-label">
+            {def.label}
+          </span>
+        );
         const value = values[def.key];
-        if (def.type === 'toggle') {
+        if (def.type === 'toggle')
           return (
-            <label
-              key={def.key}
-              className="control control--toggle"
-              htmlFor={inputId}
-            >
-              <span className="control__label">{def.label}</span>
-              <input
-                id={inputId}
-                type="checkbox"
-                role="switch"
+            <label key={def.key} className="control control--toggle">
+              {label}
+              <Switch
+                className="switch"
+                aria-labelledby={labelId}
                 checked={value === 1}
-                onChange={e => onChange(def.key, e.target.checked ? 1 : 0)}
-              />
-              <span className="switch" aria-hidden />
+                onCheckedChange={checked => onChange(def.key, Number(checked))}
+              >
+                <SwitchThumb />
+              </Switch>
             </label>
           );
-        }
-        if (def.type === 'select') {
+        if (def.type === 'select')
           return (
             <div key={def.key} className="control control--select">
-              <span className="control__label">{def.label}</span>
-              <div
-                className="segmented"
-                role="radiogroup"
-                aria-label={def.label}
-              >
-                {def.options.map(option => (
-                  <button
-                    key={option.value}
-                    type="button"
-                    role="radio"
-                    aria-checked={value === option.value}
-                    onClick={() => onChange(def.key, option.value)}
-                  >
-                    {option.label}
-                  </button>
-                ))}
-              </div>
+              {label}
+              <SegmentedControl
+                labelId={labelId}
+                options={def.options}
+                value={value}
+                onChange={next => onChange(def.key, next)}
+              />
             </div>
           );
-        }
         const patch = patches[def.key];
         const driveable = def.drive !== false;
-        const pct = ((value - def.min) / (def.max - def.min)) * 100;
         return (
           <div
             key={def.key}
-            className={patch ? 'control control--driven' : 'control'}
+            className={
+              driveable ? 'control-stack control-stack--drive' : 'control-stack'
+            }
           >
-            <label className="control__label" htmlFor={inputId}>
-              {def.label}
-            </label>
-            <output className="control__value" htmlFor={inputId}>
-              {format(value, def.step)}
-              {def.unit ?? ''}
-            </output>
+            <ScrubField
+              def={def}
+              initial={defaults[def.key]}
+              value={value}
+              onChange={next => onChange(def.key, next)}
+            />
             {driveable ? (
-              <div className="control__drive">
-                <select
+              <div className="control-drive">
+                <NativeSelect
+                  size="sm"
                   aria-label={`Signal driving ${def.label}`}
                   value={patch?.signal ?? ''}
                   onChange={event => {
                     const signal = event.target.value as SignalId | '';
-                    onPatch(def.key, signal ? defaultPatch(signal) : null);
+                    onPatch(def.key, signal ? patchFor(signal) : null);
+                    if (signal && armed === signal) arm(signal);
                   }}
                 >
                   <option value="">Manual</option>
@@ -110,41 +108,39 @@ export function Controls({
                       {signal.label}
                     </option>
                   ))}
-                </select>
+                </NativeSelect>
                 {armed && !patch ? (
-                  <button
+                  <Button
+                    className="glaze-button flat small"
                     type="button"
-                    className="drive-use"
                     onClick={() => {
-                      onPatch(def.key, defaultPatch(armed));
+                      onPatch(def.key, patchFor(armed));
                       arm(armed);
                     }}
                   >
                     Use {armed}
-                  </button>
+                  </Button>
                 ) : null}
                 {patch ? (
-                  <span className="control__span">
-                    <input
+                  <span className="control-span">
+                    <Input
                       aria-label={`${def.label} input minimum`}
-                      type="number"
-                      step="any"
-                      value={patch.inMin}
-                      onChange={event => {
-                        const next = Number(event.target.value);
-                        if (Number.isNaN(next)) return;
+                      inputMode="decimal"
+                      value={String(patch.inMin)}
+                      onValueChange={text => {
+                        const next = Number(text);
+                        if (!Number.isFinite(next)) return;
                         onPatch(def.key, { ...patch, inMin: next });
                       }}
                     />
-                    <span aria-hidden>→</span>
-                    <input
+                    <span aria-hidden>to</span>
+                    <Input
                       aria-label={`${def.label} input maximum`}
-                      type="number"
-                      step="any"
-                      value={patch.inMax}
-                      onChange={event => {
-                        const next = Number(event.target.value);
-                        if (Number.isNaN(next)) return;
+                      inputMode="decimal"
+                      value={String(patch.inMax)}
+                      onValueChange={text => {
+                        const next = Number(text);
+                        if (!Number.isFinite(next)) return;
                         onPatch(def.key, { ...patch, inMax: next });
                       }}
                     />
@@ -152,16 +148,6 @@ export function Controls({
                 ) : null}
               </div>
             ) : null}
-            <input
-              id={inputId}
-              type="range"
-              min={def.min}
-              max={def.max}
-              step={def.step}
-              value={value}
-              style={{ '--pct': `${pct}%` } as React.CSSProperties}
-              onChange={event => onChange(def.key, Number(event.target.value))}
-            />
           </div>
         );
       })}

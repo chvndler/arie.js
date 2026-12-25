@@ -1,4 +1,5 @@
 'use client';
+import { Button } from '@ui-sdk/react/button';
 
 import {
   useCallback,
@@ -22,7 +23,7 @@ export function highlight(source: string): ReactNode[] {
     if (index > last) out.push(source.slice(last, index));
     const kind = KINDS[match.slice(1).findIndex(Boolean)];
     out.push(
-      <span key={index} className={`tok-${kind}`}>
+      <span key={index} data-token={kind}>
         {match[0]}
       </span>
     );
@@ -81,13 +82,13 @@ export function CopyButton({
 }) {
   const [copied, copy] = useCopy();
   return (
-    <button
+    <Button
       type="button"
       className={copied ? 'copy is-copied' : 'copy'}
       onClick={() => copy(text)}
       aria-live="polite"
     >
       {copied ? 'Copied' : label}
-    </button>
+    </Button>
   );
 }

@@ -1,12 +1,5 @@
-<!-- @format -->
+# arie.js icons
 
-```html
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-<link rel="manifest" href="/site.webmanifest" />
+The Press mark uses ink black on lime. Both SVG favicons share the same light tile, including in dark browser chrome. The tab fallback is a 32 px ICO. Apple, Android and Windows use the PNGs in `/static/favicon/`.
 
-<meta name="msapplication-config" content="/browserconfig.xml" />
-<meta name="msapplication-TileColor" content="#F9F0F0" />
-<meta name="theme-color" content="#F9F0F0" />
-```
+The Press assets are `/press.svg` (monochrome master) and `/press-ink.svg` (wordmark lockup). Keep the artwork proportional when updating icons. The manifest and Next.js metadata specify the active image paths.

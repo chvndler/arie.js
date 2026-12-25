@@ -13,7 +13,8 @@
       "dependsOn": ["^build"]
     },
     "test": {
-      "outputs": []
+      "outputs": [],
+      "dependsOn": ["^build"]
     },
     "dev": {
       "dependsOn": ["^build"],

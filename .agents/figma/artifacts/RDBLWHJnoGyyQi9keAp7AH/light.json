@@ -1,0 +1,845 @@
+{
+  "version": 1,
+  "component": "Home",
+  "updatedAt": "2026-12-12T14:30:32.169100+00:00",
+  "source": {
+    "path": "apps/website/src/app/page.tsx",
+    "exportName": "Home",
+    "commit": "e437b3f00d0a26acfc36a0460c362b073e7c21aa",
+    "scope": "local",
+    "dependencyPaths": [
+      "apps/website/src/app/globals.css",
+      "apps/website/src/app/layout.tsx",
+      "apps/website/src/app/page.tsx",
+      "apps/website/src/components/controls.tsx",
+      "apps/website/src/components/export-panel.tsx",
+      "apps/website/src/components/lab.tsx",
+      "apps/website/src/components/preset-section.tsx",
+      "apps/website/src/components/readout.tsx",
+      "apps/website/src/components/site.tsx",
+      "apps/website/src/presets/cursor-trail.tsx",
+      "apps/website/src/presets/index.ts",
+      "apps/website/src/presets/magnetic-button.tsx",
+      "apps/website/src/presets/navigation.ts",
+      "apps/website/src/presets/parallax-stack.tsx",
+      "apps/website/src/presets/scrub-type.tsx",
+      "apps/website/src/presets/types.ts",
+      "apps/website/src/presets/vector-field.tsx",
+      "apps/website/package.json",
+      "pnpm-lock.yaml",
+      "apps/website/public/manifest.webmanifest",
+      "apps/website/public/favicon.svg"
+    ],
+    "dirtyFiles": [
+      "apps/website/package.json",
+      "apps/website/public/favicon.svg",
+      "apps/website/public/manifest.webmanifest",
+      "apps/website/src/app/globals.css",
+      "apps/website/src/app/layout.tsx",
+      "apps/website/src/app/page.tsx",
+      "apps/website/src/components/export-panel.tsx",
+      "apps/website/src/components/hero.tsx",
+      "apps/website/src/components/lab.tsx",
+      "apps/website/src/components/preset-section.tsx",
+      "apps/website/src/components/readout.tsx",
+      "apps/website/src/components/site.tsx",
+      "apps/website/src/presets/cursor-trail.tsx",
+      "apps/website/src/presets/gaze.tsx",
+      "apps/website/src/presets/index.ts",
+      "apps/website/src/presets/magnetic-button.tsx",
+      "apps/website/src/presets/meta.ts",
+      "apps/website/src/presets/navigation.ts",
+      "apps/website/src/presets/scrub-type.tsx",
+      "apps/website/src/presets/vector-field.tsx",
+      "pnpm-lock.yaml"
+    ],
+    "sha256": {
+      "apps/website/src/app/globals.css": "e5a1e11d0257638442a521862f0537c97206bb2bd55427146de58029b5092134",
+      "apps/website/src/app/layout.tsx": "790eda77130b6e938bac6ad1e0c4e5093cead766b1c93320f413d935e3f046d6",
+      "apps/website/src/app/page.tsx": "4d89261d6323372115b0345d2cdc7ab06e17566c967636ab96b633c9c249495f",
+      "apps/website/src/components/controls.tsx": "5e2e3da4757dbc2ad23cce90091047b89ae767108108e33c758761083bbe8217",
+      "apps/website/src/components/export-panel.tsx": "2317169d3bcaad252bf2b3740155ee840ea89e214887275881961b707127ecfd",
+      "apps/website/src/components/lab.tsx": "940de2664bc7a6376fa367e4f7f5ff43e46acafb3d7633aa2541d3fb337c2a70",
+      "apps/website/src/components/preset-section.tsx": "9a946a3248d45a884b154b70e0142c31fdc4c5a80677dbd303edff0746856e48",
+      "apps/website/src/components/readout.tsx": "bd50f50596aaf81ff08d0c59580e7632b0d2539f6264678bb9a2291e23c26ee2",
+      "apps/website/src/components/site.tsx": "0672453b2af6c44fdad14c87edb579a53244b60d42e5a10966bf7fcd70e8388b",
+      "apps/website/src/presets/cursor-trail.tsx": "e2102219e6ed1efe8fb0cb6e2344b43b71ff52df2c133a2a2534e639030418d4",
+      "apps/website/src/presets/index.ts": "7a2a6f86ea45fd6b1be64e230b15ab17f7864b10d8f386ba260f61ade2d573cd",
+      "apps/website/src/presets/magnetic-button.tsx": "7f1cfb13a60a434d6c68ed83edd5f6016af887cc150578ae25f4ebf6c57b7de3",
+      "apps/website/src/presets/navigation.ts": "9c93f9cfa55e0b1f7709b5d9e85ee485e4438f5bcceefdb366562de6ddfc75ef",
+      "apps/website/src/presets/parallax-stack.tsx": "69d5d5ba8ecbf9458329bf5ceb64b6f9d02b79cd6472aca31299cea780bf5212",
+      "apps/website/src/presets/scrub-type.tsx": "0c252a7e908d1e702da505ea0959c3e6b6056b34f9d7ef86efa585a73588165e",
+      "apps/website/src/presets/types.ts": "c20db2fb541eeda4f65a1f27bc574c18f027c67a343b07b417cc18c447491ab6",
+      "apps/website/src/presets/vector-field.tsx": "d9203754257c8a75b74288c8bb75d8ca63520988bf117efc952f393afbb71f42",
+      "apps/website/package.json": "c608a70b5c5c65cbfe55b465200423355feb065bc62866d9878c37ea9e99fe3a",
+      "pnpm-lock.yaml": "b0a0ccadc890c9f0d965623a72081c95d42809420541684eb2474266e57582e3",
+      "apps/website/public/manifest.webmanifest": "c2e4bca50c8085c0479f5450548c74e3ae8871471bae99bed94c018d8ad95313",
+      "apps/website/public/favicon.svg": "626a1b67f0d7b55636a924ded408321ac3b64bfda7e6bc03f75dcad75e736768"
+    }
+  },
+  "destination": {
+    "fileKey": "RDBLWHJnoGyyQi9keAp7AH",
+    "fileUrl": "https://www.figma.com/design/RDBLWHJnoGyyQi9keAp7AH",
+    "pageIds": ["5:2"]
+  },
+  "nodes": [
+    {
+      "id": "5:3",
+      "role": "field",
+      "source": "Home / Lab / PresetSection",
+      "width": 1440
+    },
+    {
+      "id": "5:156",
+      "role": "fieldAdjust",
+      "source": "Home / Lab / PresetSection",
+      "width": 1440
+    },
+    {
+      "id": "5:521",
+      "role": "fieldCSS",
+      "source": "Home / Lab / PresetSection",
+      "width": 1440
+    },
+    {
+      "id": "5:674",
+      "role": "scrub",
+      "source": "Home / Lab / PresetSection",
+      "width": 1440
+    },
+    {
+      "id": "5:849",
+      "role": "scrubAdjust",
+      "source": "Home / Lab / PresetSection",
+      "width": 1440
+    },
+    {
+      "id": "5:1196",
+      "role": "scrubCSS",
+      "source": "Home / Lab / PresetSection",
+      "width": 1440
+    },
+    {
+      "id": "5:1371",
+      "role": "trail",
+      "source": "Home / Lab / PresetSection",
+      "width": 1440
+    },
+    {
+      "id": "5:1520",
+      "role": "trailAdjust",
+      "source": "Home / Lab / PresetSection",
+      "width": 1440
+    },
+    {
+      "id": "5:1855",
+      "role": "trailCSS",
+      "source": "Home / Lab / PresetSection",
+      "width": 1440
+    },
+    {
+      "id": "5:2004",
+      "role": "parallax",
+      "source": "Home / Lab / PresetSection",
+      "width": 1440
+    },
+    {
+      "id": "5:2187",
+      "role": "parallaxAdjust",
+      "source": "Home / Lab / PresetSection",
+      "width": 1440
+    },
+    {
+      "id": "5:2522",
+      "role": "parallaxCSS",
+      "source": "Home / Lab / PresetSection",
+      "width": 1440
+    },
+    {
+      "id": "5:2705",
+      "role": "magnetic",
+      "source": "Home / Lab / PresetSection",
+      "width": 1440
+    },
+    {
+      "id": "5:2860",
+      "role": "magneticAdjust",
+      "source": "Home / Lab / PresetSection",
+      "width": 1440
+    },
+    {
+      "id": "5:3175",
+      "role": "magneticCSS",
+      "source": "Home / Lab / PresetSection",
+      "width": 1440
+    },
+    {
+      "id": "5:80",
+      "role": "field",
+      "source": "Home / Lab / PresetSection",
+      "width": 390
+    },
+    {
+      "id": "5:339",
+      "role": "fieldAdjust",
+      "source": "Home / Lab / PresetSection",
+      "width": 390
+    },
+    {
+      "id": "5:598",
+      "role": "fieldCSS",
+      "source": "Home / Lab / PresetSection",
+      "width": 390
+    },
+    {
+      "id": "5:762",
+      "role": "scrub",
+      "source": "Home / Lab / PresetSection",
+      "width": 390
+    },
+    {
+      "id": "5:1023",
+      "role": "scrubAdjust",
+      "source": "Home / Lab / PresetSection",
+      "width": 390
+    },
+    {
+      "id": "5:1284",
+      "role": "scrubCSS",
+      "source": "Home / Lab / PresetSection",
+      "width": 390
+    },
+    {
+      "id": "5:1446",
+      "role": "trail",
+      "source": "Home / Lab / PresetSection",
+      "width": 390
+    },
+    {
+      "id": "5:1688",
+      "role": "trailAdjust",
+      "source": "Home / Lab / PresetSection",
+      "width": 390
+    },
+    {
+      "id": "5:1930",
+      "role": "trailCSS",
+      "source": "Home / Lab / PresetSection",
+      "width": 390
+    },
+    {
+      "id": "5:2096",
+      "role": "parallax",
+      "source": "Home / Lab / PresetSection",
+      "width": 390
+    },
+    {
+      "id": "5:2355",
+      "role": "parallaxAdjust",
+      "source": "Home / Lab / PresetSection",
+      "width": 390
+    },
+    {
+      "id": "5:2614",
+      "role": "parallaxCSS",
+      "source": "Home / Lab / PresetSection",
+      "width": 390
+    },
+    {
+      "id": "5:2783",
+      "role": "magnetic",
+      "source": "Home / Lab / PresetSection",
+      "width": 390
+    },
+    {
+      "id": "5:3018",
+      "role": "magneticAdjust",
+      "source": "Home / Lab / PresetSection",
+      "width": 390
+    },
+    {
+      "id": "5:3253",
+      "role": "magneticCSS",
+      "source": "Home / Lab / PresetSection",
+      "width": 390
+    }
+  ],
+  "content": {
+    "capturedAt": "2026-12-12T14:30:32.169100+00:00",
+    "kind": "Local light production build. Five demo defaults, Adjust and CSS. Field at rest. Other states sampled after navigation. Retains home.json as original design."
+  },
+  "views": [
+    {
+      "route": "/#field",
+      "state": "field",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1252
+      },
+      "container": "Centered column up to 568px",
+      "frameId": "5:3",
+      "status": "verified",
+      "evidence": "Browser and Figma full page compared. Editable paths, fills, text, typefaces and layout checked.",
+      "differences": "Motion frozen, line wraps and glyph metrics may vary. Native prototype covers demo navigation, Adjust and React/CSS only.",
+      "checkedAt": "2026-12-12T14:30:32.169100+00:00"
+    },
+    {
+      "route": "/#field",
+      "state": "fieldAdjust",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1630
+      },
+      "container": "Centered column up to 568px",
+      "frameId": "5:156",
+      "status": "not-checked",
+      "evidence": "Navigation verified, visual parity sampled only.",
+      "differences": "Motion frozen, line wraps and glyph metrics may vary. Native prototype covers demo navigation, Adjust and React/CSS only."
+    },
+    {
+      "route": "/#field",
+      "state": "fieldCSS",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1252
+      },
+      "container": "Centered column up to 568px",
+      "frameId": "5:521",
+      "status": "not-checked",
+      "evidence": "Navigation verified, visual parity sampled only.",
+      "differences": "Motion frozen, line wraps and glyph metrics may vary. Native prototype covers demo navigation, Adjust and React/CSS only."
+    },
+    {
+      "route": "/#scrub",
+      "state": "scrub",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1252
+      },
+      "container": "Centered column up to 568px",
+      "frameId": "5:674",
+      "status": "not-checked",
+      "evidence": "Navigation verified, visual parity sampled only.",
+      "differences": "Motion frozen, line wraps and glyph metrics may vary. Native prototype covers demo navigation, Adjust and React/CSS only."
+    },
+    {
+      "route": "/#scrub",
+      "state": "scrubAdjust",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1575
+      },
+      "container": "Centered column up to 568px",
+      "frameId": "5:849",
+      "status": "not-checked",
+      "evidence": "Navigation verified, visual parity sampled only.",
+      "differences": "Motion frozen, line wraps and glyph metrics may vary. Native prototype covers demo navigation, Adjust and React/CSS only."
+    },
+    {
+      "route": "/#scrub",
+      "state": "scrubCSS",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1252
+      },
+      "container": "Centered column up to 568px",
+      "frameId": "5:1196",
+      "status": "not-checked",
+      "evidence": "Navigation verified, visual parity sampled only.",
+      "differences": "Motion frozen, line wraps and glyph metrics may vary. Native prototype covers demo navigation, Adjust and React/CSS only."
+    },
+    {
+      "route": "/#trail",
+      "state": "trail",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1252
+      },
+      "container": "Centered column up to 568px",
+      "frameId": "5:1371",
+      "status": "not-checked",
+      "evidence": "Navigation verified, visual parity sampled only.",
+      "differences": "Motion frozen, line wraps and glyph metrics may vary. Native prototype covers demo navigation, Adjust and React/CSS only."
+    },
+    {
+      "route": "/#trail",
+      "state": "trailAdjust",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1575
+      },
+      "container": "Centered column up to 568px",
+      "frameId": "5:1520",
+      "status": "not-checked",
+      "evidence": "Navigation verified, visual parity sampled only.",
+      "differences": "Motion frozen, line wraps and glyph metrics may vary. Native prototype covers demo navigation, Adjust and React/CSS only."
+    },
+    {
+      "route": "/#trail",
+      "state": "trailCSS",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1252
+      },
+      "container": "Centered column up to 568px",
+      "frameId": "5:1855",
+      "status": "not-checked",
+      "evidence": "Navigation verified, visual parity sampled only.",
+      "differences": "Motion frozen, line wraps and glyph metrics may vary. Native prototype covers demo navigation, Adjust and React/CSS only."
+    },
+    {
+      "route": "/#parallax",
+      "state": "parallax",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1252
+      },
+      "container": "Centered column up to 568px",
+      "frameId": "5:2004",
+      "status": "not-checked",
+      "evidence": "Navigation verified, visual parity sampled only.",
+      "differences": "Motion frozen, line wraps and glyph metrics may vary. Native prototype covers demo navigation, Adjust and React/CSS only."
+    },
+    {
+      "route": "/#parallax",
+      "state": "parallaxAdjust",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1519
+      },
+      "container": "Centered column up to 568px",
+      "frameId": "5:2187",
+      "status": "not-checked",
+      "evidence": "Navigation verified, visual parity sampled only.",
+      "differences": "Motion frozen, line wraps and glyph metrics may vary. Native prototype covers demo navigation, Adjust and React/CSS only."
+    },
+    {
+      "route": "/#parallax",
+      "state": "parallaxCSS",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1252
+      },
+      "container": "Centered column up to 568px",
+      "frameId": "5:2522",
+      "status": "not-checked",
+      "evidence": "Navigation verified, visual parity sampled only.",
+      "differences": "Motion frozen, line wraps and glyph metrics may vary. Native prototype covers demo navigation, Adjust and React/CSS only."
+    },
+    {
+      "route": "/#magnetic",
+      "state": "magnetic",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1252
+      },
+      "container": "Centered column up to 568px",
+      "frameId": "5:2705",
+      "status": "not-checked",
+      "evidence": "Navigation verified, visual parity sampled only.",
+      "differences": "Motion frozen, line wraps and glyph metrics may vary. Native prototype covers demo navigation, Adjust and React/CSS only."
+    },
+    {
+      "route": "/#magnetic",
+      "state": "magneticAdjust",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1551
+      },
+      "container": "Centered column up to 568px",
+      "frameId": "5:2860",
+      "status": "not-checked",
+      "evidence": "Navigation verified, visual parity sampled only.",
+      "differences": "Motion frozen, line wraps and glyph metrics may vary. Native prototype covers demo navigation, Adjust and React/CSS only."
+    },
+    {
+      "route": "/#magnetic",
+      "state": "magneticCSS",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1252
+      },
+      "container": "Centered column up to 568px",
+      "frameId": "5:3175",
+      "status": "not-checked",
+      "evidence": "Navigation verified, visual parity sampled only.",
+      "differences": "Motion frozen, line wraps and glyph metrics may vary. Native prototype covers demo navigation, Adjust and React/CSS only."
+    },
+    {
+      "route": "/#field",
+      "state": "field",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 1163
+      },
+      "container": "Centered column up to 568px",
+      "frameId": "5:80",
+      "status": "verified",
+      "evidence": "Browser and Figma full page compared. Editable paths, fills, text, typefaces and layout checked.",
+      "differences": "Motion frozen, line wraps and glyph metrics may vary. Native prototype covers demo navigation, Adjust and React/CSS only.",
+      "checkedAt": "2026-12-12T14:30:32.169100+00:00"
+    },
+    {
+      "route": "/#field",
+      "state": "fieldAdjust",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 1562
+      },
+      "container": "Centered column up to 568px",
+      "frameId": "5:339",
+      "status": "not-checked",
+      "evidence": "Navigation verified, visual parity sampled only.",
+      "differences": "Motion frozen, line wraps and glyph metrics may vary. Native prototype covers demo navigation, Adjust and React/CSS only."
+    },
+    {
+      "route": "/#field",
+      "state": "fieldCSS",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 1163
+      },
+      "container": "Centered column up to 568px",
+      "frameId": "5:598",
+      "status": "not-checked",
+      "evidence": "Navigation verified, visual parity sampled only.",
+      "differences": "Motion frozen, line wraps and glyph metrics may vary. Native prototype covers demo navigation, Adjust and React/CSS only."
+    },
+    {
+      "route": "/#scrub",
+      "state": "scrub",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 1163
+      },
+      "container": "Centered column up to 568px",
+      "frameId": "5:762",
+      "status": "not-checked",
+      "evidence": "Navigation verified, visual parity sampled only.",
+      "differences": "Motion frozen, line wraps and glyph metrics may vary. Native prototype covers demo navigation, Adjust and React/CSS only."
+    },
+    {
+      "route": "/#scrub",
+      "state": "scrubAdjust",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 1506
+      },
+      "container": "Centered column up to 568px",
+      "frameId": "5:1023",
+      "status": "not-checked",
+      "evidence": "Navigation verified, visual parity sampled only.",
+      "differences": "Motion frozen, line wraps and glyph metrics may vary. Native prototype covers demo navigation, Adjust and React/CSS only."
+    },
+    {
+      "route": "/#scrub",
+      "state": "scrubCSS",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 1163
+      },
+      "container": "Centered column up to 568px",
+      "frameId": "5:1284",
+      "status": "not-checked",
+      "evidence": "Navigation verified, visual parity sampled only.",
+      "differences": "Motion frozen, line wraps and glyph metrics may vary. Native prototype covers demo navigation, Adjust and React/CSS only."
+    },
+    {
+      "route": "/#trail",
+      "state": "trail",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 1163
+      },
+      "container": "Centered column up to 568px",
+      "frameId": "5:1446",
+      "status": "not-checked",
+      "evidence": "Navigation verified, visual parity sampled only.",
+      "differences": "Motion frozen, line wraps and glyph metrics may vary. Native prototype covers demo navigation, Adjust and React/CSS only."
+    },
+    {
+      "route": "/#trail",
+      "state": "trailAdjust",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 1506
+      },
+      "container": "Centered column up to 568px",
+      "frameId": "5:1688",
+      "status": "not-checked",
+      "evidence": "Navigation verified, visual parity sampled only.",
+      "differences": "Motion frozen, line wraps and glyph metrics may vary. Native prototype covers demo navigation, Adjust and React/CSS only."
+    },
+    {
+      "route": "/#trail",
+      "state": "trailCSS",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 1163
+      },
+      "container": "Centered column up to 568px",
+      "frameId": "5:1930",
+      "status": "not-checked",
+      "evidence": "Navigation verified, visual parity sampled only.",
+      "differences": "Motion frozen, line wraps and glyph metrics may vary. Native prototype covers demo navigation, Adjust and React/CSS only."
+    },
+    {
+      "route": "/#parallax",
+      "state": "parallax",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 1163
+      },
+      "container": "Centered column up to 568px",
+      "frameId": "5:2096",
+      "status": "not-checked",
+      "evidence": "Navigation verified, visual parity sampled only.",
+      "differences": "Motion frozen, line wraps and glyph metrics may vary. Native prototype covers demo navigation, Adjust and React/CSS only."
+    },
+    {
+      "route": "/#parallax",
+      "state": "parallaxAdjust",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 1451
+      },
+      "container": "Centered column up to 568px",
+      "frameId": "5:2355",
+      "status": "not-checked",
+      "evidence": "Navigation verified, visual parity sampled only.",
+      "differences": "Motion frozen, line wraps and glyph metrics may vary. Native prototype covers demo navigation, Adjust and React/CSS only."
+    },
+    {
+      "route": "/#parallax",
+      "state": "parallaxCSS",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 1163
+      },
+      "container": "Centered column up to 568px",
+      "frameId": "5:2614",
+      "status": "not-checked",
+      "evidence": "Navigation verified, visual parity sampled only.",
+      "differences": "Motion frozen, line wraps and glyph metrics may vary. Native prototype covers demo navigation, Adjust and React/CSS only."
+    },
+    {
+      "route": "/#magnetic",
+      "state": "magnetic",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 1163
+      },
+      "container": "Centered column up to 568px",
+      "frameId": "5:2783",
+      "status": "not-checked",
+      "evidence": "Navigation verified, visual parity sampled only.",
+      "differences": "Motion frozen, line wraps and glyph metrics may vary. Native prototype covers demo navigation, Adjust and React/CSS only."
+    },
+    {
+      "route": "/#magnetic",
+      "state": "magneticAdjust",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 1483
+      },
+      "container": "Centered column up to 568px",
+      "frameId": "5:3018",
+      "status": "not-checked",
+      "evidence": "Navigation verified, visual parity sampled only.",
+      "differences": "Motion frozen, line wraps and glyph metrics may vary. Native prototype covers demo navigation, Adjust and React/CSS only."
+    },
+    {
+      "route": "/#magnetic",
+      "state": "magneticCSS",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 1163
+      },
+      "container": "Centered column up to 568px",
+      "frameId": "5:3253",
+      "status": "not-checked",
+      "evidence": "Navigation verified, visual parity sampled only.",
+      "differences": "Motion frozen, line wraps and glyph metrics may vary. Native prototype covers demo navigation, Adjust and React/CSS only."
+    }
+  ]
+}
